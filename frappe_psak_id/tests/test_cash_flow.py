@@ -406,7 +406,9 @@ class TestCashFlows(IntegrationTestCase):
 
 		export_excel(doc.name)
 		workbook = load_workbook(io.BytesIO(frappe.local.response.filecontent))
-		self.assertEqual(workbook.sheetnames[:3], ["Posisi Keuangan", "Laba Rugi", "Arus Kas"])
+		self.assertEqual(
+			workbook.sheetnames[:4], ["Posisi Keuangan", "Laba Rugi", "Perubahan Ekuitas", "Arus Kas"]
+		)
 		assert_sheet_adds_up(self, workbook["Arus Kas"], statement_lines(doc, "Cash Flow"))
 		self.assertEqual(apply_workflow(doc, "Submit for Review").workflow_state, "Under Review")
 

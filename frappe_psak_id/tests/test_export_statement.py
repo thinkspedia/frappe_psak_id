@@ -5,6 +5,7 @@ import re
 import frappe
 from frappe.utils import flt
 from openpyxl import load_workbook
+from openpyxl.utils import column_index_from_string
 
 from frappe_psak_id.psak_id.doctype.psak_id_financial_statement.psak_id_financial_statement import (
 	statement_lines,
@@ -189,16 +190,18 @@ def assert_sheet_adds_up(test, sheet, lines, columns=((4, "amount"), (5, "compar
 
 
 def evaluate(sheet, value) -> float:
-	"""The result of a cell written by the export: a number, ``=C5-C7`` or ``=SUM(C5:C7)``."""
+	"""The result of a cell written by the export: a number, ``=C5-C7`` or ``=SUM(C5:C7)`` over a
+	column or a row."""
 	if not isinstance(value, str):
 		return flt(value)
 	text = value.removeprefix("=")
 	match = re.fullmatch(r"SUM\(([A-Z]+)(\d+):([A-Z]+)(\d+)\)", text)
 	if match:
-		column = match.group(1)
+		first, last = column_index_from_string(match.group(1)), column_index_from_string(match.group(3))
 		return sum(
-			evaluate(sheet, sheet[f"{column}{row}"].value)
+			evaluate(sheet, sheet.cell(row, column).value)
 			for row in range(int(match.group(2)), int(match.group(4)) + 1)
+			for column in range(first, last + 1)
 		)
 	total = 0.0
 	for sign, column, row in CELL.findall(text):

@@ -1,5 +1,9 @@
+import csv
+import io
+
 import frappe
 from frappe.model.workflow import apply_workflow
+from openpyxl import load_workbook
 
 from frappe_psak_id.psak_id.changes_in_equity import INVALID_EQUITY_COMPONENT, compute_changes_in_equity
 from frappe_psak_id.psak_id.checks import (
@@ -14,11 +18,14 @@ from frappe_psak_id.psak_id.checks import (
 from frappe_psak_id.psak_id.doctype.psak_id_financial_statement.psak_id_financial_statement import (
 	StatementNotReady,
 )
+from frappe_psak_id.psak_id.export_statement import export_excel, export_structured
+from frappe_psak_id.psak_id.print_statement import PRINT_FORMAT
 from frappe_psak_id.psak_id.report.psak_118_changes_in_equity.psak_118_changes_in_equity import execute
 from frappe_psak_id.psak_id.report.psak_id_mapping_control.psak_id_mapping_control import (
 	execute as mapping_control,
 )
 from frappe_psak_id.psak_id.statement import DISABLED_LINE, NOT_MAPPED
+from frappe_psak_id.tests.test_export_statement import evaluate
 from frappe_psak_id.tests.test_financial_statement import make_statement
 from frappe_psak_id.tests.utils import (
 	IntegrationTestCase,
@@ -329,6 +336,65 @@ class TestChangesInEquity(IntegrationTestCase):
 		doc.equity_other_note = "Opening balance equity corrected."
 		doc.save()
 		self.assertEqual(apply_workflow(doc, "Submit for Review").workflow_state, "Under Review")
+
+	def test_exports_present_the_changes_in_equity(self):
+		doc = self._insert(
+			make_statement(
+				COMPANY,
+				"2031-01-01",
+				"2031-03-31",
+				"Quarterly",
+				comparative="Same Period Last Year",
+				equity_other_note="Opening balance equity corrected.",
+			)
+		)
+		context = doc.get_print_context().changes_in_equity
+		self.assertEqual(context.columns[0], ("Modal saham", "Share capital"))
+		self.assertEqual(context.columns[-1], ("Jumlah", "Total"))
+		# Five components and the total are set in a smaller type
+		self.assertTrue(context.compact)
+		# The comparative block comes first
+		self.assertEqual(
+			[block.period for block in context.blocks],
+			[
+				("Januari \u2013 Maret 2030", "January \u2013 March 2030"),
+				("Januari \u2013 Maret 2031", "January \u2013 March 2031"),
+			],
+		)
+		closing = [block.rows[-1] for block in context.blocks]
+		self.assertTrue(closing[1].total)
+		self.assertEqual([row.amounts[-1] for row in closing], ["1.000.000", "1.645.000"])
+		html = frappe.get_print(doc.doctype, doc.name, print_format=PRINT_FORMAT, doc=doc)
+		self.assertLess(html.index("Laporan Laba Rugi"), html.index("Laporan Perubahan Ekuitas"))
+		self.assertLess(html.index("Laporan Perubahan Ekuitas"), html.index("Laporan Arus Kas"))
+		self.assertIn("Opening balance equity corrected.", html)
+
+		export_excel(doc.name)
+		sheet = load_workbook(io.BytesIO(frappe.local.response.filecontent))["Perubahan Ekuitas"]
+		closing_label = next(row.label_en for row in doc.equity_lines if row.movement_line == "EQ-CLOSE")
+		closing_rows = [
+			row for row in range(1, sheet.max_row + 1) if sheet.cell(row, 2).value == closing_label
+		]
+		total_column = 3 + len(context.columns) - 1
+		self.assertEqual(
+			[evaluate(sheet, sheet.cell(row, total_column).value) for row in closing_rows],
+			[1_000_000, 1_645_000],
+		)
+		# Retained earnings is the fourth component; its closing balance is a formula over its block
+		retained = sheet.cell(closing_rows[1], 6).value
+		self.assertTrue(retained.startswith("="))
+		self.assertEqual(evaluate(sheet, retained), 420_000)
+
+		export_structured(doc.name, "csv")
+		rows = list(csv.DictReader(io.StringIO(frappe.local.response.filecontent.decode("utf-8"))))
+		cells = {
+			(row["line_code"], row["component"]): row
+			for row in rows
+			if row["statement"] == "Changes in Equity"
+		}
+		self.assertEqual(float(cells[("EQ-CLOSE", "FP-EQ-RE")]["amount"]), 420_000)
+		self.assertEqual(float(cells[("EQ-ISSUE", "FP-EQ-CAP")]["comparative_amount"]), 1_000_000)
+		self.assertEqual({row["component"] for row in rows if row["statement"] != "Changes in Equity"}, {""})
 
 	def test_equity_differences_block_the_review_of_a_quarterly_package(self):
 		self._set_threshold(10_000)

@@ -21,17 +21,20 @@ from openpyxl.utils import get_column_letter
 
 from frappe_psak_id.psak_id.print_statement import (
 	CASH_FLOW_TITLE,
+	CHANGES_IN_EQUITY_TITLE,
 	DOCTYPE,
 	FINANCIAL_POSITION_TITLE,
 	PROFIT_OR_LOSS_AND_OCI_TITLE,
+	TOTAL_COLUMN,
 	cash_flow_rows,
+	equity_matrix,
 	file_name,
 	financial_position_rows,
 	get_print_context,
 	line_classifications,
 	profit_or_loss_rows,
 )
-from frappe_psak_id.psak_id.report_lines import PROFIT_OR_LOSS, parse_subtotal_formula
+from frappe_psak_id.psak_id.report_lines import CHANGES_IN_EQUITY, PROFIT_OR_LOSS, parse_subtotal_formula
 
 # Amounts are stored in full; thousands and millions are shown by scaling in the number format
 NUMBER_FORMATS = {
@@ -57,6 +60,8 @@ STRUCTURED_COLUMNS = (
 	"status",
 	# Last, so the columns of exports made before the package keep their place
 	"statement",
+	# The component of equity of a line of the statement of changes in equity
+	"component",
 )
 LABEL_WIDTH, NOTE_WIDTH, AMOUNT_WIDTH = 48, 10, 18
 A4 = 9  # openpyxl paper size code
@@ -71,8 +76,8 @@ TOTAL_LINES = Border(top=THIN, bottom=Side(style="double"))
 @frappe.whitelist()
 def export_excel(name: str) -> None:
 	"""The statement as an Excel workbook: Financial Position, Profit or Loss (and other
-	comprehensive income), Cash Flows, Expenses by Nature and Transition Reconciliation when the
-	statement has them, and an Info sheet."""
+	comprehensive income), Changes in Equity, Cash Flows, Expenses by Nature and Transition
+	Reconciliation when the statement has them, and an Info sheet."""
 	doc = _get_statement(name)
 	context = get_print_context(doc)
 	number_format = NUMBER_FORMATS.get(doc.unit, NUMBER_FORMATS["Full"])
@@ -105,6 +110,8 @@ def export_excel(name: str) -> None:
 		columns=context.columns,
 		rows=profit_or_loss_rows(doc, show_headings),
 	)
+	if context.changes_in_equity:
+		_equity_sheet(workbook.create_sheet(), doc, context, number_format)
 	if context.cash_flows:
 		_statement_sheet(
 			workbook.create_sheet(),
@@ -161,37 +168,58 @@ def export_structured(name: str, fmt: str = "xlsx") -> None:
 
 
 def get_structured_rows(doc) -> list[dict]:
-	"""Every line with an amount, of every statement in the package; the PSAK 201 amount only for
-	profit or loss in the transition year, from the transition reconciliation."""
+	"""Every line with an amount, of every statement in the package, and every cell of the statement
+	of changes in equity; the PSAK 201 amount only for profit or loss in the transition year, from
+	the transition reconciliation."""
 	psak201 = {}
 	for row in doc.transition_lines if doc.is_transition else ():
 		if row.report_line:
 			psak201[row.report_line] = flt(psak201.get(row.report_line)) + flt(row.amount)
 	has_comparative = doc.comparative != "None"
-	return [
+	common = {
+		"period_from": str(getdate(doc.from_date)),
+		"period_to": str(getdate(doc.to_date)),
+		"unit": doc.unit,
+		"currency": doc.currency,
+		"company": doc.company,
+		"statement_name": doc.name,
+		"status": doc.workflow_state,
+	}
+	rows = [
 		{
+			**common,
 			"line_code": line.report_line,
 			"label_id": line.label_id or "",
 			"label_en": line.label_en or "",
 			"category": line.category or "",
 			"line_type": line.line_type,
-			"period_from": str(getdate(doc.from_date)),
-			"period_to": str(getdate(doc.to_date)),
 			"amount": flt(line.amount, 2),
 			"comparative_amount": flt(line.comparative_amount, 2) if has_comparative else None,
 			"psak201_amount": flt(psak201.get(line.report_line), 2)
 			if doc.is_transition and (line.statement or PROFIT_OR_LOSS) == PROFIT_OR_LOSS
 			else None,
-			"unit": doc.unit,
-			"currency": doc.currency,
-			"company": doc.company,
-			"statement_name": doc.name,
-			"status": doc.workflow_state,
 			# Lines saved before the package existed are all profit or loss
 			"statement": line.statement or PROFIT_OR_LOSS,
+			"component": None,
 		}
 		for line in doc.lines
 		if line.line_type != "Heading"
+	]
+	return rows + [
+		{
+			**common,
+			"line_code": row.movement_line,
+			"label_id": row.label_id or "",
+			"label_en": row.label_en or "",
+			"category": "",
+			"line_type": row.line_type,
+			"amount": flt(row.amount, 2),
+			"comparative_amount": flt(row.comparative_amount, 2) if has_comparative else None,
+			"psak201_amount": None,
+			"statement": CHANGES_IN_EQUITY,
+			"component": row.component,
+		}
+		for row in doc.get("equity_lines") or []
 	]
 
 
@@ -285,6 +313,68 @@ def _statement_sheet(
 			for column in (1, 2):
 				sheet.cell(row_number, column).font = Font(bold=True, italic=column == 2)
 
+	_footnotes(sheet, context)
+
+
+def _equity_sheet(sheet, doc, context, number_format):
+	"""The statement of changes in equity: one column per component and a total, a block of rows per
+	period with the comparative first. Subtotals are formulas over the lines of their block and the
+	total of each row a sum over its components."""
+	sheet.title = "Perubahan Ekuitas"
+	matrix = equity_matrix(doc, doc.comparative != "None")
+	components = [component.code for component in matrix.components]
+	columns = [component.labels for component in matrix.components] + [TOTAL_COLUMN]
+	header = _title_block(sheet, context, CHANGES_IN_EQUITY_TITLE, 2 + len(columns), matrix.period)
+	_header_row(sheet, header, ("Pos", "Line item"), columns)
+	_layout(sheet, header, [LABEL_WIDTH, LABEL_WIDTH] + [AMOUNT_WIDTH] * len(columns))
+	if len(columns) > 5:
+		sheet.page_setup.orientation = "landscape"
+
+	formulas = dict(
+		frappe.get_all(
+			"PSAK ID Report Line",
+			filters={"statement": CHANGES_IN_EQUITY, "line_type": "Subtotal"},
+			fields=["name", "subtotal_formula"],
+			as_list=True,
+		)
+	)
+	line_codes = {line.report_line for line in matrix.lines}
+	first, last = get_column_letter(3), get_column_letter(2 + len(components))
+	row_number = header
+	for block in matrix.blocks:
+		row_number += 1
+		_labels(sheet, row_number, block.period, bold=True)
+		row_of = {line.report_line: row_number + index for index, line in enumerate(matrix.lines, 1)}
+		for line in matrix.lines:
+			row_number = row_of[line.report_line]
+			_labels(sheet, row_number, (line.label_id, line.label_en), indented=True)
+			terms = (
+				subtotal_terms(matrix.lines, line_codes, formulas, line.report_line)
+				if line.line_type == "Subtotal" and formulas.get(line.report_line)
+				else None
+			)
+			values = line.cells[block.field]
+			for index, component in enumerate(components):
+				amounts = {other.report_line: other.cells[block.field][component] for other in matrix.lines}
+				cell = sheet.cell(row_number, 3 + index)
+				cell.value = _formula_or_value(terms, values[component], amounts, row_of, 3 + index)
+			total = sheet.cell(
+				row_number, 3 + len(components), f"=SUM({first}{row_number}:{last}{row_number})"
+			)
+			total.font = BOLD
+			for column in range(3, 4 + len(components)):
+				cell = sheet.cell(row_number, column)
+				cell.number_format = number_format
+				if line.line_type == "Subtotal":
+					cell.border = TOTAL_LINES if line.total else TOP_LINE
+			if line.line_type == "Subtotal":
+				for column in (1, 2):
+					sheet.cell(row_number, column).font = Font(bold=True, italic=column == 2)
+		row_number += 1
+	_footnotes(sheet, context)
+
+
+def _footnotes(sheet, context):
 	footnotes = []
 	if context.restated_note:
 		footnotes.append(

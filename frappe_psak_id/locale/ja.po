@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PSAK ID VERSION\n"
 "Report-Msgid-Bugs-To: helpdesk@thinkspedia.com\n"
-"POT-Creation-Date: 2026-12-15 04:02+0000\n"
+"POT-Creation-Date: 2026-12-15 04:27+0000\n"
 "PO-Revision-Date: 2026-11-23 12:08+0000\n"
 "Last-Translator: helpdesk@thinkspedia.com\n"
 "Language: ja\n"
@@ -449,7 +449,7 @@ msgstr ""
 msgid "Checks pass. Other changes in equity are above the threshold: explain them in Other Changes in Equity Explanation."
 msgstr ""
 
-#: frappe_psak_id/psak_id/export_statement.py:135
+#: frappe_psak_id/psak_id/export_statement.py:142
 msgid "Choose Excel or CSV."
 msgstr ""
 

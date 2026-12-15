@@ -1,10 +1,11 @@
 {#-
 	PDF of a PSAK ID Financial Statement (FR-10, FR-30, Export Layout Standard), rendered by
 	wkhtmltopdf on Frappe v15 and v16. Each statement of the package starts a page: financial
-	position, profit or loss and other comprehensive income, cash flows, then the notes. Table layout and CSS that QtWebKit understands; logical properties come
+	position, profit or loss and other comprehensive income, changes in equity, cash flows, then the notes. Table layout and CSS that QtWebKit understands; logical properties come
 	with their -webkit- forms so the layout follows the text direction. download_pdf adds the
 	running header, page numbers and watermark to the PDF; the Print view shows the watermark.
-	Escaped here: labels, names and notes typed by users. The letter head (rendered by Frappe) and Other Items note are HTML.
+	Escaped here: labels, names and notes typed by users. The letter head (rendered by Frappe) and Other Items note are HTML;
+	the explanation of other changes in equity is plain text.
 -#}
 {%- set fs = doc.get_print_context() -%}
 {%- set amount_count = fs.columns | length -%}
@@ -114,6 +115,15 @@
 	</table>
 {%- endmacro -%}
 
+{%- macro matrix_row(row, amount_width) -%}
+	<tr class="{{ 'psak-subtotal' if row.kind == 'Subtotal' }} {{ 'psak-total' if row.total }}">
+		<td class="psak-label psak-indent">{{ bilingual(row.label_id, row.label_en) }}</td>
+		{%- for amount in row.amounts %}
+		<td class="psak-amount" style="{{ amount_width }}">{{ amount }}</td>
+		{%- endfor %}
+	</tr>
+{%- endmacro -%}
+
 {%- macro letter_head_block() -%}
 	{%- if letter_head %}
 	<div class="psak-letter-head">{{ letter_head }}</div>
@@ -200,6 +210,13 @@
 	.psak-statement .psak-approval .psak-on { width: 22%; text-align: end; white-space: nowrap; }
 	.psak-statement .psak-signed { margin-top: 8mm; font-style: italic; }
 	.psak-footer { font-size: 7pt; color: #444; }
+	/* Changes in equity: one amount column per component of equity and a total */
+	/* The header row fixes the columns; long component names wrap instead of widening theirs */
+	.psak-statement table.psak-matrix { table-layout: fixed; }
+	.psak-statement .psak-matrix .psak-label { width: 30%; }
+	.psak-statement .psak-matrix tr.psak-block td { padding-top: 3mm; }
+	.psak-statement .psak-compact th, .psak-statement .psak-compact td { font-size: 7pt; padding: 1mm 0.5mm; }
+	.psak-statement .psak-note-text.psak-plain { white-space: pre-line; }
 </style>
 
 <div class="psak-statement">
@@ -222,6 +239,49 @@
 		{{ title_block(fs.title[0], fs.title[1]) }}
 		{{ statement_table(fs.lines, fs.columns) }}
 	</div>
+
+	{%- if fs.changes_in_equity %}
+	{%- set ce = fs.changes_in_equity %}
+	<div class="psak-section">
+		{{ title_block("Laporan Perubahan Ekuitas", "Statement of Changes in Equity", period=ce.period) }}
+		{#- Explicit widths: the rows of each block sit in an inner table that must line up with the header #}
+		{%- set amount_width = "width: %.2f%%" % (70 / (ce.columns | length)) %}
+		<table class="psak-matrix {{ 'psak-compact' if ce.compact }}">
+			<thead>
+				<tr>
+					<th class="psak-label"></th>
+					{%- for column in ce.columns %}
+					<th class="psak-amount" style="{{ amount_width }}">{{ bilingual(column[0], column[1]) }}</th>
+					{%- endfor %}
+				</tr>
+			</thead>
+			<tbody>
+				{%- set colspan = ce.columns | length + 1 %}
+				{%- for block in ce.blocks %}
+				{#- The period heading moves with the opening balance; in the last block the closing rows
+				move with the footnotes. The blocks themselves may break across pages. #}
+				{%- set tail = block.rows[[1, block.rows | length - 3] | max:] if loop.last else [] %}
+				{%- call keep_with_footnotes(colspan, "") %}
+				<tr class="psak-heading psak-block">
+					<td class="psak-label" colspan="{{ colspan }}">{{ bilingual(block.period[0], block.period[1]) }}</td>
+				</tr>
+				{{ matrix_row(block.rows[0], amount_width) }}
+				{%- endcall %}
+				{%- for row in block.rows[1:block.rows | length - tail | length] %}
+				{{ matrix_row(row, amount_width) }}
+				{%- endfor %}
+				{%- if tail %}
+				{%- call keep_with_footnotes(colspan, statement_footnotes()) %}
+				{%- for row in tail %}
+				{{ matrix_row(row, amount_width) }}
+				{%- endfor %}
+				{%- endcall %}
+				{%- endif %}
+				{%- endfor %}
+			</tbody>
+		</table>
+	</div>
+	{%- endif %}
 
 	{%- if fs.cash_flows %}
 	<div class="psak-section">
@@ -284,6 +344,13 @@
 		</table>
 		{%- endif %}
 		<div class="psak-note-text">{{ fs.other_items.note }}</div>
+	</div>
+	{%- endif %}
+
+	{%- if fs.equity_other_note %}
+	<div class="psak-section">
+		{{ title_block("Penjelasan Perubahan Ekuitas Lainnya", "Other Changes in Equity Explanation", show_unit=false) }}
+		<div class="psak-note-text psak-plain">{{ fs.equity_other_note | e }}</div>
 	</div>
 	{%- endif %}
 
