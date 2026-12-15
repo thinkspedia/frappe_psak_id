@@ -6,7 +6,7 @@
 The Print Format ``PSAK 118 Financial Statement`` renders the template
 ``templates/print_formats/psak_118_financial_statement.html`` from this context: each statement of
 the package on its own pages, the statement of financial position first, then profit or loss and
-other comprehensive income, then cash flows, then the notes. The PDF is bilingual by design, Indonesian with
+other comprehensive income, then changes in equity, then cash flows, then the notes. The PDF is bilingual by design, Indonesian with
 English below, whatever the reader's interface language: the wording follows PSAK, so it is fixed
 here instead of translated. Amounts are scaled to the statement's unit and rounded for display
 only (BR-22).
@@ -21,6 +21,7 @@ from frappe.utils.pdf import get_pdf
 from pypdf import PdfReader, PdfWriter
 
 from frappe_psak_id.psak_id.cash_flow import CLOSING_LINE as CLOSING_CASH_LINE
+from frappe_psak_id.psak_id.changes_in_equity import CLOSING_LINE as CLOSING_EQUITY_LINE
 from frappe_psak_id.psak_id.doctype.psak_id_financial_statement.psak_id_financial_statement import (
 	cash_flow_dates,
 	statement_lines,
@@ -111,6 +112,11 @@ PROFIT_OR_LOSS_AND_OCI_TITLE = (
 	"Statement of Profit or Loss and Other Comprehensive Income",
 )
 CASH_FLOW_TITLE = ("Laporan Arus Kas", "Statement of Cash Flows")
+CHANGES_IN_EQUITY_TITLE = ("Laporan Perubahan Ekuitas", "Statement of Changes in Equity")
+TOTAL_COLUMN = ("Jumlah", "Total")
+# Above this many amount columns the matrix of changes in equity is set in a smaller type: the PDF
+# is one portrait document, wkhtmltopdf cannot turn a single page to landscape
+COMPACT_EQUITY_COLUMNS = 5
 # Closing amounts of each statement, double underlined
 FINANCIAL_POSITION_TOTALS = (TOTAL_ASSETS_LINE, TOTAL_LIABILITIES_AND_EQUITY_LINE)
 # Who signs each step of the workflow, in the words of the Approval Sheet (BR-15)
@@ -203,10 +209,12 @@ def get_print_context(doc) -> frappe._dict:
 		position=_position(doc, divisor, has_comparative, show_headings),
 		title=PROFIT_OR_LOSS_AND_OCI_TITLE if has_oci else PROFIT_OR_LOSS_TITLE,
 		lines=_format_rows(profit_or_loss_rows(doc, show_headings), divisor, has_comparative),
+		changes_in_equity=_changes_in_equity(doc, divisor, has_comparative),
 		cash_flows=_cash_flows(doc, divisor, has_comparative, show_headings),
 		natures=_natures(doc, divisor, has_comparative),
 		transition=_transition(doc, divisor),
 		other_items=_other_items(doc, divisor, has_comparative),
+		equity_other_note=strip_text(doc.equity_other_note) and doc.equity_other_note,
 		non_cash=_non_cash(doc, divisor),
 		approvals=_approvals(doc),
 		document=doc.name,
@@ -323,6 +331,97 @@ def cash_flow_rows(doc, show_headings) -> list[frappe._dict]:
 		lambda line: line.category,
 		CASH_FLOW_HEADING_LABELS,
 		(CLOSING_CASH_LINE,),
+	)
+
+
+def equity_matrix(doc, has_comparative: bool) -> frappe._dict | None:
+	"""The statement of changes in equity as presented: one column per component of equity, and a
+	block of lines per period, the comparative period first as listed companies present it. A line
+	PSAK 118 does not require is left off when it is nil in every cell of both blocks. None for a
+	monthly package or one saved before the statement of changes in equity."""
+	if not doc.get("equity_lines"):
+		return None
+	components = list(dict.fromkeys(row.component for row in doc.equity_lines))
+	cells = {(row.movement_line, row.component): row for row in doc.equity_lines}
+	fields = ["comparative_amount", "amount"] if has_comparative else ["amount"]
+	mandatory = set(frappe.get_all("PSAK ID Report Line", filters={"mandatory": 1}, pluck="name"))
+
+	lines, seen = [], set()
+	for row in doc.equity_lines:
+		if row.movement_line in seen:
+			continue
+		seen.add(row.movement_line)
+		values = {
+			field: {
+				component: flt(cells[(row.movement_line, component)].get(field)) for component in components
+			}
+			for field in fields
+		}
+		if row.movement_line not in mandatory and not any(
+			flt(amount, 2) for amounts in values.values() for amount in amounts.values()
+		):
+			continue
+		lines.append(
+			frappe._dict(
+				report_line=row.movement_line,
+				label_id=row.label_id or row.label_en,
+				label_en=row.label_en or row.label_id,
+				line_type=row.line_type,
+				total=row.movement_line == CLOSING_EQUITY_LINE,
+				cells=values,
+			)
+		)
+
+	start, end = cash_flow_dates(doc)
+	periods = {"amount": _period_label(start, end)}
+	if has_comparative:
+		prior = _period_label(getdate(add_years(start, -1)), getdate(add_years(end, -1)))
+		periods["comparative_amount"] = _restated_label(doc, *prior)
+	return frappe._dict(
+		components=[frappe._dict(code=code, labels=_component_labels(doc, code)) for code in components],
+		blocks=[frappe._dict(field=field, period=periods[field]) for field in fields],
+		lines=lines,
+		period=_period_phrase(end, doc.periodicity == "Annual"),
+	)
+
+
+def _component_labels(doc, code: str) -> tuple[str, str]:
+	"""The labels of an equity component as its line in the package's statement of financial
+	position presents them, which a final statement keeps (BR-14)."""
+	line = next((line for line in statement_lines(doc, FINANCIAL_POSITION) if line.report_line == code), None)
+	if not line:
+		line = frappe.db.get_value("PSAK ID Report Line", code, ["label_id", "label_en"], as_dict=True)
+	if not line:
+		return code, code
+	return line.label_id or line.label_en, line.label_en or line.label_id
+
+
+def _changes_in_equity(doc, divisor: int, has_comparative: bool) -> frappe._dict | None:
+	matrix = equity_matrix(doc, has_comparative)
+	if not matrix:
+		return None
+	codes = [component.code for component in matrix.components]
+	blocks = []
+	for block in matrix.blocks:
+		rows = []
+		for line in matrix.lines:
+			values = line.cells[block.field]
+			rows.append(
+				frappe._dict(
+					label_id=line.label_id,
+					label_en=line.label_en,
+					kind=line.line_type,
+					total=line.total,
+					amounts=[format_amount(values[code], divisor) for code in codes]
+					+ [format_amount(sum(values.values()), divisor)],
+				)
+			)
+		blocks.append(frappe._dict(period=block.period, rows=rows))
+	return frappe._dict(
+		period=matrix.period,
+		columns=[component.labels for component in matrix.components] + [TOTAL_COLUMN],
+		blocks=blocks,
+		compact=len(codes) + 1 > COMPACT_EQUITY_COLUMNS,
 	)
 
 

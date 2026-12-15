@@ -138,7 +138,10 @@ class TestStatementPackage(IntegrationTestCase):
 
 		export_excel(doc.name)
 		workbook = load_workbook(io.BytesIO(frappe.local.response.filecontent))
-		self.assertEqual(workbook.sheetnames, ["Posisi Keuangan", "Laba Rugi dan PKL", "Arus Kas", "Info"])
+		self.assertEqual(
+			workbook.sheetnames,
+			["Posisi Keuangan", "Laba Rugi dan PKL", "Perubahan Ekuitas", "Arus Kas", "Info"],
+		)
 		sheet = workbook["Posisi Keuangan"]
 		self.assertEqual(sheet["A4"].value, "Pada 31 Maret 2036")
 		assert_sheet_adds_up(self, sheet, statement_lines(doc, "Financial Position"))
@@ -160,8 +163,14 @@ class TestStatementPackage(IntegrationTestCase):
 
 		export_structured(doc.name, "csv")
 		rows = list(csv.DictReader(io.StringIO(frappe.local.response.filecontent.decode("utf-8"))))
-		# A quarterly package also presents the cash flows (BR-42)
+		# A quarterly package also presents the cash flows and changes in equity (BR-42)
 		self.assertEqual(
 			list(dict.fromkeys(row["statement"] for row in rows)),
-			["Financial Position", "Profit or Loss", "Other Comprehensive Income", "Cash Flow"],
+			[
+				"Financial Position",
+				"Profit or Loss",
+				"Other Comprehensive Income",
+				"Cash Flow",
+				"Changes in Equity",
+			],
 		)
