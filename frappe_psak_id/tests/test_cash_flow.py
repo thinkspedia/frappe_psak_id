@@ -276,6 +276,17 @@ class TestCashFlows(IntegrationTestCase):
 		)
 		self.assertEqual(statement.cash_difference, 0)
 
+	def test_transfer_between_components_of_equity_is_left_out_and_not_listed(self):
+		a = self.accounts
+		# A bonus issue: both accounts present their movements in financing activities
+		make_journal_entry(COMPANY, "2031-10-15", a.retained, 70_000, a.capital)
+
+		statement = compute_cash_flows(COMPANY, "2031-10-01", "2031-10-31")
+		lines = _lines(statement)
+		self.assertEqual((lines["CF-FIN-DIV"], lines["CF-FIN-EQ"]), (0, 0))
+		self.assertEqual(statement.non_cash, [])
+		self.assertEqual(statement.cash_difference, 0)
+
 	def test_revaluation_of_cash_is_the_exchange_rate_effect(self):
 		a = self.accounts
 		_post("2031-06-30", ((a.cash, 7_000, 0), (a.exchange, 0, 7_000)), voucher_type=REVALUATION)

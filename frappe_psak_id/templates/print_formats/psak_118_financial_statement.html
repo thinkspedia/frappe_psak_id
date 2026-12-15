@@ -216,6 +216,10 @@
 	.psak-statement .psak-matrix .psak-label { width: 30%; }
 	.psak-statement .psak-matrix tr.psak-block td { padding-top: 3mm; }
 	.psak-statement .psak-compact th, .psak-statement .psak-compact td { font-size: 7pt; padding: 1mm 0.5mm; }
+	/* Headers small enough for their words to fit: a header that wraps more lines makes
+	wkhtmltopdf leave gaps after the rows kept together */
+	.psak-statement .psak-compact th.psak-amount { font-size: 5.5pt; }
+	.psak-statement .psak-compact td.psak-amount { padding-left: 1.5mm; }
 	.psak-statement .psak-note-text.psak-plain { white-space: pre-line; }
 </style>
 
