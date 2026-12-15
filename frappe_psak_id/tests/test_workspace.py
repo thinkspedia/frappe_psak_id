@@ -35,7 +35,13 @@ class TestWorkspace(IntegrationTestCase):
 				if row.link_type == "Report":
 					reports.add(row.link_to)
 		self.assertLessEqual(
-			{"PSAK 118 Profit or Loss", "PSAK 118 Financial Position", "PSAK 118 Cash Flows"}, reports
+			{
+				"PSAK 118 Profit or Loss",
+				"PSAK 118 Financial Position",
+				"PSAK 118 Changes in Equity",
+				"PSAK 118 Cash Flows",
+			},
+			reports,
 		)
 
 	def test_sidebar_links_exist(self):
@@ -43,9 +49,10 @@ class TestWorkspace(IntegrationTestCase):
 			self.skipTest("Frappe version without module sidebars")
 		sidebar = frappe.get_doc("Sidebar", {"module": "PSAK ID"})
 		links = [item for item in sidebar.items if item.type == "Link"]
-		self.assertEqual(len(links), 11)
+		self.assertEqual(len(links), 12)
 		self.assertLessEqual(
-			{"PSAK 118 Financial Position", "PSAK 118 Cash Flows"}, {item.link_to for item in links}
+			{"PSAK 118 Financial Position", "PSAK 118 Changes in Equity", "PSAK 118 Cash Flows"},
+			{item.link_to for item in links},
 		)
 		for item in links:
 			self.assertTrue(frappe.db.exists(item.link_type, item.link_to), item.link_to)
