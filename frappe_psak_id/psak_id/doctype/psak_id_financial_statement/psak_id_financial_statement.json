@@ -27,15 +27,19 @@
   "erpnext_pl_difference",
   "erpnext_bs_difference",
   "cash_difference",
+  "equity_difference",
   "restatement_difference",
   "check_messages",
   "other_items_warnings",
+  "equity_other_warnings",
   "section_lines",
   "lines",
   "section_nature",
   "nature_lines",
   "section_non_cash",
   "non_cash_transactions",
+  "section_equity",
+  "equity_lines",
   "section_transition",
   "is_transition",
   "psak201_profit_or_loss",
@@ -45,6 +49,7 @@
   "transition_lines",
   "section_notes",
   "other_items_note",
+  "equity_other_note",
   "section_approval",
   "prepared_by",
   "prepared_on",
@@ -408,6 +413,43 @@
    "label": "Non-cash Transactions",
    "options": "PSAK ID Non-cash Transaction",
    "read_only": 1
+  },
+  {
+   "description": "Closing equity of the statement of changes in equity less total equity in the statement of financial position. Must be zero.",
+   "fieldname": "equity_difference",
+   "fieldtype": "Currency",
+   "label": "Equity Difference",
+   "no_copy": 1,
+   "options": "currency",
+   "read_only": 1
+  },
+  {
+   "fieldname": "equity_other_warnings",
+   "fieldtype": "Small Text",
+   "label": "Other Changes in Equity Warnings",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "depends_on": "eval:(doc.equity_lines || []).length",
+   "description": "The statement of changes in equity of a quarterly or annual package: one row per line and component of equity.",
+   "fieldname": "section_equity",
+   "fieldtype": "Section Break",
+   "label": "Changes in Equity"
+  },
+  {
+   "fieldname": "equity_lines",
+   "fieldtype": "Table",
+   "label": "Changes in Equity",
+   "options": "PSAK ID Statement Equity Line",
+   "read_only": 1
+  },
+  {
+   "depends_on": "eval:doc.equity_other_warnings || doc.equity_other_note",
+   "description": "Required when other changes in equity are above the company threshold: what they consist of.",
+   "fieldname": "equity_other_note",
+   "fieldtype": "Small Text",
+   "label": "Other Changes in Equity Explanation"
   }
  ],
  "grid_page_length": 50,
@@ -415,7 +457,7 @@
  "is_submittable": 1,
  "link_display_mode": "Search",
  "links": [],
- "modified": "2026-11-27 09:15:59.524909",
+ "modified": "2026-12-15 09:31:23.354426",
  "modified_by": "Administrator",
  "module": "PSAK ID",
  "name": "PSAK ID Financial Statement",

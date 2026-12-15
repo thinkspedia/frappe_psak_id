@@ -3,13 +3,13 @@
 
 """The PSAK 118 financial statements of one company and period, reviewed and made final as one
 package (BR-42): the statement of financial position, profit or loss and other comprehensive
-income and, in a quarterly or annual package, the statement of cash flows from the start of the
-fiscal year.
+income and, in a quarterly or annual package, the statements of cash flows and of changes in
+equity from the start of the fiscal year.
 
 Recompute fills the lines from the statement engines and records the checks of the Mapping
 Control. The workflow (fixture ``PSAK ID Financial Statement``) moves it from Draft through
 Under Review and Approval CFO to Final; this controller enforces what each step needs: the
-checks pass before review (BR-02, BR-06, BR-07, BR-19, BR-30, BR-31, BR-36), the period is closed in ERPNext before
+checks pass before review (BR-02, BR-06, BR-07, BR-19, BR-30, BR-31, BR-36, BR-37), the period is closed in ERPNext before
 the CFO approves (BR-13), and the approved values still match the ledger. A final statement keeps
 its values (BR-14) and is only reopened with a reason, which cancels it and creates an amendment
 (BR-08).
@@ -33,13 +33,18 @@ from frappe.utils import (
 
 from frappe_psak_id.compat import accounting_period_filters
 from frappe_psak_id.psak_id.cash_flow import NO_CASH_FLOW_LINE, compute_cash_flows
+from frappe_psak_id.psak_id.changes_in_equity import INVALID_EQUITY_COMPONENT, compute_changes_in_equity
 from frappe_psak_id.psak_id.checks import (
 	BLOCKING,
+	COMPREHENSIVE_INCOME_DIFFERENCE,
 	CURRENT,
+	EQUITY_COMPONENT_DIFFERENCE,
+	OTHER_CHANGES_IN_EQUITY,
 	OTHER_ITEMS,
 	RESTATED,
 	cash_flow_period,
 	cash_flow_statement_issues,
+	changes_in_equity_statement_issues,
 	financial_position_issues,
 	is_transition_period,
 	run_checks,
@@ -129,6 +134,7 @@ class PSAKIDFinancialStatement(Document):
 
 		position, prior_position = self._positions()
 		cash_flows, prior_cash_flows = self._cash_flows()
+		equity, prior_equity = self._changes_in_equity()
 
 		notes = {row.report_line: row.note_no for row in self.lines if row.note_no}
 		self.set("lines", [])
@@ -145,10 +151,13 @@ class PSAKIDFinancialStatement(Document):
 		self._set_nature_lines(current, comparative)
 		self._set_transition_lines(result.restated)
 		self._set_non_cash_transactions(cash_flows)
+		self._set_equity_lines(equity, prior_equity)
 
 		issues = result.issues + financial_position_issues(position, CURRENT)
 		if cash_flows:
 			issues += cash_flow_statement_issues(cash_flows, CASH_FLOW_PERIODICITIES[self.periodicity])
+		if equity:
+			issues += changes_in_equity_statement_issues(equity, CASH_FLOW_PERIODICITIES[self.periodicity])
 		# The restated comparative is classified with this period's mappings, so its gaps are this
 		# statement's to fix; it has no field, the message is built from this flag
 		self.flags.restated_position = None
@@ -164,6 +173,16 @@ class PSAKIDFinancialStatement(Document):
 		self.flags.accounts_without_cash_flow_line = len(
 			{issue.account for issue in issues if issue.check == NO_CASH_FLOW_LINE}
 		)
+		self.equity_difference = equity.equity_difference if equity else 0
+		self.flags.invalid_equity_components = len(
+			{issue.account for issue in issues if issue.check == INVALID_EQUITY_COMPONENT}
+		)
+		self.flags.equity_component_differences = [
+			issue for issue in issues if issue.check == EQUITY_COMPONENT_DIFFERENCE
+		]
+		self.flags.comprehensive_income_difference = sum(
+			flt(issue.amount) for issue in issues if issue.check == COMPREHENSIVE_INCOME_DIFFERENCE
+		)
 		self.blocking_issues = len([issue for issue in issues if issue.severity == BLOCKING])
 		self.other_items_warnings = "\n".join(
 			_("{0}: {1} is above the threshold of {2}.").format(
@@ -171,6 +190,13 @@ class PSAKIDFinancialStatement(Document):
 			)
 			for issue in issues
 			if issue.check == OTHER_ITEMS
+		)
+		self.equity_other_warnings = "\n".join(
+			_("{0}: {1} is above the threshold of {2}.").format(
+				issue.component, self._money(abs(issue.amount)), self._money(issue.threshold)
+			)
+			for issue in issues
+			if issue.check == OTHER_CHANGES_IN_EQUITY
 		)
 		self.check_messages = "\n".join(self._blocking_messages())
 		self.computed_on = now()
@@ -236,6 +262,59 @@ class PSAKIDFinancialStatement(Document):
 			mapping_date=to_date,
 		)
 		return cash_flows, prior
+
+	def _changes_in_equity(self):
+		"""The statement of changes in equity of a quarterly or annual package, over the period of its
+		cash flows (BR-42), and the same period of the prior year as its comparative block.
+
+		As in the PSAK 118 Changes in Equity report, the comparative is classified with this period's
+		mappings (FR-31).
+		"""
+		dates = cash_flow_dates(self)
+		if not dates:
+			return None, None
+		from_date, to_date = dates
+		equity = compute_changes_in_equity(self.company, from_date, to_date, self.finance_book)
+		if self.comparative == NO_COMPARATIVE:
+			return equity, None
+		prior = compute_changes_in_equity(
+			self.company,
+			add_years(from_date, -1),
+			add_years(to_date, -1),
+			self.finance_book,
+			mapping_date=to_date,
+		)
+		return equity, prior
+
+	def _set_equity_lines(self, equity, prior_equity):
+		"""One row per line and component of the statement of changes in equity, with the same cell of
+		the comparative block. Components of either period are kept, so both blocks have every column;
+		as in the report, those only in the comparative come last."""
+		self.set("equity_lines", [])
+		if not equity:
+			return
+		prior_rows = {row.line_code: row for row in prior_equity.rows} if prior_equity else {}
+		components = [component.line_code for component in equity.components]
+		components += [
+			component.line_code
+			for component in (prior_equity.components if prior_equity else [])
+			if component.line_code not in components
+		]
+		for row in equity.rows:
+			prior = prior_rows.get(row.line_code)
+			for component in components:
+				self.append(
+					"equity_lines",
+					{
+						"movement_line": row.line_code,
+						"label_id": row.label_id,
+						"label_en": row.label_en,
+						"line_type": row.line_type,
+						"component": component,
+						"amount": flt(row.amounts.get(component)),
+						"comparative_amount": flt(prior.amounts.get(component)) if prior else 0,
+					},
+				)
 
 	def _set_non_cash_transactions(self, cash_flows):
 		"""The investing and financing transactions without cash, left out of the cash flows and
@@ -395,6 +474,35 @@ class PSAKIDFinancialStatement(Document):
 					"in the ledger by {0}. Open Mapping Control to find the accounts."
 				).format(self._money(self.cash_difference))
 			)
+		if self.flags.invalid_equity_components:
+			messages.append(
+				_(
+					"{0} equity accounts have an Equity Component that is not an enabled equity line of the "
+					"statement of financial position. Correct their mappings in PSAK ID Account Mapping."
+				).format(self.flags.invalid_equity_components)
+			)
+		if flt(self.equity_difference):
+			messages.append(
+				_(
+					"The closing equity of the statement of changes in equity differs from the statement of "
+					"financial position by {0}. Open Mapping Control to find the accounts."
+				).format(self._money(self.equity_difference))
+			)
+		elif self.flags.equity_component_differences:
+			messages.append(
+				_(
+					"The closing balance of {0} in the statement of changes in equity differs from its line "
+					"in the statement of financial position. Open Mapping Control to find the accounts."
+				).format(", ".join(issue.report_line for issue in self.flags.equity_component_differences))
+			)
+		if flt(self.flags.comprehensive_income_difference):
+			messages.append(
+				_(
+					"Total comprehensive income in the statement of changes in equity differs from the "
+					"statement of profit or loss and other comprehensive income by {0}. Open Mapping "
+					"Control to find the accounts."
+				).format(self._money(self.flags.comprehensive_income_difference))
+			)
 		if flt(self.restatement_difference):
 			messages.append(
 				_(
@@ -496,6 +604,13 @@ class PSAKIDFinancialStatement(Document):
 					"Items Breakdown."
 				)
 			)
+		if self.equity_other_warnings and not strip_text(self.equity_other_note):
+			messages.append(
+				_(
+					"Other changes in equity are above the company threshold. Explain them in Other Changes "
+					"in Equity Explanation."
+				)
+			)
 		if messages:
 			frappe.throw(
 				"<br>".join(messages), title=_("The statement is not ready for review"), exc=StatementNotReady
@@ -513,15 +628,18 @@ class PSAKIDFinancialStatement(Document):
 			)
 
 	def _validate_unchanged_ledger(self):
-		stored = {(row.report_line, flt(row.amount, 2), flt(row.comparative_amount, 2)) for row in self.lines}
 		fresh = frappe.get_doc(self.as_dict())
 		fresh.compute()
 		changed = sorted(
-			row.report_line
-			for row in fresh.lines
-			if (row.report_line, flt(row.amount, 2), flt(row.comparative_amount, 2)) not in stored
+			set(_changed_lines(self.lines, fresh.lines, "report_line"))
+			| set(_changed_lines(self.equity_lines, fresh.equity_lines, "movement_line", "component"))
 		)
-		if changed or len(fresh.lines) != len(self.lines) or fresh.blocking_issues:
+		if (
+			changed
+			or len(fresh.lines) != len(self.lines)
+			or len(fresh.equity_lines) != len(self.equity_lines)
+			or fresh.blocking_issues
+		):
 			frappe.throw(
 				_(
 					"The ledger changed after the statement was reviewed ({0}). Send it back to Draft, where "
@@ -533,6 +651,16 @@ class PSAKIDFinancialStatement(Document):
 
 class StatementNotReady(frappe.ValidationError):
 	pass
+
+
+def _changed_lines(stored_rows, fresh_rows, *keys) -> list[str]:
+	"""The lines of ``fresh_rows`` whose amounts are not among ``stored_rows``."""
+
+	def values(row):
+		return (*(row.get(key) for key in keys), flt(row.amount, 2), flt(row.comparative_amount, 2))
+
+	stored = {values(row) for row in stored_rows}
+	return [row.get(keys[0]) for row in fresh_rows if values(row) not in stored]
 
 
 def statement_lines(doc, statement: str = PROFIT_OR_LOSS) -> list:

@@ -133,23 +133,26 @@ function set_to_date(frm) {
 function show_check_results(frm) {
 	if (frm.is_new() || !frm.doc.computed_on) return;
 	const escape = (text) => frappe.utils.escape_html(text).replace(/\n/g, "<br>");
+	const unexplained = (warnings, note) => warnings && !strip_html(note || "").trim();
 	let message, color;
 	if (frm.doc.blocking_issues) {
 		message = `<div>${__("{0} checks fail. The statement cannot be sent for review.", [
 			frm.doc.blocking_issues,
 		])}</div><div class="small">${escape(frm.doc.check_messages || "")}</div>`;
 		color = "red";
-	} else if (
-		frm.doc.other_items_warnings &&
-		!strip_html(frm.doc.other_items_note || "").trim()
-	) {
+	} else if (unexplained(frm.doc.other_items_warnings, frm.doc.other_items_note)) {
 		message = `<div>${__(
 			"Checks pass. Other Items lines are above the threshold: explain them in Other Items Breakdown."
 		)}</div><div class="small">${escape(frm.doc.other_items_warnings)}</div>`;
 		color = "orange";
-	} else if (frm.doc.other_items_warnings) {
+	} else if (unexplained(frm.doc.equity_other_warnings, frm.doc.equity_other_note)) {
 		message = `<div>${__(
-			"All checks pass. Other Items above the threshold are explained in Other Items Breakdown. Computed on {0}.",
+			"Checks pass. Other changes in equity are above the threshold: explain them in Other Changes in Equity Explanation."
+		)}</div><div class="small">${escape(frm.doc.equity_other_warnings)}</div>`;
+		color = "orange";
+	} else if (frm.doc.other_items_warnings || frm.doc.equity_other_warnings) {
+		message = `<div>${__(
+			"All checks pass. Amounts above the threshold are explained. Computed on {0}.",
 			[frappe.datetime.str_to_user(frm.doc.computed_on)]
 		)}</div>`;
 		color = "green";

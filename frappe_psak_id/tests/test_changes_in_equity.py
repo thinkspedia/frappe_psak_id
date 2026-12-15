@@ -1,4 +1,5 @@
 import frappe
+from frappe.model.workflow import apply_workflow
 
 from frappe_psak_id.psak_id.changes_in_equity import INVALID_EQUITY_COMPONENT, compute_changes_in_equity
 from frappe_psak_id.psak_id.checks import (
@@ -10,11 +11,15 @@ from frappe_psak_id.psak_id.checks import (
 	WARNING,
 	changes_in_equity_issues,
 )
+from frappe_psak_id.psak_id.doctype.psak_id_financial_statement.psak_id_financial_statement import (
+	StatementNotReady,
+)
 from frappe_psak_id.psak_id.report.psak_118_changes_in_equity.psak_118_changes_in_equity import execute
 from frappe_psak_id.psak_id.report.psak_id_mapping_control.psak_id_mapping_control import (
 	execute as mapping_control,
 )
 from frappe_psak_id.psak_id.statement import DISABLED_LINE, NOT_MAPPED
+from frappe_psak_id.tests.test_financial_statement import make_statement
 from frappe_psak_id.tests.utils import (
 	IntegrationTestCase,
 	get_account,
@@ -286,6 +291,61 @@ class TestChangesInEquity(IntegrationTestCase):
 		self.assertEqual((row.severity, row.amount, row.component), (WARNING, 5_000, "FP-EQ-OTH"))
 		self.assertTrue(row.subject.startswith("EQ-OTH") and "FP-EQ-OTH" in row.subject)
 		self.assertEqual(summary[-1]["value"], 0)
+
+	def _insert(self, doc):
+		# One statement per company and period: each test removes its own
+		doc.insert()
+		self.addCleanup(frappe.delete_doc, doc.doctype, doc.name, force=True)
+		return doc
+
+	def test_quarterly_package_presents_changes_in_equity_from_the_fiscal_year_start(self):
+		monthly = self._insert(make_statement(COMPANY, "2031-03-01", "2031-03-31"))
+		# BR-42: a monthly package has no statement of changes in equity
+		self.assertEqual((monthly.equity_lines, monthly.equity_difference), ([], 0))
+
+		doc = self._insert(
+			make_statement(
+				COMPANY, "2031-01-01", "2031-03-31", "Quarterly", comparative="Same Period Last Year"
+			)
+		)
+		cells = {(row.movement_line, row.component): row for row in doc.equity_lines}
+		self.assertEqual(
+			list(dict.fromkeys(row.component for row in doc.equity_lines)),
+			["FP-EQ-CAP", "FP-EQ-TREAS", "FP-EQ-OCI", "FP-EQ-RE", "FP-EQ-OTH"],
+		)
+		self.assertEqual(cells[("EQ-OPEN", "FP-EQ-RE")].amount, 300_000)
+		self.assertEqual(cells[("EQ-DIV", "FP-EQ-RE")].amount, -40_000)
+		self.assertEqual(cells[("EQ-CLOSE", "FP-EQ-RE")].amount, 420_000)
+		# The comparative block is the first quarter of 2030: share capital issued
+		self.assertEqual(cells[("EQ-ISSUE", "FP-EQ-CAP")].comparative_amount, 1_000_000)
+		self.assertEqual(cells[("EQ-CLOSE", "FP-EQ-CAP")].comparative_amount, 1_000_000)
+		self.assertEqual((doc.equity_difference, doc.blocking_issues), (0, 0))
+
+		# Other changes without a threshold are a warning that must be explained before review
+		self.assertIn("FP-EQ-OTH", doc.equity_other_warnings)
+		with self.assertRaises(StatementNotReady):
+			apply_workflow(doc, "Submit for Review")
+		doc.reload()
+		doc.equity_other_note = "Opening balance equity corrected."
+		doc.save()
+		self.assertEqual(apply_workflow(doc, "Submit for Review").workflow_state, "Under Review")
+
+	def test_equity_differences_block_the_review_of_a_quarterly_package(self):
+		self._set_threshold(10_000)
+		mapping = frappe.db.get_value(
+			"PSAK ID Account Mapping", {"company": COMPANY, "account": self.accounts.opening}
+		)
+		frappe.db.set_value("PSAK ID Account Mapping", mapping, "equity_component", "FP-EQ-RE")
+		self.addCleanup(
+			frappe.db.set_value, "PSAK ID Account Mapping", mapping, "equity_component", "FP-EQ-OTH"
+		)
+
+		doc = self._insert(make_statement(COMPANY, "2031-01-01", "2031-03-31", "Quarterly"))
+		self.assertEqual((doc.equity_difference, doc.equity_other_warnings), (0, ""))
+		self.assertEqual(doc.blocking_issues, 2)
+		self.assertIn("FP-EQ-RE, FP-EQ-OTH", doc.check_messages)
+		with self.assertRaises(StatementNotReady):
+			apply_workflow(doc, "Submit for Review")
 
 
 class TestChangesInEquityWithClosing(IntegrationTestCase):
