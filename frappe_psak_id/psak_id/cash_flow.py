@@ -19,6 +19,9 @@ an account that is not cash:
 * Vouchers without cash whose accounts all present their movements in investing or financing
   activities, such as a right-of-use asset against its lease liability, are not cash flows: they
   are left out and listed as non-cash transactions (BR-35).
+* Vouchers of equity accounts only, such as a transfer of a revaluation surplus to retained
+  earnings, are transfers between components of equity: neither cash flows nor investing or
+  financing transactions, so they are left out and not listed.
 * A revaluation of a cash account in a foreign currency is the effect of exchange rate changes
   on cash, presented after the three activities and taken out of the profit or loss it was
   booked to (BR-36).
@@ -110,8 +113,14 @@ def compute_cash_flows(
 		if line.source_line:
 			flows.add_amount(line.name, profit_amounts.get(line.source_line))
 	_add_profit_or_loss(context, flows)
-	non_cash = _non_cash_transactions(context)
-	_add_balance_sheet_movements(context, flows, non_cash)
+	transfers = _equity_transfers(context)
+	transfer_vouchers = {(row.voucher_type, row.voucher_no) for row in transfers}
+	non_cash = [
+		row
+		for row in _non_cash_transactions(context)
+		if (row.voucher_type, row.voucher_no) not in transfer_vouchers
+	]
+	_add_balance_sheet_movements(context, flows, non_cash + transfers)
 	_add_exchange_rate_effect(context, flows)
 
 	opening_cash = _cash_balance(context, add_days(from_date, -1))
@@ -316,10 +325,10 @@ def _reason(mapping, line, candidates) -> str:
 	return NO_MATCHING_CONDITION if candidates else NOT_MAPPED
 
 
-def _add_balance_sheet_movements(context, flows: _Flows, non_cash: list):
+def _add_balance_sheet_movements(context, flows: _Flows, left_out: list):
 	columns = _condition_columns(context.balance_sheet_mappings)
 	excluded = {}
-	for row in non_cash:
+	for row in left_out:
 		totals = excluded.setdefault(_group_key(row, columns), [0.0, 0.0])
 		totals[0] += flt(row.debit)
 		totals[1] += flt(row.credit)
@@ -390,9 +399,39 @@ def _non_cash_transactions(context) -> list:
 		.having(Sum(Case().when(gle.account.isin(accounts), 0).else_(1)) == 0)
 		.run(as_dict=True)
 	}
-	if not vouchers:
-		return []
+	return [
+		row
+		for rows in _voucher_rows(context, vouchers).values()
+		if all(_is_non_cash_movement(context, row) for row in rows)
+		for row in rows
+	]
 
+
+def _equity_transfers(context) -> list:
+	"""Rows of the vouchers whose accounts are all equity accounts, per account and condition
+	dimension values."""
+	gle = frappe.qb.DocType("GL Entry")
+	account = frappe.qb.DocType("Account")
+	vouchers = {
+		(row.voucher_type, row.voucher_no)
+		for row in _period_entries(context, gle)
+		.join(account)
+		.on(account.name == gle.account)
+		.select(gle.voucher_type, gle.voucher_no)
+		.groupby(gle.voucher_type, gle.voucher_no)
+		.having(Sum(Case().when(account.root_type == "Equity", 0).else_(1)) == 0)
+		.run(as_dict=True)
+	}
+	return [row for rows in _voucher_rows(context, vouchers).values() for row in rows]
+
+
+def _voucher_rows(context, vouchers: set) -> dict:
+	"""The period's GL Entries of these vouchers, per voucher, summed per account and condition
+	dimension values."""
+	if not vouchers:
+		return {}
+
+	gle = frappe.qb.DocType("GL Entry")
 	account = frappe.qb.DocType("Account")
 	group_columns = gl_group_columns(gle, _condition_columns(context.balance_sheet_mappings))
 	rows_by_voucher = {}
@@ -415,13 +454,7 @@ def _non_cash_transactions(context) -> list:
 	):
 		if (row.voucher_type, row.voucher_no) in vouchers:
 			rows_by_voucher.setdefault((row.voucher_type, row.voucher_no), []).append(row)
-
-	return [
-		row
-		for rows in rows_by_voucher.values()
-		if all(_is_non_cash_movement(context, row) for row in rows)
-		for row in rows
-	]
+	return rows_by_voucher
 
 
 def _is_non_cash_movement(context, row) -> bool:

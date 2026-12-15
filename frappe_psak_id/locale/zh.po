@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PSAK ID VERSION\n"
 "Report-Msgid-Bugs-To: helpdesk@thinkspedia.com\n"
-"POT-Creation-Date: 2026-12-15 04:42+0000\n"
+"POT-Creation-Date: 2026-12-15 05:26+0000\n"
 "PO-Revision-Date: 2026-11-23 12:08+0000\n"
 "Last-Translator: helpdesk@thinkspedia.com\n"
 "Language: zh\n"
@@ -2522,7 +2522,7 @@ msgstr ""
 msgid "The period is not closed"
 msgstr ""
 
-#: frappe_psak_id/psak_id/cash_flow.py:101
+#: frappe_psak_id/psak_id/cash_flow.py:104
 #: frappe_psak_id/psak_id/changes_in_equity.py:84
 #: frappe_psak_id/psak_id/report/psak_118_cash_flows/psak_118_cash_flows.py:61
 #: frappe_psak_id/psak_id/report/psak_118_changes_in_equity/psak_118_changes_in_equity.py:61
