@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PSAK ID VERSION\n"
 "Report-Msgid-Bugs-To: helpdesk@thinkspedia.com\n"
-"POT-Creation-Date: 2026-12-16 18:50+0000\n"
+"POT-Creation-Date: 2026-12-16 23:17+0000\n"
 "PO-Revision-Date: 2026-11-23 12:08+0000\n"
 "Last-Translator: helpdesk@thinkspedia.com\n"
 "Language: ja\n"
@@ -215,7 +215,7 @@ msgstr ""
 #. Label of the label_id (Data) field in DocType 'PSAK ID Fiscal Reconciliation
 #. Line'
 #: frappe_psak_id/psak_id/doctype/psak_id_fiscal_account/psak_id_fiscal_account.json:50
-#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_reconciliation/psak_id_fiscal_reconciliation.js:297
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_reconciliation/psak_id_fiscal_reconciliation.js:318
 #: frappe_psak_id/psak_id/doctype/psak_id_fiscal_reconciliation_line/psak_id_fiscal_reconciliation_line.json:46
 msgid "Account Name"
 msgstr ""
@@ -1076,7 +1076,7 @@ msgstr ""
 #. Adjustment'
 #: frappe_psak_id/psak_id/doctype/psak_id_compliance_obligation/psak_id_compliance_obligation.json:42
 #: frappe_psak_id/psak_id/doctype/psak_id_fiscal_adjustment/psak_id_fiscal_adjustment.json:46
-#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_reconciliation/psak_id_fiscal_reconciliation.js:297
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_reconciliation/psak_id_fiscal_reconciliation.js:318
 msgid "Code"
 msgstr ""
 
@@ -1402,11 +1402,11 @@ msgid "Corporate income tax is booked in equity, so ERPNext's net profit does no
 msgstr ""
 
 #: frappe_psak_id/psak_id/doctype/psak_id_fiscal_reconciliation/psak_id_fiscal_reconciliation.js:57
-#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_reconciliation/psak_id_fiscal_reconciliation.js:361
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_reconciliation/psak_id_fiscal_reconciliation.js:382
 msgid "Correct"
 msgstr ""
 
-#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_reconciliation/psak_id_fiscal_reconciliation.js:360
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_reconciliation/psak_id_fiscal_reconciliation.js:381
 #, python-brace-format
 msgid "Correct {0}"
 msgstr ""
@@ -2080,7 +2080,7 @@ msgstr ""
 #. Label of a Sidebar Item
 #: frappe_psak_id/psak_id/doctype/psak_id_financial_statement_line/psak_id_financial_statement_line.json:95
 #: frappe_psak_id/psak_id/doctype/psak_id_fiscal_account/psak_id_fiscal_account.json:62
-#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_reconciliation/psak_id_fiscal_reconciliation.js:244
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_reconciliation/psak_id_fiscal_reconciliation.js:258
 #: frappe_psak_id/psak_id/doctype/psak_id_fiscal_reconciliation_line/psak_id_fiscal_reconciliation_line.json:64
 #: frappe_psak_id/psak_id/doctype/psak_id_report_line/psak_id_report_line.json:54
 #: frappe_psak_id/psak_id/sidebar/psak_118/psak_118.json:92
@@ -2302,7 +2302,7 @@ msgstr ""
 msgid "From the PSAK ID Company Policy."
 msgstr ""
 
-#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_reconciliation/psak_id_fiscal_reconciliation.js:305
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_reconciliation/psak_id_fiscal_reconciliation.js:326
 msgid "From the inventory balance"
 msgstr ""
 
@@ -3424,7 +3424,7 @@ msgstr ""
 msgid "Open Voucher"
 msgstr ""
 
-#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_reconciliation/psak_id_fiscal_reconciliation.js:320
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_reconciliation/psak_id_fiscal_reconciliation.js:341
 msgid "Open the General Ledger"
 msgstr ""
 
@@ -4027,7 +4027,7 @@ msgstr ""
 #. Label of a Sidebar Item
 #: frappe_psak_id/psak_id/doctype/psak_id_financial_statement_line/psak_id_financial_statement_line.json:95
 #: frappe_psak_id/psak_id/doctype/psak_id_fiscal_account/psak_id_fiscal_account.json:62
-#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_reconciliation/psak_id_fiscal_reconciliation.js:238
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_reconciliation/psak_id_fiscal_reconciliation.js:252
 #: frappe_psak_id/psak_id/doctype/psak_id_fiscal_reconciliation_line/psak_id_fiscal_reconciliation_line.json:64
 #: frappe_psak_id/psak_id/doctype/psak_id_report_line/psak_id_report_line.json:54
 #: frappe_psak_id/psak_id/sidebar/psak_118/psak_118.json:74
@@ -4105,7 +4105,7 @@ msgstr ""
 #: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.js:96
 #: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.js:196
 #: frappe_psak_id/psak_id/doctype/psak_id_fiscal_reconciliation/psak_id_fiscal_reconciliation.js:98
-#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_reconciliation/psak_id_fiscal_reconciliation.js:348
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_reconciliation/psak_id_fiscal_reconciliation.js:369
 #: frappe_psak_id/psak_id/doctype/psak_id_management_performance_measure/psak_id_management_performance_measure.js:54
 #: frappe_psak_id/psak_id/doctype/psak_id_statement_mpm_change/psak_id_statement_mpm_change.json:61
 msgid "Reason"
@@ -5494,7 +5494,7 @@ msgid "This report cannot be extended."
 msgstr ""
 
 #: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.js:199
-#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_reconciliation/psak_id_fiscal_reconciliation.js:351
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_reconciliation/psak_id_fiscal_reconciliation.js:372
 msgid "This version is cancelled and kept. A new version is created to correct, review and approve again."
 msgstr ""
 
@@ -5863,7 +5863,7 @@ msgstr ""
 msgid "Why the statement was last sent back for changes."
 msgstr ""
 
-#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_reconciliation/psak_id_fiscal_reconciliation.js:307
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_reconciliation/psak_id_fiscal_reconciliation.js:328
 #, python-brace-format
 msgid "Worked back from {0} in the ledger and the inventory balances"
 msgstr ""
