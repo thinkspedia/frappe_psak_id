@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PSAK ID VERSION\n"
 "Report-Msgid-Bugs-To: helpdesk@thinkspedia.com\n"
-"POT-Creation-Date: 2026-12-16 09:37+0000\n"
+"POT-Creation-Date: 2026-12-16 09:39+0000\n"
 "PO-Revision-Date: 2026-11-23 12:08+0000\n"
 "Last-Translator: helpdesk@thinkspedia.com\n"
 "Language: zh\n"
@@ -36,7 +36,7 @@ msgstr ""
 msgid "A conditional mapping splits an account of this line by cost center or project. Open the General Ledger for one account."
 msgstr ""
 
-#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:145
+#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:146
 msgid "A final statement is not cancelled. Use Reopen: it keeps this version and creates a new one to correct."
 msgstr ""
 
@@ -60,7 +60,7 @@ msgstr ""
 msgid "A profit or loss line for income and expense accounts; a financial position line of the same category for asset, liability and equity accounts."
 msgstr ""
 
-#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:133
+#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:134
 msgid "A statement becomes final only when the CFO approves it."
 msgstr ""
 
@@ -73,17 +73,17 @@ msgstr ""
 msgid "A {0} line belongs to one of these categories: {1}."
 msgstr ""
 
-#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:675
+#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:676
 #, python-brace-format
 msgid "A {0} statement covers {1} whole months: from the first day of a month to the last day of its last month. Starting {2}, it ends {3}."
 msgstr ""
 
-#: frappe_psak_id/psak_id/report/psak_id_mapping_control/psak_id_mapping_control.py:144
+#: frappe_psak_id/psak_id/report/psak_id_mapping_control/psak_id_mapping_control.py:145
 #, python-brace-format
 msgid "Above the threshold of {0}. Explain it in a note of the statement, or map its accounts to more specific lines."
 msgstr ""
 
-#: frappe_psak_id/psak_id/report/psak_id_mapping_control/psak_id_mapping_control.py:209
+#: frappe_psak_id/psak_id/report/psak_id_mapping_control/psak_id_mapping_control.py:210
 #, python-brace-format
 msgid "Above the threshold of {0}. Explain it in a quarterly or yearly package, or set the cash flow lines of the equity account's mapping so the change is on a specific line."
 msgstr ""
@@ -129,7 +129,7 @@ msgstr ""
 msgid "Account {0} does not exist."
 msgstr ""
 
-#: frappe_psak_id/psak_id/report/psak_id_mapping_control/psak_id_mapping_control.py:93
+#: frappe_psak_id/psak_id/report/psak_id_mapping_control/psak_id_mapping_control.py:94
 msgid "Account, Line or Voucher"
 msgstr ""
 
@@ -154,9 +154,24 @@ msgstr ""
 msgid "Add Mapping"
 msgstr ""
 
+#. Option for the 'Change' (Select) field in DocType 'PSAK ID Statement MPM
+#. Change'
+#: frappe_psak_id/psak_id/doctype/psak_id_statement_mpm_change/psak_id_statement_mpm_change.json:31
+msgid "Added"
+msgstr ""
+
+#. Option for the 'Line Type' (Select) field in DocType 'PSAK ID Statement MPM
+#. Line'
 #. Label of the adjustment (Int) field in DocType 'PSAK ID Statement MPM Line'
-#: frappe_psak_id/psak_id/doctype/psak_id_statement_mpm_line/psak_id_statement_mpm_line.json:42
+#: frappe_psak_id/psak_id/doctype/psak_id_statement_mpm_line/psak_id_statement_mpm_line.json:36
+#: frappe_psak_id/psak_id/doctype/psak_id_statement_mpm_line/psak_id_statement_mpm_line.json:43
 msgid "Adjustment"
+msgstr ""
+
+#. Option for the 'Line Type' (Select) field in DocType 'PSAK ID Statement MPM
+#. Line'
+#: frappe_psak_id/psak_id/doctype/psak_id_statement_mpm_line/psak_id_statement_mpm_line.json:36
+msgid "Adjustment Line"
 msgstr ""
 
 #. Label of the adjustments (Table) field in DocType 'PSAK ID Management
@@ -233,9 +248,9 @@ msgstr ""
 #: frappe_psak_id/psak_id/doctype/psak_id_financial_statement_line/psak_id_financial_statement_line.json:77
 #: frappe_psak_id/psak_id/doctype/psak_id_non_cash_transaction/psak_id_non_cash_transaction.json:57
 #: frappe_psak_id/psak_id/doctype/psak_id_statement_equity_line/psak_id_statement_equity_line.json:62
-#: frappe_psak_id/psak_id/doctype/psak_id_statement_mpm_line/psak_id_statement_mpm_line.json:71
+#: frappe_psak_id/psak_id/doctype/psak_id_statement_mpm_line/psak_id_statement_mpm_line.json:72
 #: frappe_psak_id/psak_id/doctype/psak_id_transition_reconciliation_line/psak_id_transition_reconciliation_line.json:61
-#: frappe_psak_id/psak_id/report/psak_id_mapping_control/psak_id_mapping_control.py:96
+#: frappe_psak_id/psak_id/report/psak_id_mapping_control/psak_id_mapping_control.py:97
 msgid "Amount"
 msgstr ""
 
@@ -354,7 +369,7 @@ msgstr ""
 msgid "Asset"
 msgstr ""
 
-#: frappe_psak_id/psak_id/report/psak_id_mapping_control/psak_id_mapping_control.py:113
+#: frappe_psak_id/psak_id/report/psak_id_mapping_control/psak_id_mapping_control.py:114
 #, python-brace-format
 msgid "At {0}"
 msgstr ""
@@ -401,18 +416,21 @@ msgstr ""
 
 #. Label of the base_subtotal (Link) field in DocType 'PSAK ID Management
 #. Performance Measure'
+#. Option for the 'Line Type' (Select) field in DocType 'PSAK ID Statement MPM
+#. Line'
 #: frappe_psak_id/psak_id/doctype/psak_id_management_performance_measure/psak_id_management_performance_measure.json:82
+#: frappe_psak_id/psak_id/doctype/psak_id_statement_mpm_line/psak_id_statement_mpm_line.json:36
 msgid "Base Subtotal"
 msgstr ""
 
-#: frappe_psak_id/psak_id/report/psak_id_mapping_control/psak_id_mapping_control.py:249
+#: frappe_psak_id/psak_id/report/psak_id_mapping_control/psak_id_mapping_control.py:250
 msgid "Blocking"
 msgstr ""
 
 #. Label of the blocking_issues (Int) field in DocType 'PSAK ID Financial
 #. Statement'
 #: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.json:171
-#: frappe_psak_id/psak_id/report/psak_id_mapping_control/psak_id_mapping_control.py:267
+#: frappe_psak_id/psak_id/report/psak_id_mapping_control/psak_id_mapping_control.py:268
 msgid "Blocking Issues"
 msgstr ""
 
@@ -447,7 +465,7 @@ msgstr ""
 #. Statement'
 #: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.json:404
 #: frappe_psak_id/psak_id/report/psak_118_cash_flows/psak_118_cash_flows.py:149
-#: frappe_psak_id/psak_id/report/psak_id_mapping_control/psak_id_mapping_control.py:315
+#: frappe_psak_id/psak_id/report/psak_id_mapping_control/psak_id_mapping_control.py:316
 msgid "Cash Difference"
 msgstr ""
 
@@ -492,7 +510,7 @@ msgstr ""
 msgid "Cash and cash equivalents"
 msgstr ""
 
-#: frappe_psak_id/psak_id/report/psak_id_mapping_control/psak_id_mapping_control.py:167
+#: frappe_psak_id/psak_id/report/psak_id_mapping_control/psak_id_mapping_control.py:168
 msgid "Cash difference"
 msgstr ""
 
@@ -509,7 +527,7 @@ msgstr ""
 msgid "Category"
 msgstr ""
 
-#. Label of the change_type (Data) field in DocType 'PSAK ID Statement MPM
+#. Label of the change_type (Select) field in DocType 'PSAK ID Statement MPM
 #. Change'
 #: frappe_psak_id/psak_id/doctype/psak_id_statement_mpm_change/psak_id_statement_mpm_change.json:30
 msgid "Change"
@@ -534,6 +552,12 @@ msgstr ""
 msgid "Change to This Measure"
 msgstr ""
 
+#. Option for the 'Change' (Select) field in DocType 'PSAK ID Statement MPM
+#. Change'
+#: frappe_psak_id/psak_id/doctype/psak_id_statement_mpm_change/psak_id_statement_mpm_change.json:31
+msgid "Changed"
+msgstr ""
+
 #. Label of the section_equity (Section Break) field in DocType 'PSAK ID
 #. Financial Statement'
 #. Label of the equity_lines (Table) field in DocType 'PSAK ID Financial
@@ -552,7 +576,7 @@ msgstr ""
 msgid "Changes in This Fiscal Year"
 msgstr ""
 
-#: frappe_psak_id/psak_id/report/psak_id_mapping_control/psak_id_mapping_control.py:90
+#: frappe_psak_id/psak_id/report/psak_id_mapping_control/psak_id_mapping_control.py:91
 msgid "Check"
 msgstr ""
 
@@ -626,7 +650,7 @@ msgstr ""
 msgid "Choose the {0} the condition applies to."
 msgstr ""
 
-#: frappe_psak_id/psak_id/report/psak_id_mapping_control/psak_id_mapping_control.py:80
+#: frappe_psak_id/psak_id/report/psak_id_mapping_control/psak_id_mapping_control.py:81
 #, python-brace-format
 msgid "Choose the {0} to check."
 msgstr ""
@@ -644,7 +668,7 @@ msgstr ""
 msgid "Classification"
 msgstr ""
 
-#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:773
+#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:774
 #, python-brace-format
 msgid "Close {0} to {1} in ERPNext before approving: a closed Accounting Period covering it, or a Period Closing Voucher for an annual statement. Then no entry can change the approved amounts."
 msgstr ""
@@ -657,11 +681,11 @@ msgstr ""
 msgid "Closing Equity (PSAK 118)"
 msgstr ""
 
-#: frappe_psak_id/psak_id/report/psak_id_mapping_control/psak_id_mapping_control.py:169
+#: frappe_psak_id/psak_id/report/psak_id_mapping_control/psak_id_mapping_control.py:170
 msgid "Closing cash of the statement of cash flows differs from the balance of the accounts mapped to cash and cash equivalents. Set the missing cash flow lines listed above."
 msgstr ""
 
-#: frappe_psak_id/psak_id/report/psak_id_mapping_control/psak_id_mapping_control.py:188
+#: frappe_psak_id/psak_id/report/psak_id_mapping_control/psak_id_mapping_control.py:189
 msgid "Closing equity of the statement of changes in equity differs from equity in the statement of financial position. Map the equity accounts listed above."
 msgstr ""
 
@@ -690,7 +714,7 @@ msgstr ""
 #: frappe_psak_id/psak_id/report/psak_118_profit_or_loss/psak_118_profit_or_loss.js:10
 #: frappe_psak_id/psak_id/report/psak_118_profit_or_loss/psak_118_profit_or_loss.py:69
 #: frappe_psak_id/psak_id/report/psak_id_mapping_control/psak_id_mapping_control.js:11
-#: frappe_psak_id/psak_id/report/psak_id_mapping_control/psak_id_mapping_control.py:75
+#: frappe_psak_id/psak_id/report/psak_id_mapping_control/psak_id_mapping_control.py:76
 msgid "Company"
 msgstr ""
 
@@ -724,13 +748,13 @@ msgstr ""
 #: frappe_psak_id/psak_id/doctype/psak_id_expense_nature_line/psak_id_expense_nature_line.json:64
 #: frappe_psak_id/psak_id/doctype/psak_id_financial_statement_line/psak_id_financial_statement_line.json:86
 #: frappe_psak_id/psak_id/doctype/psak_id_statement_equity_line/psak_id_statement_equity_line.json:71
-#: frappe_psak_id/psak_id/doctype/psak_id_statement_mpm_line/psak_id_statement_mpm_line.json:89
+#: frappe_psak_id/psak_id/doctype/psak_id_statement_mpm_line/psak_id_statement_mpm_line.json:90
 msgid "Comparative Amount"
 msgstr ""
 
 #. Label of the comparative_tax_effect (Currency) field in DocType 'PSAK ID
 #. Statement MPM Line'
-#: frappe_psak_id/psak_id/doctype/psak_id_statement_mpm_line/psak_id_statement_mpm_line.json:98
+#: frappe_psak_id/psak_id/doctype/psak_id_statement_mpm_line/psak_id_statement_mpm_line.json:97
 msgid "Comparative Income Tax Effect"
 msgstr ""
 
@@ -761,7 +785,7 @@ msgstr ""
 msgid "Comprehensive Income Difference"
 msgstr ""
 
-#: frappe_psak_id/psak_id/report/psak_id_mapping_control/psak_id_mapping_control.py:199
+#: frappe_psak_id/psak_id/report/psak_id_mapping_control/psak_id_mapping_control.py:200
 msgid "Comprehensive income difference"
 msgstr ""
 
@@ -799,7 +823,7 @@ msgstr ""
 msgid "Condition Value"
 msgstr ""
 
-#: frappe_psak_id/psak_id/report/psak_id_mapping_control/psak_id_mapping_control.py:136
+#: frappe_psak_id/psak_id/report/psak_id_mapping_control/psak_id_mapping_control.py:137
 msgid "Conflicting mappings"
 msgstr ""
 
@@ -877,16 +901,16 @@ msgstr ""
 #. Label of the erpnext_bs_difference (Currency) field in DocType 'PSAK ID
 #. Financial Statement'
 #: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.json:396
-#: frappe_psak_id/psak_id/report/psak_id_mapping_control/psak_id_mapping_control.py:148
-#: frappe_psak_id/psak_id/report/psak_id_mapping_control/psak_id_mapping_control.py:287
+#: frappe_psak_id/psak_id/report/psak_id_mapping_control/psak_id_mapping_control.py:149
+#: frappe_psak_id/psak_id/report/psak_id_mapping_control/psak_id_mapping_control.py:288
 msgid "Difference to ERPNext Balance Sheet"
 msgstr ""
 
 #. Label of the erpnext_pl_difference (Currency) field in DocType 'PSAK ID
 #. Financial Statement'
 #: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.json:196
-#: frappe_psak_id/psak_id/report/psak_id_mapping_control/psak_id_mapping_control.py:213
-#: frappe_psak_id/psak_id/report/psak_id_mapping_control/psak_id_mapping_control.py:279
+#: frappe_psak_id/psak_id/report/psak_id_mapping_control/psak_id_mapping_control.py:214
+#: frappe_psak_id/psak_id/report/psak_id_mapping_control/psak_id_mapping_control.py:280
 msgid "Difference to ERPNext Profit and Loss"
 msgstr ""
 
@@ -983,7 +1007,7 @@ msgstr ""
 #. Financial Statement'
 #: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.json:425
 #: frappe_psak_id/psak_id/report/psak_118_changes_in_equity/psak_118_changes_in_equity.py:162
-#: frappe_psak_id/psak_id/report/psak_id_mapping_control/psak_id_mapping_control.py:316
+#: frappe_psak_id/psak_id/report/psak_id_mapping_control/psak_id_mapping_control.py:317
 msgid "Equity Difference"
 msgstr ""
 
@@ -993,11 +1017,11 @@ msgstr ""
 msgid "Equity accounts only: the other comprehensive income line their movements are presented in."
 msgstr ""
 
-#: frappe_psak_id/psak_id/report/psak_id_mapping_control/psak_id_mapping_control.py:192
+#: frappe_psak_id/psak_id/report/psak_id_mapping_control/psak_id_mapping_control.py:193
 msgid "Equity component difference"
 msgstr ""
 
-#: frappe_psak_id/psak_id/report/psak_id_mapping_control/psak_id_mapping_control.py:186
+#: frappe_psak_id/psak_id/report/psak_id_mapping_control/psak_id_mapping_control.py:187
 msgid "Equity difference"
 msgstr ""
 
@@ -1159,7 +1183,7 @@ msgstr ""
 msgid "First day PSAK 118 applies. Statements in that year show the prior year restated for comparison."
 msgstr ""
 
-#: frappe_psak_id/psak_id/report/psak_id_mapping_control/psak_id_mapping_control.py:102
+#: frappe_psak_id/psak_id/report/psak_id_mapping_control/psak_id_mapping_control.py:103
 msgid "Fix"
 msgstr ""
 
@@ -1213,7 +1237,7 @@ msgstr ""
 
 #. Label of the effective_date (Date) field in DocType 'PSAK ID Statement MPM
 #. Change'
-#: frappe_psak_id/psak_id/doctype/psak_id_statement_mpm_change/psak_id_statement_mpm_change.json:38
+#: frappe_psak_id/psak_id/doctype/psak_id_statement_mpm_change/psak_id_statement_mpm_change.json:39
 msgid "From"
 msgstr ""
 
@@ -1226,7 +1250,7 @@ msgstr ""
 #: frappe_psak_id/psak_id/report/psak_118_profit_or_loss/psak_118_profit_or_loss.js:18
 #: frappe_psak_id/psak_id/report/psak_118_profit_or_loss/psak_118_profit_or_loss.py:70
 #: frappe_psak_id/psak_id/report/psak_id_mapping_control/psak_id_mapping_control.js:19
-#: frappe_psak_id/psak_id/report/psak_id_mapping_control/psak_id_mapping_control.py:76
+#: frappe_psak_id/psak_id/report/psak_id_mapping_control/psak_id_mapping_control.py:77
 msgid "From Date"
 msgstr ""
 
@@ -1249,7 +1273,7 @@ msgstr ""
 msgid "Function Line"
 msgstr ""
 
-#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:942
+#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:943
 msgid "Give the reason for reopening the statement."
 msgstr ""
 
@@ -1262,20 +1286,20 @@ msgstr ""
 msgid "Give the reason for sending the measure back."
 msgstr ""
 
-#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:743
-#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:925
+#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:744
+#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:926
 msgid "Give the reason for sending the statement back."
 msgstr ""
 
-#: frappe_psak_id/psak_id/report/psak_id_mapping_control/psak_id_mapping_control.py:123
+#: frappe_psak_id/psak_id/report/psak_id_mapping_control/psak_id_mapping_control.py:124
 msgid "Has a balance at the end of the period but no mapping in force then. Map it to a financial position line."
 msgstr ""
 
-#: frappe_psak_id/psak_id/report/psak_id_mapping_control/psak_id_mapping_control.py:157
+#: frappe_psak_id/psak_id/report/psak_id_mapping_control/psak_id_mapping_control.py:158
 msgid "Has a balance but its mapping has no cash flow line, so its movements would be left out of the statement of cash flows. Set the Cash Flow Line of the mapping."
 msgstr ""
 
-#: frappe_psak_id/psak_id/report/psak_id_mapping_control/psak_id_mapping_control.py:119
+#: frappe_psak_id/psak_id/report/psak_id_mapping_control/psak_id_mapping_control.py:120
 msgid "Has a balance but no mapping in force at the end of the period. Map it to a line."
 msgstr ""
 
@@ -1341,7 +1365,7 @@ msgstr ""
 #. Label of the tax_effect (Currency) field in DocType 'PSAK ID Statement MPM
 #. Line'
 #: frappe_psak_id/psak_id/doctype/psak_id_mpm_adjustment/psak_id_mpm_adjustment.json:98
-#: frappe_psak_id/psak_id/doctype/psak_id_statement_mpm_line/psak_id_statement_mpm_line.json:80
+#: frappe_psak_id/psak_id/doctype/psak_id_statement_mpm_line/psak_id_statement_mpm_line.json:81
 msgid "Income Tax Effect"
 msgstr ""
 
@@ -1364,11 +1388,11 @@ msgstr ""
 msgid "Industry"
 msgstr ""
 
-#: frappe_psak_id/psak_id/report/psak_id_mapping_control/psak_id_mapping_control.py:249
+#: frappe_psak_id/psak_id/report/psak_id_mapping_control/psak_id_mapping_control.py:250
 msgid "Information"
 msgstr ""
 
-#: frappe_psak_id/psak_id/report/psak_id_mapping_control/psak_id_mapping_control.py:179
+#: frappe_psak_id/psak_id/report/psak_id_mapping_control/psak_id_mapping_control.py:180
 msgid "Invalid equity component"
 msgstr ""
 
@@ -1409,12 +1433,12 @@ msgstr ""
 msgid "Is Group"
 msgstr ""
 
-#: frappe_psak_id/psak_id/report/psak_id_mapping_control/psak_id_mapping_control.py:181
+#: frappe_psak_id/psak_id/report/psak_id_mapping_control/psak_id_mapping_control.py:182
 #, python-brace-format
 msgid "Its Equity Component {0} is not an enabled equity line of the statement of financial position, so it is left out of the statement of changes in equity. Set another Equity Component in its mapping."
 msgstr ""
 
-#: frappe_psak_id/psak_id/report/psak_id_mapping_control/psak_id_mapping_control.py:163
+#: frappe_psak_id/psak_id/report/psak_id_mapping_control/psak_id_mapping_control.py:164
 msgid "Its cash effect in the period is left out of the statement of cash flows. Set the Cash Flow Line of its mapping."
 msgstr ""
 
@@ -1436,8 +1460,8 @@ msgstr ""
 #: frappe_psak_id/psak_id/doctype/psak_id_mpm_adjustment/psak_id_mpm_adjustment.json:38
 #: frappe_psak_id/psak_id/doctype/psak_id_report_line/psak_id_report_line.json:121
 #: frappe_psak_id/psak_id/doctype/psak_id_statement_equity_line/psak_id_statement_equity_line.json:39
-#: frappe_psak_id/psak_id/doctype/psak_id_statement_mpm_change/psak_id_statement_mpm_change.json:52
-#: frappe_psak_id/psak_id/doctype/psak_id_statement_mpm_line/psak_id_statement_mpm_line.json:63
+#: frappe_psak_id/psak_id/doctype/psak_id_statement_mpm_change/psak_id_statement_mpm_change.json:53
+#: frappe_psak_id/psak_id/doctype/psak_id_statement_mpm_line/psak_id_statement_mpm_line.json:64
 #: frappe_psak_id/psak_id/doctype/psak_id_transition_reconciliation_line/psak_id_transition_reconciliation_line.json:45
 msgid "Label (English)"
 msgstr ""
@@ -1460,8 +1484,8 @@ msgstr ""
 #: frappe_psak_id/psak_id/doctype/psak_id_mpm_adjustment/psak_id_mpm_adjustment.json:31
 #: frappe_psak_id/psak_id/doctype/psak_id_report_line/psak_id_report_line.json:111
 #: frappe_psak_id/psak_id/doctype/psak_id_statement_equity_line/psak_id_statement_equity_line.json:33
-#: frappe_psak_id/psak_id/doctype/psak_id_statement_mpm_change/psak_id_statement_mpm_change.json:46
-#: frappe_psak_id/psak_id/doctype/psak_id_statement_mpm_line/psak_id_statement_mpm_line.json:57
+#: frappe_psak_id/psak_id/doctype/psak_id_statement_mpm_change/psak_id_statement_mpm_change.json:47
+#: frappe_psak_id/psak_id/doctype/psak_id_statement_mpm_line/psak_id_statement_mpm_line.json:58
 #: frappe_psak_id/psak_id/doctype/psak_id_transition_reconciliation_line/psak_id_transition_reconciliation_line.json:39
 msgid "Label (Indonesian)"
 msgstr ""
@@ -1488,7 +1512,7 @@ msgstr ""
 msgid "Left"
 msgstr ""
 
-#: frappe_psak_id/psak_id/report/psak_id_mapping_control/psak_id_mapping_control.py:175
+#: frappe_psak_id/psak_id/report/psak_id_mapping_control/psak_id_mapping_control.py:176
 msgid "Left out of investing and financing cash flows and disclosed as a non-cash transaction. Check that no cash was paid or received."
 msgstr ""
 
@@ -1539,7 +1563,7 @@ msgstr ""
 #. Line'
 #. Label of the line_type (Select) field in DocType 'PSAK ID Report Line'
 #. Label of the line_type (Data) field in DocType 'PSAK ID Statement Equity
-#. Label of the line_type (Data) field in DocType 'PSAK ID Statement MPM Line'
+#. Label of the line_type (Select) field in DocType 'PSAK ID Statement MPM
 #: frappe_psak_id/psak_id/doctype/psak_id_financial_statement_line/psak_id_financial_statement_line.json:54
 #: frappe_psak_id/psak_id/doctype/psak_id_report_line/psak_id_report_line.json:64
 #: frappe_psak_id/psak_id/doctype/psak_id_statement_equity_line/psak_id_statement_equity_line.json:45
@@ -1614,11 +1638,11 @@ msgstr ""
 msgid "Map accounts to an operating, investing or financing line of the {0}; {1} is not one."
 msgstr ""
 
-#: frappe_psak_id/psak_id/report/psak_id_mapping_control/psak_id_mapping_control.py:133
+#: frappe_psak_id/psak_id/report/psak_id_mapping_control/psak_id_mapping_control.py:134
 msgid "Mapped to a disabled line"
 msgstr ""
 
-#: frappe_psak_id/psak_id/report/psak_id_mapping_control/psak_id_mapping_control.py:134
+#: frappe_psak_id/psak_id/report/psak_id_mapping_control/psak_id_mapping_control.py:135
 #, python-brace-format
 msgid "Mapped to {0}, which is disabled. Map the account to another line."
 msgstr ""
@@ -1650,7 +1674,7 @@ msgstr ""
 msgid "Mappings without a cash flow line get the line of the template from Valid From, in a new dated mapping; income and expenses outside operating profit that the template gives no line get the other cash flows of their activity. Statements before that date do not change."
 msgstr ""
 
-#: frappe_psak_id/psak_id/report/psak_id_mapping_control/psak_id_mapping_control.py:138
+#: frappe_psak_id/psak_id/report/psak_id_mapping_control/psak_id_mapping_control.py:139
 #, python-brace-format
 msgid "Mappings {0} match the same entries at priority {1} and name different lines. Give one of them a smaller priority number."
 msgstr ""
@@ -1668,8 +1692,11 @@ msgstr ""
 
 #. Label of the mpm (Data) field in DocType 'PSAK ID Statement MPM Change'
 #. Label of the mpm (Data) field in DocType 'PSAK ID Statement MPM Line'
+#. Option for the 'Line Type' (Select) field in DocType 'PSAK ID Statement MPM
+#. Line'
 #: frappe_psak_id/psak_id/doctype/psak_id_statement_mpm_change/psak_id_statement_mpm_change.json:22
 #: frappe_psak_id/psak_id/doctype/psak_id_statement_mpm_line/psak_id_statement_mpm_line.json:27
+#: frappe_psak_id/psak_id/doctype/psak_id_statement_mpm_line/psak_id_statement_mpm_line.json:36
 msgid "Measure"
 msgstr ""
 
@@ -1727,7 +1754,7 @@ msgstr ""
 msgid "No Longer Used"
 msgstr ""
 
-#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:547
+#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:548
 msgid "No PSAK 201 line"
 msgstr ""
 
@@ -1737,20 +1764,20 @@ msgstr ""
 msgid "No Tax Effect"
 msgstr ""
 
-#: frappe_psak_id/psak_id/report/psak_id_mapping_control/psak_id_mapping_control.py:335
+#: frappe_psak_id/psak_id/report/psak_id_mapping_control/psak_id_mapping_control.py:336
 msgid "No blocking issues. Review the warnings before sending the statement for review."
 msgstr ""
 
-#: frappe_psak_id/psak_id/report/psak_id_mapping_control/psak_id_mapping_control.py:155
-#: frappe_psak_id/psak_id/report/psak_id_mapping_control/psak_id_mapping_control.py:161
+#: frappe_psak_id/psak_id/report/psak_id_mapping_control/psak_id_mapping_control.py:156
+#: frappe_psak_id/psak_id/report/psak_id_mapping_control/psak_id_mapping_control.py:162
 msgid "No cash flow line"
 msgstr ""
 
-#: frappe_psak_id/psak_id/report/psak_id_mapping_control/psak_id_mapping_control.py:333
+#: frappe_psak_id/psak_id/report/psak_id_mapping_control/psak_id_mapping_control.py:334
 msgid "No issues. The statement of this period can be sent for review."
 msgstr ""
 
-#: frappe_psak_id/psak_id/report/psak_id_mapping_control/psak_id_mapping_control.py:127
+#: frappe_psak_id/psak_id/report/psak_id_mapping_control/psak_id_mapping_control.py:128
 msgid "No matching condition"
 msgstr ""
 
@@ -1761,7 +1788,7 @@ msgstr ""
 msgid "Non-cash Transactions"
 msgstr ""
 
-#: frappe_psak_id/psak_id/report/psak_id_mapping_control/psak_id_mapping_control.py:173
+#: frappe_psak_id/psak_id/report/psak_id_mapping_control/psak_id_mapping_control.py:174
 msgid "Non-cash transaction"
 msgstr ""
 
@@ -1785,8 +1812,8 @@ msgstr ""
 msgid "Not Used From"
 msgstr ""
 
-#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:559
 #: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:560
+#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:561
 msgid "Not mapped"
 msgstr ""
 
@@ -1848,7 +1875,7 @@ msgstr ""
 msgid "One policy per company. PSAK ID statements can only be prepared for companies that have a policy."
 msgstr ""
 
-#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:908
+#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:909
 msgid "Only Draft or Reopened statements are recomputed. Send this one back to Draft first."
 msgstr ""
 
@@ -1856,7 +1883,7 @@ msgstr ""
 msgid "Only Investing or Financing lines can follow Operating."
 msgstr ""
 
-#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:939
+#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:940
 msgid "Only a final statement can be reopened."
 msgstr ""
 
@@ -1864,7 +1891,7 @@ msgstr ""
 msgid "Only a measure awaiting approval is sent back."
 msgstr ""
 
-#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:920
+#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:921
 msgid "Only a statement under review or awaiting approval is sent back."
 msgstr ""
 
@@ -1872,7 +1899,7 @@ msgstr ""
 msgid "Only an Accounting Head or the CFO can change an approved measure."
 msgstr ""
 
-#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:936
+#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:937
 msgid "Only an Accounting Head or the CFO can reopen a final statement."
 msgstr ""
 
@@ -2028,19 +2055,19 @@ msgstr ""
 msgid "Other Items Warnings"
 msgstr ""
 
-#: frappe_psak_id/psak_id/report/psak_id_mapping_control/psak_id_mapping_control.py:142
+#: frappe_psak_id/psak_id/report/psak_id_mapping_control/psak_id_mapping_control.py:143
 msgid "Other Items above threshold"
 msgstr ""
 
-#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:753
+#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:754
 msgid "Other Items lines are above the company threshold. Explain what they consist of in Other Items Breakdown."
 msgstr ""
 
-#: frappe_psak_id/psak_id/report/psak_id_mapping_control/psak_id_mapping_control.py:206
+#: frappe_psak_id/psak_id/report/psak_id_mapping_control/psak_id_mapping_control.py:207
 msgid "Other changes in equity above threshold"
 msgstr ""
 
-#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:760
+#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:761
 msgid "Other changes in equity are above the company threshold. Explain them in Other Changes in Equity Explanation."
 msgstr ""
 
@@ -2230,12 +2257,12 @@ msgid "PSAK ID Statement Equity Line"
 msgstr ""
 
 #. Name of a DocType
-#: frappe_psak_id/psak_id/doctype/psak_id_statement_mpm_change/psak_id_statement_mpm_change.json:80
+#: frappe_psak_id/psak_id/doctype/psak_id_statement_mpm_change/psak_id_statement_mpm_change.json:81
 msgid "PSAK ID Statement MPM Change"
 msgstr ""
 
 #. Name of a DocType
-#: frappe_psak_id/psak_id/doctype/psak_id_statement_mpm_line/psak_id_statement_mpm_line.json:117
+#: frappe_psak_id/psak_id/doctype/psak_id_statement_mpm_line/psak_id_statement_mpm_line.json:116
 msgid "PSAK ID Statement MPM Line"
 msgstr ""
 
@@ -2274,7 +2301,7 @@ msgstr ""
 msgid "Performance Measures"
 msgstr ""
 
-#: frappe_psak_id/psak_id/report/psak_id_mapping_control/psak_id_mapping_control.py:92
+#: frappe_psak_id/psak_id/report/psak_id_mapping_control/psak_id_mapping_control.py:93
 msgid "Period"
 msgstr ""
 
@@ -2432,7 +2459,7 @@ msgstr ""
 #: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.js:96
 #: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.js:194
 #: frappe_psak_id/psak_id/doctype/psak_id_management_performance_measure/psak_id_management_performance_measure.js:54
-#: frappe_psak_id/psak_id/doctype/psak_id_statement_mpm_change/psak_id_statement_mpm_change.json:60
+#: frappe_psak_id/psak_id/doctype/psak_id_statement_mpm_change/psak_id_statement_mpm_change.json:61
 msgid "Reason"
 msgstr ""
 
@@ -2513,7 +2540,7 @@ msgstr ""
 msgid "Reopened On"
 msgstr ""
 
-#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:949
+#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:950
 #, python-brace-format
 msgid "Reopened: {0}"
 msgstr ""
@@ -2533,7 +2560,7 @@ msgstr ""
 #: frappe_psak_id/psak_id/doctype/psak_id_mapping_template_row/psak_id_mapping_template_row.json:54
 #: frappe_psak_id/psak_id/doctype/psak_id_mpm_adjustment/psak_id_mpm_adjustment.json:62
 #: frappe_psak_id/psak_id/doctype/psak_id_mpm_adjustment/psak_id_mpm_adjustment.json:71
-#: frappe_psak_id/psak_id/doctype/psak_id_statement_mpm_line/psak_id_statement_mpm_line.json:48
+#: frappe_psak_id/psak_id/doctype/psak_id_statement_mpm_line/psak_id_statement_mpm_line.json:49
 msgid "Report Line"
 msgstr ""
 
@@ -2587,7 +2614,7 @@ msgstr ""
 msgid "Required when other changes in equity are above the company threshold: what they consist of."
 msgstr ""
 
-#: frappe_psak_id/psak_id/report/psak_id_mapping_control/psak_id_mapping_control.py:288
+#: frappe_psak_id/psak_id/report/psak_id_mapping_control/psak_id_mapping_control.py:289
 msgid "Restated Balance Sheet Difference"
 msgstr ""
 
@@ -2606,11 +2633,11 @@ msgstr ""
 #. Label of the restatement_difference (Currency) field in DocType 'PSAK ID
 #. Financial Statement'
 #: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.json:205
-#: frappe_psak_id/psak_id/report/psak_id_mapping_control/psak_id_mapping_control.py:307
+#: frappe_psak_id/psak_id/report/psak_id_mapping_control/psak_id_mapping_control.py:308
 msgid "Restatement Difference"
 msgstr ""
 
-#: frappe_psak_id/psak_id/report/psak_id_mapping_control/psak_id_mapping_control.py:219
+#: frappe_psak_id/psak_id/report/psak_id_mapping_control/psak_id_mapping_control.py:220
 msgid "Restatement difference"
 msgstr ""
 
@@ -2828,7 +2855,7 @@ msgstr ""
 msgid "Send to CFO"
 msgstr ""
 
-#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:745
+#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:746
 #: frappe_psak_id/psak_id/doctype/psak_id_management_performance_measure/psak_id_management_performance_measure.py:209
 #, python-brace-format
 msgid "Sent back to {0}: {1}"
@@ -2863,7 +2890,7 @@ msgstr ""
 msgid "Settings"
 msgstr ""
 
-#: frappe_psak_id/psak_id/report/psak_id_mapping_control/psak_id_mapping_control.py:91
+#: frappe_psak_id/psak_id/report/psak_id_mapping_control/psak_id_mapping_control.py:92
 msgid "Severity"
 msgstr ""
 
@@ -2912,7 +2939,7 @@ msgstr ""
 msgid "Skipped"
 msgstr ""
 
-#: frappe_psak_id/psak_id/report/psak_id_mapping_control/psak_id_mapping_control.py:129
+#: frappe_psak_id/psak_id/report/psak_id_mapping_control/psak_id_mapping_control.py:130
 msgid "Some entries match none of the account's conditional mappings. Add a mapping without a condition as the fallback."
 msgstr ""
 
@@ -3001,6 +3028,12 @@ msgstr ""
 msgid "Stop Using {0}"
 msgstr ""
 
+#. Option for the 'Change' (Select) field in DocType 'PSAK ID Statement MPM
+#. Change'
+#: frappe_psak_id/psak_id/doctype/psak_id_statement_mpm_change/psak_id_statement_mpm_change.json:31
+msgid "Stopped"
+msgstr ""
+
 #. Label of the stopped_by (Link) field in DocType 'PSAK ID Management
 #. Performance Measure'
 #: frappe_psak_id/psak_id/doctype/psak_id_management_performance_measure/psak_id_management_performance_measure.json:267
@@ -3057,7 +3090,7 @@ msgstr ""
 #. Label of the tax_rate (Percent) field in DocType 'PSAK ID Statement MPM
 #. Line'
 #: frappe_psak_id/psak_id/doctype/psak_id_mpm_adjustment/psak_id_mpm_adjustment.json:115
-#: frappe_psak_id/psak_id/doctype/psak_id_statement_mpm_line/psak_id_statement_mpm_line.json:105
+#: frappe_psak_id/psak_id/doctype/psak_id_statement_mpm_line/psak_id_statement_mpm_line.json:104
 msgid "Tax Rate"
 msgstr ""
 
@@ -3124,7 +3157,7 @@ msgstr ""
 msgid "The Other Items threshold cannot be negative."
 msgstr ""
 
-#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:812
+#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:813
 msgid "The amounts no longer match the ledger"
 msgstr ""
 
@@ -3134,7 +3167,7 @@ msgstr ""
 msgid "The cash flow line the movements of the account are presented in. Income and expense rows: only for an item presented outside operating activities or not in cash."
 msgstr ""
 
-#: frappe_psak_id/psak_id/report/psak_id_mapping_control/psak_id_mapping_control.py:194
+#: frappe_psak_id/psak_id/report/psak_id_mapping_control/psak_id_mapping_control.py:195
 msgid "The closing balance of this component differs from its line in the statement of financial position, because an account's Equity Component is not its report line. Make them the same, or map the account to the line of its component."
 msgstr ""
 
@@ -3143,17 +3176,17 @@ msgstr ""
 msgid "The closing balance of {0} differs from the statement of financial position by {1}, because an account's Equity Component is not its report line."
 msgstr ""
 
-#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:644
+#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:645
 #, python-brace-format
 msgid "The closing balance of {0} in the statement of changes in equity differs from its line in the statement of financial position. Open Mapping Control to find the accounts."
 msgstr ""
 
-#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:623
+#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:624
 #, python-brace-format
 msgid "The closing cash of the statement of cash flows differs from the cash and cash equivalents in the ledger by {0}. Open Mapping Control to find the accounts."
 msgstr ""
 
-#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:637
+#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:638
 #, python-brace-format
 msgid "The closing equity of the statement of changes in equity differs from the statement of financial position by {0}. Open Mapping Control to find the accounts."
 msgstr ""
@@ -3183,7 +3216,7 @@ msgstr ""
 msgid "The income tax effect of adjustments to management-defined performance measures uses this rate, unless an adjustment sets its own. Change it when the company is taxed at another rate, such as a qualifying public company."
 msgstr ""
 
-#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:809
+#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:810
 #, python-brace-format
 msgid "The ledger or a performance measure changed after the statement was reviewed ({0}). Send it back to Draft, where it is recomputed on the next review."
 msgstr ""
@@ -3199,7 +3232,7 @@ msgstr ""
 msgid "The measure is valid from {0}. Stop using it on that date or later."
 msgstr ""
 
-#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:777
+#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:778
 msgid "The period is not closed"
 msgstr ""
 
@@ -3208,7 +3241,7 @@ msgstr ""
 #: frappe_psak_id/psak_id/report/psak_118_cash_flows/psak_118_cash_flows.py:61
 #: frappe_psak_id/psak_id/report/psak_118_changes_in_equity/psak_118_changes_in_equity.py:61
 #: frappe_psak_id/psak_id/report/psak_118_profit_or_loss/psak_118_profit_or_loss.py:76
-#: frappe_psak_id/psak_id/report/psak_id_mapping_control/psak_id_mapping_control.py:82
+#: frappe_psak_id/psak_id/report/psak_id_mapping_control/psak_id_mapping_control.py:83
 #: frappe_psak_id/psak_id/statement.py:93
 msgid "The period starts after it ends."
 msgstr ""
@@ -3223,11 +3256,11 @@ msgstr ""
 msgid "The prior year under PSAK 201, as in ERPNext's Profit and Loss, and the PSAK 118 lines its amounts are presented in."
 msgstr ""
 
-#: frappe_psak_id/psak_id/report/psak_id_mapping_control/psak_id_mapping_control.py:215
+#: frappe_psak_id/psak_id/report/psak_id_mapping_control/psak_id_mapping_control.py:216
 msgid "The profit or loss differs from ERPNext's Profit and Loss by this amount. Map the accounts listed above; nothing is absorbed into a line."
 msgstr ""
 
-#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:594
+#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:595
 #, python-brace-format
 msgid "The profit or loss differs from ERPNext's Profit and Loss by {0}. Open Mapping Control to find the accounts."
 msgstr ""
@@ -3243,23 +3276,23 @@ msgstr ""
 msgid "The public communications that use this measure, such as the annual report, press releases or investor presentations. A measure used only inside the company is not disclosed."
 msgstr ""
 
-#: frappe_psak_id/psak_id/report/psak_id_mapping_control/psak_id_mapping_control.py:221
+#: frappe_psak_id/psak_id/report/psak_id_mapping_control/psak_id_mapping_control.py:222
 msgid "The restated prior year differs from its PSAK 201 profit or loss (ERPNext's Profit and Loss). Restating only reclassifies, so map the accounts listed for the restated period."
 msgstr ""
 
-#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:659
+#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:660
 #, python-brace-format
 msgid "The restated prior year differs from its PSAK 201 profit or loss by {0}. Map the prior year's accounts in Mapping Control."
 msgstr ""
 
-#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:609
+#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:610
 #, python-brace-format
 msgid "The restated statement of financial position on {0} differs from ERPNext's Balance Sheet by {1}. Map the prior year's accounts in Mapping Control."
 msgstr ""
 
 #. Description of the 'Adjustment' (Int) field in DocType 'PSAK ID Statement
 #. MPM Line'
-#: frappe_psak_id/psak_id/doctype/psak_id_statement_mpm_line/psak_id_statement_mpm_line.json:39
+#: frappe_psak_id/psak_id/doctype/psak_id_statement_mpm_line/psak_id_statement_mpm_line.json:40
 msgid "The row of the adjustment in the definition."
 msgstr ""
 
@@ -3272,7 +3305,7 @@ msgstr ""
 msgid "The source line {0} must belong to another statement than {1}."
 msgstr ""
 
-#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:766
+#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:767
 msgid "The statement is not ready for review"
 msgstr ""
 
@@ -3282,11 +3315,11 @@ msgstr ""
 msgid "The statement of changes in equity of a quarterly or annual package: one row per line and component of equity."
 msgstr ""
 
-#: frappe_psak_id/psak_id/report/psak_id_mapping_control/psak_id_mapping_control.py:150
+#: frappe_psak_id/psak_id/report/psak_id_mapping_control/psak_id_mapping_control.py:151
 msgid "The statement of financial position differs from ERPNext's Balance Sheet by this amount. Map the balance sheet accounts listed above. Profit or loss accounts left unmapped since the start of the fiscal year also leave their profit out of retained earnings."
 msgstr ""
 
-#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:601
+#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:602
 #, python-brace-format
 msgid "The statement of financial position differs from ERPNext's Balance Sheet by {0}. Open Mapping Control to find the accounts."
 msgstr ""
@@ -3403,7 +3436,7 @@ msgstr ""
 #: frappe_psak_id/psak_id/report/psak_118_profit_or_loss/psak_118_profit_or_loss.js:26
 #: frappe_psak_id/psak_id/report/psak_118_profit_or_loss/psak_118_profit_or_loss.py:71
 #: frappe_psak_id/psak_id/report/psak_id_mapping_control/psak_id_mapping_control.js:27
-#: frappe_psak_id/psak_id/report/psak_id_mapping_control/psak_id_mapping_control.py:77
+#: frappe_psak_id/psak_id/report/psak_id_mapping_control/psak_id_mapping_control.py:78
 msgid "To Date"
 msgstr ""
 
@@ -3441,12 +3474,12 @@ msgstr ""
 msgid "Total assets, and total liabilities and equity, less ERPNext's Balance Sheet on the end date. Must be zero."
 msgstr ""
 
-#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:651
+#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:652
 #, python-brace-format
 msgid "Total comprehensive income in the statement of changes in equity differs from the statement of profit or loss and other comprehensive income by {0}. Open Mapping Control to find the accounts."
 msgstr ""
 
-#: frappe_psak_id/psak_id/report/psak_id_mapping_control/psak_id_mapping_control.py:201
+#: frappe_psak_id/psak_id/report/psak_id_mapping_control/psak_id_mapping_control.py:202
 msgid "Total comprehensive income of the statement of changes in equity differs from the statement of profit or loss and other comprehensive income. Check that the OCI lines of the equity accounts and the Equity Component of retained earnings are enabled."
 msgstr ""
 
@@ -3495,11 +3528,11 @@ msgstr ""
 msgid "Unmapped Accounts"
 msgstr ""
 
-#: frappe_psak_id/psak_id/report/psak_id_mapping_control/psak_id_mapping_control.py:118
+#: frappe_psak_id/psak_id/report/psak_id_mapping_control/psak_id_mapping_control.py:119
 msgid "Unmapped account"
 msgstr ""
 
-#: frappe_psak_id/psak_id/report/psak_id_mapping_control/psak_id_mapping_control.py:121
+#: frappe_psak_id/psak_id/report/psak_id_mapping_control/psak_id_mapping_control.py:122
 msgid "Unmapped balance sheet account"
 msgstr ""
 
@@ -3547,11 +3580,11 @@ msgstr ""
 msgid "Voucher Type"
 msgstr ""
 
-#: frappe_psak_id/psak_id/report/psak_id_mapping_control/psak_id_mapping_control.py:249
+#: frappe_psak_id/psak_id/report/psak_id_mapping_control/psak_id_mapping_control.py:250
 msgid "Warning"
 msgstr ""
 
-#: frappe_psak_id/psak_id/report/psak_id_mapping_control/psak_id_mapping_control.py:273
+#: frappe_psak_id/psak_id/report/psak_id_mapping_control/psak_id_mapping_control.py:274
 msgid "Warnings"
 msgstr ""
 
@@ -3560,11 +3593,11 @@ msgstr ""
 #. Label of the explanation (Small Text) field in DocType 'PSAK ID Statement
 #. MPM Change'
 #: frappe_psak_id/psak_id/doctype/psak_id_management_performance_measure/psak_id_management_performance_measure.json:194
-#: frappe_psak_id/psak_id/doctype/psak_id_statement_mpm_change/psak_id_statement_mpm_change.json:68
+#: frappe_psak_id/psak_id/doctype/psak_id_statement_mpm_change/psak_id_statement_mpm_change.json:69
 msgid "What Changed and Its Effects"
 msgstr ""
 
-#: frappe_psak_id/psak_id/report/psak_id_mapping_control/psak_id_mapping_control.py:101
+#: frappe_psak_id/psak_id/report/psak_id_mapping_control/psak_id_mapping_control.py:102
 msgid "What To Do"
 msgstr ""
 
@@ -3647,7 +3680,7 @@ msgstr ""
 msgid "You are not allowed to see the statements of {0}."
 msgstr ""
 
-#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:811
+#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:812
 msgid "check results"
 msgstr ""
 
@@ -3664,33 +3697,33 @@ msgstr ""
 msgid "{0} (Restated)"
 msgstr ""
 
-#: frappe_psak_id/psak_id/report/psak_id_mapping_control/psak_id_mapping_control.py:111
-#: frappe_psak_id/psak_id/report/psak_id_mapping_control/psak_id_mapping_control.py:115
+#: frappe_psak_id/psak_id/report/psak_id_mapping_control/psak_id_mapping_control.py:112
+#: frappe_psak_id/psak_id/report/psak_id_mapping_control/psak_id_mapping_control.py:116
 #, python-brace-format
 msgid "{0} (restated)"
 msgstr ""
 
-#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:388
+#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:389
 #, python-brace-format
 msgid "{0} ({1}) is left out until the CFO approves it."
 msgstr ""
 
-#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:430
+#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:431
 #, python-brace-format
 msgid "{0} ({1}) is reconciled to {2}, which this statement does not present. Revise the measure with another base subtotal."
 msgstr ""
 
-#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:364
+#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:365
 #, python-brace-format
 msgid "{0} ({1}) no longer fits the statement. Revise it. {2}"
 msgstr ""
 
-#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:382
+#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:383
 #, python-brace-format
 msgid "{0} ({1}): row {2} has no effect, because {3} is on the other side of the base subtotal. Check its direction."
 msgstr ""
 
-#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:375
+#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:376
 #, python-brace-format
 msgid "{0} ({1}): rows {2} and {3} both adjust {4}. Revise the measure."
 msgstr ""
@@ -3700,12 +3733,12 @@ msgstr ""
 msgid "{0} accounts with a balance are not mapped to a PSAK 118 line ({1}). They are left out of the statement, so it does not match ERPNext's Profit and Loss yet. Map them in PSAK ID Account Mapping."
 msgstr ""
 
-#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:587
+#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:588
 #, python-brace-format
 msgid "{0} accounts with a balance have no PSAK 118 line. Map them in Mapping Control."
 msgstr ""
 
-#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:616
+#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:617
 #, python-brace-format
 msgid "{0} accounts with a balance or movements have no cash flow line. Mapping Control lists them; set the Cash Flow Line of their mappings in PSAK ID Account Mapping."
 msgstr ""
@@ -3715,7 +3748,7 @@ msgstr ""
 msgid "{0} accounts with movements in the period have no cash flow line ({1}). They are left out of the statement, so the closing cash does not match the ledger yet. Set their Cash Flow Line in PSAK ID Account Mapping."
 msgstr ""
 
-#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:721
+#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:722
 #, python-brace-format
 msgid "{0} already covers this company, period and finance book. Open that statement."
 msgstr ""
@@ -3739,7 +3772,7 @@ msgstr ""
 msgid "{0} and {1} more"
 msgstr ""
 
-#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:702
+#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:703
 #, python-brace-format
 msgid "{0} applies PSAK 118 from {1}. In that first year the comparative is the prior year restated with this year's mappings: choose Restated Prior Year."
 msgstr ""
@@ -3754,7 +3787,7 @@ msgstr ""
 msgid "{0} checks fail. The statement cannot be sent for review."
 msgstr ""
 
-#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:630
+#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:631
 #, python-brace-format
 msgid "{0} equity accounts have an Equity Component that is not an enabled equity line of the statement of financial position. Correct their mappings in PSAK ID Account Mapping."
 msgstr ""
@@ -3865,8 +3898,8 @@ msgstr ""
 msgid "{0} vouchers are non-cash transactions of investing or financing activities ({1}). They are left out of the cash flows and disclosed as non-cash transactions."
 msgstr ""
 
-#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:220
-#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:227
+#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:221
+#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:228
 #, python-brace-format
 msgid "{0}: {1} is above the threshold of {2}."
 msgstr ""

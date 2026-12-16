@@ -137,6 +137,11 @@ def find_cycle(formulas: dict[str, list[FormulaTerm]]) -> list[str] | None:
 	return None
 
 
+def label_field() -> str:
+	"""The label to name a line or a measure by in a message to the user."""
+	return "label_id" if (frappe.local.lang or "").startswith("id") else "label_en"
+
+
 def _subtotal(code: str, label_id: str, label_en: str, formula: str, mandatory: int = 0) -> dict:
 	return {
 		"line_code": code,

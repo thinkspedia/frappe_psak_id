@@ -15,7 +15,7 @@ import frappe
 from frappe import _
 from frappe.utils import flt, getdate
 
-from frappe_psak_id.psak_id.report_lines import PROFIT_OR_LOSS
+from frappe_psak_id.psak_id.report_lines import PROFIT_OR_LOSS, label_field
 from frappe_psak_id.psak_id.statement import (
 	effective_category,
 	evaluate_lines,
@@ -108,7 +108,7 @@ def specified_subtotal(base_subtotal: str, adjustments, subtotals: SubtotalLines
 		return None
 	for code in STANDARD_SUBTOTALS:
 		if code in subtotals.lines and result == subtotals.of(code):
-			return subtotals.lines[code].label_en
+			return subtotals.lines[code].get(label_field())
 	if result == {**operating_profit, ASSOCIATES_LINE: 1}:
 		return _("operating profit or loss and the share of profit of associates and joint ventures")
 	return None

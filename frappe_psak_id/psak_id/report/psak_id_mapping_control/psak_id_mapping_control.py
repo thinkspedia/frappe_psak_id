@@ -40,6 +40,7 @@ from frappe_psak_id.psak_id.checks import (
 	changes_in_equity_issues,
 	run_checks,
 )
+from frappe_psak_id.psak_id.report_lines import label_field
 from frappe_psak_id.psak_id.statement import (
 	DISABLED_LINE,
 	NO_MATCHING_CONDITION,
@@ -251,7 +252,7 @@ def _severity_label(severity: str) -> str:
 
 def _line_labels() -> dict:
 	# Disabled lines are not part of the statement, so their labels come from the master
-	field = "label_id" if (frappe.local.lang or "").startswith("id") else "label_en"
+	field = label_field()
 	return {
 		row.name: f"{row.name} {row[field] or row.label_en}"
 		for row in frappe.get_all("PSAK ID Report Line", fields=["name", "label_id", "label_en"])

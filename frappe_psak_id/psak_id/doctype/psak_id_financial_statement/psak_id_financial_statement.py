@@ -70,6 +70,7 @@ from frappe_psak_id.psak_id.report_lines import (
 	FINANCIAL_POSITION,
 	OTHER_COMPREHENSIVE_INCOME,
 	PROFIT_OR_LOSS,
+	label_field,
 )
 from frappe_psak_id.psak_id.statement import (
 	CONTINUING_OPERATIONS_LINE,
@@ -362,7 +363,7 @@ class PSAKIDFinancialStatement(Document):
 			if error:
 				errors.append(
 					_("{0} ({1}) no longer fits the statement. Revise it. {2}").format(
-						measure.label_en, name, strip_text(error)
+						measure.get(label_field()), name, strip_text(error)
 					)
 				)
 				continue
@@ -373,7 +374,7 @@ class PSAKIDFinancialStatement(Document):
 				for overlap in reconciliation.overlaps:
 					errors.append(
 						_("{0} ({1}): rows {2} and {3} both adjust {4}. Revise the measure.").format(
-							measure.label_en, name, *overlap.rows, overlap.account
+							measure.get(label_field()), name, *overlap.rows, overlap.account
 						)
 					)
 				for row in reconciliation.misplaced:
@@ -381,10 +382,10 @@ class PSAKIDFinancialStatement(Document):
 						_(
 							"{0} ({1}): row {2} has no effect, because {3} is on the other side of the base "
 							"subtotal. Check its direction."
-						).format(measure.label_en, name, row.row, row.account)
+						).format(measure.get(label_field()), name, row.row, row.account)
 					)
 		for name in measures.pending:
-			label = frappe.db.get_value(MEASURE, name, "label_en")
+			label = frappe.db.get_value(MEASURE, name, label_field())
 			warnings.append(_("{0} ({1}) is left out until the CFO approves it.").format(label, name))
 		self.set(
 			"mpm_changes",
@@ -429,7 +430,7 @@ class PSAKIDFinancialStatement(Document):
 					_(
 						"{0} ({1}) is reconciled to {2}, which this statement does not present. Revise the "
 						"measure with another base subtotal."
-					).format(measure.label_en, measure.name, lines[base].label_en)
+					).format(measure.get(label_field()), measure.name, lines[base].get(label_field()))
 				)
 		append(MPM_BASE, lines[base], (result.base_amount, prior.base_amount if prior else 0), base)
 
