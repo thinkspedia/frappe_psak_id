@@ -16,7 +16,7 @@ class TestWorkspace(IntegrationTestCase):
 		workspace = frappe.get_doc("Workspace", WORKSPACE)
 		self.assertEqual(workspace.module, "PSAK ID")
 		labels = {row.label for row in workspace.number_cards}
-		self.assertEqual(len(labels), 4)
+		self.assertEqual(len(labels), 6)
 		for row in workspace.number_cards:
 			self.assertTrue(frappe.db.exists("Number Card", row.number_card_name))
 		# The page finds a block's widget by its label, not by the card's name
@@ -43,20 +43,29 @@ class TestWorkspace(IntegrationTestCase):
 			},
 			reports,
 		)
-		self.assertIn("PSAK ID Management Performance Measure", {row.link_to for row in workspace.links})
+		self.assertLessEqual(
+			{
+				"PSAK ID Management Performance Measure",
+				"PSAK ID Compliance Deadline",
+				"PSAK ID Compliance Obligation",
+			},
+			{row.link_to for row in workspace.links},
+		)
 
 	def test_sidebar_links_exist(self):
 		if not frappe.db.exists("DocType", "Sidebar"):
 			self.skipTest("Frappe version without module sidebars")
 		sidebar = frappe.get_doc("Sidebar", {"module": "PSAK ID"})
 		links = [item for item in sidebar.items if item.type == "Link"]
-		self.assertEqual(len(links), 13)
+		self.assertEqual(len(links), 15)
 		self.assertLessEqual(
 			{
 				"PSAK 118 Financial Position",
 				"PSAK 118 Changes in Equity",
 				"PSAK 118 Cash Flows",
 				"PSAK ID Management Performance Measure",
+				"PSAK ID Compliance Deadline",
+				"PSAK ID Compliance Obligation",
 			},
 			{item.link_to for item in links},
 		)

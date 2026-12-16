@@ -26,7 +26,7 @@ PSAK ID adds the PSAK 118 presentation on top of ERPNext's General Ledger. It on
 
 ## Scope
 
-> Release 1 is out as version 1.0.0 and release 2 as version 1.24.3: the statement of financial position, other comprehensive income, the statement of cash flows, the statement of changes in equity and management-defined performance measures. Release 3 is planned.
+> Release 1 is out as version 1.0.0 and release 2 as version 1.24.3: the statement of financial position, other comprehensive income, the statement of cash flows, the statement of changes in equity and management-defined performance measures. Release 3 has started with the compliance calendar.
 
 | Release | Scope |
 |---|---|
@@ -79,6 +79,11 @@ PSAK ID adds the PSAK 118 presentation on top of ERPNext's General Ledger. It on
   - Approval needs the period closed in ERPNext and an unchanged ledger.
   - A Final statement is frozen and locks the mappings it used. Reopen keeps it as a cancelled version and creates an amendment.
 - **Export**: a bilingual A4 PDF of the package (each statement on its own pages, letter head, running header, page numbers, DRAFT or CANCELLED watermark, approval sheet, and all performance measures in one note), an Excel workbook with a sheet per statement whose subtotals are formulas, and structured data in Excel or CSV.
+- **Compliance Calendar**: the due dates of the reports a company must submit, for the next twelve months. It works for any company, also one that reports under SAK EP or SAK EMKM.
+  - The company policy sets who has to report what: the legal form, whether the company is public, and the work of the public accountant on its interim statements. A limited company gets its annual tax return, general meeting and annual report to the Ministry of Law; a public company also its reports to OJK and IDX.
+  - **Compliance Obligation** holds the rule of each due date with its regulation and the day it was last checked. Check them when a regulation changes: the app does not follow the regulators.
+  - Record the submission with its receipt number or evidence, the deed date that the Ministry of Law's term counts from, or an extension of the tax return.
+  - Accounting Heads and CFOs are reminded 14 days and three days before a due date, and when it has passed.
 - **Workspace** "PSAK 118" with number cards and shortcuts, opened from the PSAK ID tile on the apps screen.
 
 Every statement total reconciles with ERPNext's Profit and Loss and Balance Sheet for the same company, period and filters, and the statement shows the differences, which must be zero. Closing cash agrees with the ledger's cash and cash equivalents, and closing equity with the statement of financial position. PSAK ID never writes to the General Ledger, journal entries or ERPNext's own reports.
@@ -87,9 +92,9 @@ Every statement total reconciles with ERPNext's Profit and Loss and Balance Shee
 
 | Role | Can |
 |---|---|
-| PSAK ID - Accounting - Staff | Read the policy and mappings, prepare statements and submit them for review |
-| PSAK ID - Accounting - Head | Maintain the company policy, report lines, mappings and templates, define performance measures, apply templates, review statements, send them to the CFO or back to draft, reopen a final statement |
-| PSAK ID - CFO | Approve performance measures or send them back, approve statements (Final) or return them to review, reopen a final statement |
+| PSAK ID - Accounting - Staff | Read the policy and mappings, prepare statements and submit them for review, record submissions and extensions in the compliance calendar |
+| PSAK ID - Accounting - Head | Maintain the company policy, report lines, mappings and templates, define performance measures and compliance obligations, reopen a closed deadline, apply templates, review statements, send them to the CFO or back to draft, reopen a final statement |
+| PSAK ID - CFO | Approve performance measures or send them back, approve statements (Final) or return them to review, reopen a final statement, record submissions and extensions in the compliance calendar |
 | PSAK ID - Auditor | Read everything, including the change history of PSAK ID documents, and print or export |
 
 The Accounting Head reviews what staff prepare, so the role does not create or edit draft statements. In a small company, give one person both the Staff and the Head roles.
@@ -111,11 +116,15 @@ Limit a user to their companies with a User Permission on Company.
 6. As staff or head, create a **PSAK ID Financial Statement** for the period, add note numbers and explain Other Items and other changes in equity above their thresholds. Then **Submit for Review**.
 7. Close the period in ERPNext (Accounting Period, or a Period Closing Voucher for an annual statement). Then the head sends the statement to the CFO, who approves it.
 
+For the compliance calendar, fill in the **Compliance Calendar** section of the company policy. Only the legal form is needed to start; add a holiday list, so that due dates move past public holidays. The deadlines appear in **PSAK ID Compliance Deadline**, as a list or a calendar.
+
 ### Good to know
 
 - **A measure used only inside the company is not an MPM.** PSAK 118 asks for the note only for measures used in public communications, such as the annual report, press releases or investor presentations.
 - **Adjust the ledger, not the statement.** Corrections, including audit adjustments to the prior year, are journal entries in ERPNext. Post the prior year's audit adjustments before preparing the next year's statements, so that the restated comparatives include them.
 - **Mappings are dated.** To reclassify an account, add a mapping with a later start date. A mapping used by a final statement cannot be changed. Restated comparatives use the mappings of the reporting period.
+- **The cash flow statement uses the indirect method.** OJK rule VIII.G.7 asks public companies for the direct method, which PSAK ID does not offer yet. A public company needs to prepare that statement outside PSAK ID.
+- **The calendar is a reminder, not legal or tax advice.** Confirm the due dates that apply to your company with your adviser.
 - **One statement per company, period and finance book.** To correct a Final statement, use **Reopen**: the final version is kept as cancelled and prints with a CANCELLED watermark.
 
 ## Compatibility

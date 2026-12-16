@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PSAK ID VERSION\n"
 "Report-Msgid-Bugs-To: helpdesk@thinkspedia.com\n"
-"POT-Creation-Date: 2026-12-16 12:11+0000\n"
+"POT-Creation-Date: 2026-12-16 12:31+0000\n"
 "PO-Revision-Date: 2026-11-23 12:08+0000\n"
 "Last-Translator: helpdesk@thinkspedia.com\n"
 "Language: zh\n"
@@ -26,7 +26,17 @@ msgstr ""
 
 #. Header text in the PSAK 118 Workspace
 #: frappe_psak_id/psak_id/workspace/psak_118/psak_118.json:3
+msgid "<span class=\"h4\"><b>Compliance</b></span>"
+msgstr ""
+
+#. Header text in the PSAK 118 Workspace
+#: frappe_psak_id/psak_id/workspace/psak_118/psak_118.json:3
 msgid "<span class=\"h4\"><b>PSAK 118</b></span>"
+msgstr ""
+
+#. Header text in the PSAK 118 Workspace
+#: frappe_psak_id/psak_id/workspace/psak_118/psak_118.json:3
+msgid "<span class=\"h4\"><b>Shortcuts</b></span>"
 msgstr ""
 
 #: frappe_psak_id/psak_id/report/psak_118_cash_flows/psak_118_cash_flows.js:146
@@ -442,12 +452,12 @@ msgid "Authority"
 msgstr ""
 
 #. Label of a number card in the PSAK 118 Workspace
-#: frappe_psak_id/psak_id/workspace/psak_118/psak_118.json:174
+#: frappe_psak_id/psak_id/workspace/psak_118/psak_118.json:203
 msgid "Awaiting CFO Approval"
 msgstr ""
 
 #. Label of a number card in the PSAK 118 Workspace
-#: frappe_psak_id/psak_id/workspace/psak_118/psak_118.json:170
+#: frappe_psak_id/psak_id/workspace/psak_118/psak_118.json:199
 msgid "Awaiting Review"
 msgstr ""
 
@@ -596,8 +606,8 @@ msgstr ""
 
 #. Label of a Sidebar Item
 #. Label of a Link in the PSAK 118 Workspace
-#: frappe_psak_id/psak_id/sidebar/psak_118/psak_118.json:289
-#: frappe_psak_id/psak_id/workspace/psak_118/psak_118.json:156
+#: frappe_psak_id/psak_id/sidebar/psak_118/psak_118.json:342
+#: frappe_psak_id/psak_id/workspace/psak_118/psak_118.json:185
 msgid "Change History"
 msgstr ""
 
@@ -816,8 +826,8 @@ msgstr ""
 
 #. Label of a Sidebar Item
 #. Label of a Link in the PSAK 118 Workspace
-#: frappe_psak_id/psak_id/sidebar/psak_118/psak_118.json:252
-#: frappe_psak_id/psak_id/workspace/psak_118/psak_118.json:136
+#: frappe_psak_id/psak_id/sidebar/psak_118/psak_118.json:305
+#: frappe_psak_id/psak_id/workspace/psak_118/psak_118.json:165
 msgid "Company Policy"
 msgstr ""
 
@@ -870,11 +880,34 @@ msgstr ""
 msgid "Completed with a cash flow line"
 msgstr ""
 
+#. Label of a Sidebar Item
+#. Label of a Card Break in the PSAK 118 Workspace
+#: frappe_psak_id/psak_id/sidebar/psak_118/psak_118.json:235
+#: frappe_psak_id/psak_id/workspace/psak_118/psak_118.json:127
+msgid "Compliance"
+msgstr ""
+
 #. Label of the section_compliance (Section Break) field in DocType 'PSAK ID
 #. Company Policy'
+#. Label of a shortcut in the PSAK 118 Workspace
 #: frappe_psak_id/psak_id/compliance_reminders.py:144
 #: frappe_psak_id/psak_id/doctype/psak_id_company_policy/psak_id_company_policy.json:243
+#: frappe_psak_id/psak_id/workspace/psak_118/psak_118.json:268
 msgid "Compliance Calendar"
+msgstr ""
+
+#. Label of a Sidebar Item
+#. Label of a Link in the PSAK 118 Workspace
+#: frappe_psak_id/psak_id/sidebar/psak_118/psak_118.json:252
+#: frappe_psak_id/psak_id/workspace/psak_118/psak_118.json:136
+msgid "Compliance Deadlines"
+msgstr ""
+
+#. Label of a Sidebar Item
+#. Label of a Link in the PSAK 118 Workspace
+#: frappe_psak_id/psak_id/sidebar/psak_118/psak_118.json:270
+#: frappe_psak_id/psak_id/workspace/psak_118/psak_118.json:146
+msgid "Compliance Obligations"
 msgstr ""
 
 #. Label of the component (Link) field in DocType 'PSAK ID Statement Equity
@@ -1131,13 +1164,18 @@ msgstr ""
 msgid "Due dates before this day are left out. Filled in with today when left empty."
 msgstr ""
 
+#. Label of a number card in the PSAK 118 Workspace
+#: frappe_psak_id/psak_id/workspace/psak_118/psak_118.json:215
+msgid "Due in 30 Days"
+msgstr ""
+
 #. Label of a shortcut in the PSAK 118 Workspace
-#: frappe_psak_id/psak_id/workspace/psak_118/psak_118.json:223
+#: frappe_psak_id/psak_id/workspace/psak_118/psak_118.json:260
 msgid "ERPNext Balance Sheet"
 msgstr "ERPNext 资产负债表"
 
 #. Label of a shortcut in the PSAK 118 Workspace
-#: frappe_psak_id/psak_id/workspace/psak_118/psak_118.json:215
+#: frappe_psak_id/psak_id/workspace/psak_118/psak_118.json:252
 msgid "ERPNext Profit and Loss"
 msgstr ""
 
@@ -1202,7 +1240,7 @@ msgstr ""
 msgid "Enter when the report is due before you enable this obligation."
 msgstr ""
 
-#: frappe_psak_id/psak_id/doctype/psak_id_compliance_deadline/psak_id_compliance_deadline.py:177
+#: frappe_psak_id/psak_id/doctype/psak_id_compliance_deadline/psak_id_compliance_deadline.py:223
 #, python-brace-format
 msgid "Enter {0}."
 msgstr ""
@@ -1374,7 +1412,7 @@ msgid "Final Tax"
 msgstr ""
 
 #. Label of a number card in the PSAK 118 Workspace
-#: frappe_psak_id/psak_id/workspace/psak_118/psak_118.json:182
+#: frappe_psak_id/psak_id/workspace/psak_118/psak_118.json:211
 msgid "Final This Year"
 msgstr ""
 
@@ -1597,7 +1635,7 @@ msgstr ""
 msgid "Give the reason for sending the statement back."
 msgstr ""
 
-#: frappe_psak_id/psak_id/doctype/psak_id_compliance_deadline/psak_id_compliance_deadline.py:189
+#: frappe_psak_id/psak_id/doctype/psak_id_compliance_deadline/psak_id_compliance_deadline.py:235
 msgid "Give the reason."
 msgstr ""
 
@@ -1878,7 +1916,7 @@ msgid "Last day to submit the report."
 msgstr ""
 
 #. Label of a quick_list in the PSAK 118 Workspace
-#: frappe_psak_id/psak_id/workspace/psak_118/psak_118.json:191
+#: frappe_psak_id/psak_id/workspace/psak_118/psak_118.json:228
 msgid "Latest Financial Statements"
 msgstr ""
 
@@ -2193,7 +2231,7 @@ msgid "Net Profit in ERPNext Profit and Loss"
 msgstr ""
 
 #. Label of a shortcut in the PSAK 118 Workspace
-#: frappe_psak_id/psak_id/workspace/psak_118/psak_118.json:200
+#: frappe_psak_id/psak_id/workspace/psak_118/psak_118.json:237
 msgid "New Financial Statement"
 msgstr ""
 
@@ -2606,13 +2644,18 @@ msgstr ""
 msgid "Overdue"
 msgstr ""
 
+#. Label of a number card in the PSAK 118 Workspace
+#: frappe_psak_id/psak_id/workspace/psak_118/psak_118.json:219
+msgid "Overdue Reports"
+msgstr ""
+
 #: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.js:63
 msgid "PDF"
 msgstr ""
 
 #. Title of a Sidebar
 #. Name of a Workspace
-#: frappe_psak_id/psak_id/sidebar/psak_118/psak_118.json:305
+#: frappe_psak_id/psak_id/sidebar/psak_118/psak_118.json:358
 #: frappe_psak_id/psak_id/workspace/psak_118/psak_118.json:13
 msgid "PSAK 118"
 msgstr ""
@@ -2843,8 +2886,8 @@ msgstr ""
 
 #. Label of a Sidebar Item
 #. Label of a Link in the PSAK 118 Workspace
-#: frappe_psak_id/psak_id/sidebar/psak_118/psak_118.json:270
-#: frappe_psak_id/psak_id/workspace/psak_118/psak_118.json:146
+#: frappe_psak_id/psak_id/sidebar/psak_118/psak_118.json:323
+#: frappe_psak_id/psak_id/workspace/psak_118/psak_118.json:175
 msgid "Performance Measures"
 msgstr ""
 
@@ -3504,8 +3547,8 @@ msgstr ""
 
 #. Label of a Sidebar Item
 #. Label of a Card Break in the PSAK 118 Workspace
-#: frappe_psak_id/psak_id/sidebar/psak_118/psak_118.json:235
-#: frappe_psak_id/psak_id/workspace/psak_118/psak_118.json:127
+#: frappe_psak_id/psak_id/sidebar/psak_118/psak_118.json:288
+#: frappe_psak_id/psak_id/workspace/psak_118/psak_118.json:156
 msgid "Settings"
 msgstr ""
 
@@ -4134,7 +4177,7 @@ msgstr ""
 msgid "This deadline is already open."
 msgstr ""
 
-#: frappe_psak_id/psak_id/doctype/psak_id_compliance_deadline/psak_id_compliance_deadline.py:165
+#: frappe_psak_id/psak_id/doctype/psak_id_compliance_deadline/psak_id_compliance_deadline.py:211
 msgid "This deadline is closed. An Accounting Head can reopen it."
 msgstr ""
 
@@ -4315,7 +4358,7 @@ msgstr ""
 #. Statement'
 #. Label of a number card in the PSAK 118 Workspace
 #: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.json:178
-#: frappe_psak_id/psak_id/workspace/psak_118/psak_118.json:178
+#: frappe_psak_id/psak_id/workspace/psak_118/psak_118.json:207
 msgid "Unmapped Accounts"
 msgstr ""
 
@@ -4333,11 +4376,11 @@ msgstr ""
 msgid "Unrecognised Deferred Tax"
 msgstr ""
 
-#: frappe_psak_id/psak_id/doctype/psak_id_compliance_deadline/psak_id_compliance_deadline.py:197
+#: frappe_psak_id/psak_id/doctype/psak_id_compliance_deadline/psak_id_compliance_deadline.py:243
 msgid "Upload the evidence again: the file was not found."
 msgstr ""
 
-#: frappe_psak_id/psak_id/doctype/psak_id_compliance_deadline/psak_id_compliance_deadline.py:199
+#: frappe_psak_id/psak_id/doctype/psak_id_compliance_deadline/psak_id_compliance_deadline.py:245
 msgid "Upload the evidence as a private file."
 msgstr ""
 
@@ -4613,7 +4656,7 @@ msgstr ""
 msgid "{0} balance sheet accounts with a balance are not mapped to a PSAK 118 line ({1}). They are left out of the statement, so it does not match ERPNext's Balance Sheet yet. Map them in PSAK ID Account Mapping."
 msgstr ""
 
-#: frappe_psak_id/psak_id/doctype/psak_id_compliance_deadline/psak_id_compliance_deadline.py:180
+#: frappe_psak_id/psak_id/doctype/psak_id_compliance_deadline/psak_id_compliance_deadline.py:226
 #, python-brace-format
 msgid "{0} cannot be in the future."
 msgstr ""
@@ -4739,7 +4782,7 @@ msgstr ""
 msgid "{0} mappings created, {1} accounts skipped (already mapped), {2} not matched."
 msgstr ""
 
-#: frappe_psak_id/psak_id/doctype/psak_id_compliance_deadline/psak_id_compliance_deadline.py:182
+#: frappe_psak_id/psak_id/doctype/psak_id_compliance_deadline/psak_id_compliance_deadline.py:228
 #, python-brace-format
 msgid "{0} must be after the period ends on {1}."
 msgstr ""
