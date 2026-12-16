@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PSAK ID VERSION\n"
 "Report-Msgid-Bugs-To: helpdesk@thinkspedia.com\n"
-"POT-Creation-Date: 2026-12-16 17:25+0000\n"
+"POT-Creation-Date: 2026-12-16 18:50+0000\n"
 "PO-Revision-Date: 2026-11-23 12:08+0000\n"
 "Last-Translator: helpdesk@thinkspedia.com\n"
 "Language: id\n"
@@ -215,7 +215,7 @@ msgstr "Pemetaan Akun"
 #. Label of the label_id (Data) field in DocType 'PSAK ID Fiscal Reconciliation
 #. Line'
 #: frappe_psak_id/psak_id/doctype/psak_id_fiscal_account/psak_id_fiscal_account.json:50
-#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_reconciliation/psak_id_fiscal_reconciliation.js:295
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_reconciliation/psak_id_fiscal_reconciliation.js:297
 #: frappe_psak_id/psak_id/doctype/psak_id_fiscal_reconciliation_line/psak_id_fiscal_reconciliation_line.json:46
 msgid "Account Name"
 msgstr "Nama Akun"
@@ -1076,7 +1076,7 @@ msgstr "Ekuitas akhir laporan perubahan ekuitas dikurangi jumlah ekuitas di lapo
 #. Adjustment'
 #: frappe_psak_id/psak_id/doctype/psak_id_compliance_obligation/psak_id_compliance_obligation.json:42
 #: frappe_psak_id/psak_id/doctype/psak_id_fiscal_adjustment/psak_id_fiscal_adjustment.json:46
-#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_reconciliation/psak_id_fiscal_reconciliation.js:295
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_reconciliation/psak_id_fiscal_reconciliation.js:297
 msgid "Code"
 msgstr "Kode"
 
@@ -1309,7 +1309,7 @@ msgstr "Selisih penghasilan komprehensif"
 msgid "Computed On"
 msgstr "Dihitung Pada"
 
-#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.js:184
+#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.js:186
 msgid "Computing the statement from the General Ledger..."
 msgstr "Menghitung laporan dari Buku Besar..."
 
@@ -1402,11 +1402,11 @@ msgid "Corporate income tax is booked in equity, so ERPNext's net profit does no
 msgstr "PPh badan dicatat di ekuitas, jadi laba bersih ERPNext belum memuatnya. Jumlahnya masuk ke laba ditahan: {0}"
 
 #: frappe_psak_id/psak_id/doctype/psak_id_fiscal_reconciliation/psak_id_fiscal_reconciliation.js:57
-#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_reconciliation/psak_id_fiscal_reconciliation.js:359
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_reconciliation/psak_id_fiscal_reconciliation.js:361
 msgid "Correct"
 msgstr "Perbaiki"
 
-#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_reconciliation/psak_id_fiscal_reconciliation.js:358
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_reconciliation/psak_id_fiscal_reconciliation.js:360
 #, python-brace-format
 msgid "Correct {0}"
 msgstr "Perbaiki {0}"
@@ -2080,7 +2080,7 @@ msgstr "Buku Keuangan"
 #. Label of a Sidebar Item
 #: frappe_psak_id/psak_id/doctype/psak_id_financial_statement_line/psak_id_financial_statement_line.json:95
 #: frappe_psak_id/psak_id/doctype/psak_id_fiscal_account/psak_id_fiscal_account.json:62
-#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_reconciliation/psak_id_fiscal_reconciliation.js:242
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_reconciliation/psak_id_fiscal_reconciliation.js:244
 #: frappe_psak_id/psak_id/doctype/psak_id_fiscal_reconciliation_line/psak_id_fiscal_reconciliation_line.json:64
 #: frappe_psak_id/psak_id/doctype/psak_id_report_line/psak_id_report_line.json:54
 #: frappe_psak_id/psak_id/sidebar/psak_118/psak_118.json:92
@@ -2302,7 +2302,7 @@ msgstr "Dari Tanggal"
 msgid "From the PSAK ID Company Policy."
 msgstr "Dari PSAK ID Company Policy."
 
-#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_reconciliation/psak_id_fiscal_reconciliation.js:303
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_reconciliation/psak_id_fiscal_reconciliation.js:305
 msgid "From the inventory balance"
 msgstr "Dari saldo persediaan"
 
@@ -3424,7 +3424,7 @@ msgstr "Buka Laba Rugi"
 msgid "Open Voucher"
 msgstr "Buka Voucher"
 
-#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_reconciliation/psak_id_fiscal_reconciliation.js:318
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_reconciliation/psak_id_fiscal_reconciliation.js:320
 msgid "Open the General Ledger"
 msgstr "Buka Buku Besar"
 
@@ -4027,7 +4027,7 @@ msgstr "Laba berbeda {0} dari Profit and Loss ERPNext."
 #. Label of a Sidebar Item
 #: frappe_psak_id/psak_id/doctype/psak_id_financial_statement_line/psak_id_financial_statement_line.json:95
 #: frappe_psak_id/psak_id/doctype/psak_id_fiscal_account/psak_id_fiscal_account.json:62
-#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_reconciliation/psak_id_fiscal_reconciliation.js:236
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_reconciliation/psak_id_fiscal_reconciliation.js:238
 #: frappe_psak_id/psak_id/doctype/psak_id_fiscal_reconciliation_line/psak_id_fiscal_reconciliation_line.json:64
 #: frappe_psak_id/psak_id/doctype/psak_id_report_line/psak_id_report_line.json:54
 #: frappe_psak_id/psak_id/sidebar/psak_118/psak_118.json:74
@@ -4103,9 +4103,9 @@ msgstr "Bahan Baku dan Barang"
 #: frappe_psak_id/psak_id/doctype/psak_id_compliance_deadline/psak_id_compliance_deadline.js:160
 #: frappe_psak_id/psak_id/doctype/psak_id_compliance_deadline/psak_id_compliance_deadline.js:210
 #: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.js:96
-#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.js:194
+#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.js:196
 #: frappe_psak_id/psak_id/doctype/psak_id_fiscal_reconciliation/psak_id_fiscal_reconciliation.js:98
-#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_reconciliation/psak_id_fiscal_reconciliation.js:346
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_reconciliation/psak_id_fiscal_reconciliation.js:348
 #: frappe_psak_id/psak_id/doctype/psak_id_management_performance_measure/psak_id_management_performance_measure.js:54
 #: frappe_psak_id/psak_id/doctype/psak_id_statement_mpm_change/psak_id_statement_mpm_change.json:61
 msgid "Reason"
@@ -4212,7 +4212,7 @@ msgstr "Hari Pengingat"
 #: frappe_psak_id/psak_id/doctype/psak_id_compliance_deadline/psak_id_compliance_deadline.js:48
 #: frappe_psak_id/psak_id/doctype/psak_id_compliance_deadline/psak_id_compliance_deadline.js:204
 #: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.js:34
-#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.js:211
+#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.js:213
 msgid "Reopen"
 msgstr "Buka Kembali"
 
@@ -4222,7 +4222,7 @@ msgstr "Buka Kembali"
 msgid "Reopen Reason"
 msgstr "Alasan Buka Kembali"
 
-#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.js:210
+#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.js:212
 #, python-brace-format
 msgid "Reopen {0}"
 msgstr "Buka Kembali {0}"
@@ -4721,7 +4721,7 @@ msgstr "Tampilkan di Laporan Bulanan"
 msgid "Show in Quarterly Statements"
 msgstr "Tampilkan di Laporan Kuartalan"
 
-#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_reconciliation/psak_id_fiscal_reconciliation.js:226
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_reconciliation/psak_id_fiscal_reconciliation.js:228
 msgid "Show lines without an amount"
 msgstr "Tampilkan baris tanpa nilai"
 
@@ -5493,8 +5493,8 @@ msgstr "Ini masih usulan. Konfirmasi, atau pilih baris lain."
 msgid "This report cannot be extended."
 msgstr "Laporan ini tidak dapat diperpanjang."
 
-#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.js:197
-#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_reconciliation/psak_id_fiscal_reconciliation.js:349
+#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.js:199
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_reconciliation/psak_id_fiscal_reconciliation.js:351
 msgid "This version is cancelled and kept. A new version is created to correct, review and approve again."
 msgstr "Versi ini dibatalkan dan tetap disimpan. Versi baru dibuat untuk dikoreksi, direview, dan disetujui lagi."
 
@@ -5863,7 +5863,7 @@ msgstr "Alasan rekonsiliasi terakhir dikembalikan untuk diperbaiki."
 msgid "Why the statement was last sent back for changes."
 msgstr "Alasan terakhir laporan dikembalikan untuk diubah."
 
-#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_reconciliation/psak_id_fiscal_reconciliation.js:305
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_reconciliation/psak_id_fiscal_reconciliation.js:307
 #, python-brace-format
 msgid "Worked back from {0} in the ledger and the inventory balances"
 msgstr "Dihitung balik dari {0} di buku besar dan saldo persediaan"
