@@ -42,7 +42,14 @@ class TestPSAKIDCompanyPolicy(IntegrationTestCase):
 		self.assertEqual(str(policy.adoption_date), "2027-01-01")
 		self.assertEqual(policy.expense_presentation, "By Function")
 		self.assertEqual(policy.default_unit, "Full")
+		self.assertEqual(policy.statutory_tax_rate, 22)
 		self.assertEqual(policy.currency, frappe.db.get_value("Company", self.company, "default_currency"))
+
+	def test_statutory_tax_rate_is_a_percentage(self):
+		self._policy(statutory_tax_rate=0).insert()
+		for rate in (-1, 101):
+			with self.assertRaises(frappe.ValidationError):
+				self._policy(statutory_tax_rate=rate).insert()
 
 	def test_one_policy_per_company(self):
 		self._policy().insert()
