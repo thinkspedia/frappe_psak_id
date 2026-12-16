@@ -159,6 +159,9 @@ class PSAKIDFinancialStatement(Document):
 		try_update_deadlines(self.company)
 
 	def on_cancel(self):
+		# An approved fiscal reconciliation names this statement, but does not keep it from being reopened:
+		# its next version picks up the statement that replaces this one
+		self.ignore_linked_doctypes = ("PSAK ID Fiscal Reconciliation",)
 		try_update_deadlines(self.company)
 
 	def on_trash(self):

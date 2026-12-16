@@ -18,13 +18,21 @@ fixtures = [
 	# WHY: the four PSAK ID roles (Staff, Head, CFO, Auditor) gate every PSAK ID doctype and must
 	# exist on install, before an administrator assigns them to users
 	{"dt": "Role", "filters": [["name", "like", "PSAK ID - %"]]},
-	# WHY: the review and approval workflows of PSAK ID Financial Statement (FR-08) and of PSAK ID
-	# Management Performance Measure (FR-28) are part of the app, with their states and actions, so
+	# WHY: the review and approval workflows of PSAK ID Financial Statement (FR-08), of PSAK ID
+	# Management Performance Measure (FR-28) and of PSAK ID Fiscal Reconciliation (BR-56) are part of the app, with their states and actions, so
 	# every site gets the same path to approval. The state Approved is Frappe's own
 	{
 		"dt": "Workflow",
 		"filters": [
-			["name", "in", ["PSAK ID Financial Statement", "PSAK ID Management Performance Measure"]]
+			[
+				"name",
+				"in",
+				[
+					"PSAK ID Financial Statement",
+					"PSAK ID Management Performance Measure",
+					"PSAK ID Fiscal Reconciliation",
+				],
+			]
 		],
 	},
 	{

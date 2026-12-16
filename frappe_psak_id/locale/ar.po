@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PSAK ID VERSION\n"
 "Report-Msgid-Bugs-To: helpdesk@thinkspedia.com\n"
-"POT-Creation-Date: 2026-12-16 15:09+0000\n"
+"POT-Creation-Date: 2026-12-16 15:39+0000\n"
 "PO-Revision-Date: 2026-11-23 12:08+0000\n"
 "Last-Translator: helpdesk@thinkspedia.com\n"
 "Language: ar\n"
@@ -27,8 +27,10 @@ msgstr ""
 #. Option for the 'Attachment 1 Sector' (Select) field in DocType 'PSAK ID
 #. Company Policy'
 #. Option for the 'Sector' (Select) field in DocType 'PSAK ID Fiscal Account'
+#. Fiscal Reconciliation'
 #: frappe_psak_id/psak_id/doctype/psak_id_company_policy/psak_id_company_policy.json:301
 #: frappe_psak_id/psak_id/doctype/psak_id_fiscal_account/psak_id_fiscal_account.json:32
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_reconciliation/psak_id_fiscal_reconciliation.json:85
 msgid "1A"
 msgstr ""
 
@@ -47,32 +49,40 @@ msgstr ""
 #. Option for the 'Attachment 1 Sector' (Select) field in DocType 'PSAK ID
 #. Company Policy'
 #. Option for the 'Sector' (Select) field in DocType 'PSAK ID Fiscal Account'
+#. Fiscal Reconciliation'
 #: frappe_psak_id/psak_id/doctype/psak_id_company_policy/psak_id_company_policy.json:301
 #: frappe_psak_id/psak_id/doctype/psak_id_fiscal_account/psak_id_fiscal_account.json:32
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_reconciliation/psak_id_fiscal_reconciliation.json:85
 msgid "1B"
 msgstr ""
 
 #. Option for the 'Attachment 1 Sector' (Select) field in DocType 'PSAK ID
 #. Company Policy'
 #. Option for the 'Sector' (Select) field in DocType 'PSAK ID Fiscal Account'
+#. Fiscal Reconciliation'
 #: frappe_psak_id/psak_id/doctype/psak_id_company_policy/psak_id_company_policy.json:301
 #: frappe_psak_id/psak_id/doctype/psak_id_fiscal_account/psak_id_fiscal_account.json:32
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_reconciliation/psak_id_fiscal_reconciliation.json:85
 msgid "1C"
 msgstr ""
 
 #. Option for the 'Attachment 1 Sector' (Select) field in DocType 'PSAK ID
 #. Company Policy'
 #. Option for the 'Sector' (Select) field in DocType 'PSAK ID Fiscal Account'
+#. Fiscal Reconciliation'
 #: frappe_psak_id/psak_id/doctype/psak_id_company_policy/psak_id_company_policy.json:301
 #: frappe_psak_id/psak_id/doctype/psak_id_fiscal_account/psak_id_fiscal_account.json:32
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_reconciliation/psak_id_fiscal_reconciliation.json:85
 msgid "1D"
 msgstr ""
 
 #. Option for the 'Attachment 1 Sector' (Select) field in DocType 'PSAK ID
 #. Company Policy'
 #. Option for the 'Sector' (Select) field in DocType 'PSAK ID Fiscal Account'
+#. Fiscal Reconciliation'
 #: frappe_psak_id/psak_id/doctype/psak_id_company_policy/psak_id_company_policy.json:301
 #: frappe_psak_id/psak_id/doctype/psak_id_fiscal_account/psak_id_fiscal_account.json:32
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_reconciliation/psak_id_fiscal_reconciliation.json:85
 msgid "1H"
 msgstr ""
 
@@ -122,6 +132,10 @@ msgstr ""
 msgid "A profit or loss line for income and expense accounts; a financial position line of the same category for asset, liability and equity accounts."
 msgstr ""
 
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_reconciliation/psak_id_fiscal_reconciliation.py:95
+msgid "A reconciliation is approved only by the CFO, after the review."
+msgstr ""
+
 #: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:135
 msgid "A statement becomes final only when the CFO approves it."
 msgstr ""
@@ -141,7 +155,7 @@ msgstr ""
 msgid "A {0} line has one of these natures: {1}."
 msgstr ""
 
-#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:690
+#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:693
 #, python-brace-format
 msgid "A {0} statement covers {1} whole months: from the first day of a month to the last day of its last month. Starting {2}, it ends {3}."
 msgstr ""
@@ -160,6 +174,7 @@ msgstr ""
 #. Option for the 'Line Type' (Select) field in DocType 'PSAK ID Fiscal
 #. Account'
 #. Label of the account (Link) field in DocType 'PSAK ID Fiscal Mapping'
+#. Reconciliation Line'
 #. Option for the 'Source Type' (Select) field in DocType 'PSAK ID MPM
 #. Adjustment'
 #. Label of the account (Link) field in DocType 'PSAK ID MPM Adjustment'
@@ -167,6 +182,7 @@ msgstr ""
 #: frappe_psak_id/psak_id/doctype/psak_id_account_mapping/psak_id_account_mapping.json:57
 #: frappe_psak_id/psak_id/doctype/psak_id_fiscal_account/psak_id_fiscal_account.json:94
 #: frappe_psak_id/psak_id/doctype/psak_id_fiscal_mapping/psak_id_fiscal_mapping.json:49
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_reconciliation_line/psak_id_fiscal_reconciliation_line.json:71
 #: frappe_psak_id/psak_id/doctype/psak_id_mpm_adjustment/psak_id_mpm_adjustment.json:62
 #: frappe_psak_id/psak_id/doctype/psak_id_mpm_adjustment/psak_id_mpm_adjustment.json:81
 #: frappe_psak_id/psak_id/doctype/psak_id_non_cash_transaction/psak_id_non_cash_transaction.json:48
@@ -175,7 +191,10 @@ msgid "Account"
 msgstr ""
 
 #. Label of the account_code (Data) field in DocType 'PSAK ID Fiscal Account'
+#. Label of the account_code (Data) field in DocType 'PSAK ID Fiscal
+#. Reconciliation Line'
 #: frappe_psak_id/psak_id/doctype/psak_id_fiscal_account/psak_id_fiscal_account.json:41
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_reconciliation_line/psak_id_fiscal_reconciliation_line.json:38
 msgid "Account Code"
 msgstr ""
 
@@ -193,7 +212,11 @@ msgid "Account Mapping"
 msgstr ""
 
 #. Label of the label_id (Data) field in DocType 'PSAK ID Fiscal Account'
+#. Label of the label_id (Data) field in DocType 'PSAK ID Fiscal Reconciliation
+#. Line'
 #: frappe_psak_id/psak_id/doctype/psak_id_fiscal_account/psak_id_fiscal_account.json:50
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_reconciliation/psak_id_fiscal_reconciliation.js:287
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_reconciliation_line/psak_id_fiscal_reconciliation_line.json:46
 msgid "Account Name"
 msgstr ""
 
@@ -211,7 +234,7 @@ msgstr ""
 msgid "Account Type"
 msgstr ""
 
-#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_mapping/psak_id_fiscal_mapping.py:30
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_mapping/psak_id_fiscal_mapping.py:37
 #, python-brace-format
 msgid "Account {0} does not belong to company {1}."
 msgstr ""
@@ -244,8 +267,24 @@ msgstr ""
 msgid "Accounting Dimension"
 msgstr ""
 
+#. Label of the accounts (JSON) field in DocType 'PSAK ID Fiscal Reconciliation
+#. Line'
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_reconciliation_line/psak_id_fiscal_reconciliation_line.json:174
+msgid "Accounts"
+msgstr ""
+
+#. Label of the outside_accounts (JSON) field in DocType 'PSAK ID Fiscal
+#. Reconciliation'
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_reconciliation/psak_id_fiscal_reconciliation.json:363
+msgid "Accounts outside Attachment 1"
+msgstr ""
+
 #: frappe_psak_id/psak_id/doctype/psak_id_mapping_template/psak_id_mapping_template.js:76
 msgid "Accounts that already have a mapping are skipped. Review the new mappings before preparing statements."
+msgstr ""
+
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_reconciliation/psak_id_fiscal_reconciliation.js:200
+msgid "Accounts that often need an adjustment:"
 msgstr ""
 
 #: frappe_psak_id/psak_id/report/psak_id_mapping_control/psak_id_mapping_control.js:83
@@ -278,16 +317,53 @@ msgstr ""
 msgid "Adjustment"
 msgstr ""
 
+#. Label of the adjustment_codes (Data) field in DocType 'PSAK ID Fiscal
+#. Reconciliation Line'
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_reconciliation_line/psak_id_fiscal_reconciliation_line.json:144
+msgid "Adjustment Codes"
+msgstr ""
+
 #. Option for the 'Line Type' (Select) field in DocType 'PSAK ID Statement MPM
 #. Line'
 #: frappe_psak_id/psak_id/doctype/psak_id_statement_mpm_line/psak_id_statement_mpm_line.json:36
 msgid "Adjustment Line"
 msgstr ""
 
+#: frappe_psak_id/psak_id/fiscal_adjustments.py:111
+#, python-brace-format
+msgid "Adjustment row {0}: choose whether the difference is permanent or temporary."
+msgstr ""
+
+#: frappe_psak_id/psak_id/fiscal_adjustments.py:105
+#, python-brace-format
+msgid "Adjustment row {0}: enter a positive amount. The type gives the direction."
+msgstr ""
+
+#: frappe_psak_id/psak_id/fiscal_adjustments.py:102
+#, python-brace-format
+msgid "Adjustment row {0}: enter the amount."
+msgstr ""
+
+#: frappe_psak_id/psak_id/fiscal_adjustments.py:116
+#, python-brace-format
+msgid "Adjustment row {0}: explain the adjustment."
+msgstr ""
+
+#. Label of the adjustments (Table) field in DocType 'PSAK ID Fiscal
+#. Reconciliation'
 #. Label of the adjustments (Table) field in DocType 'PSAK ID Management
 #. Performance Measure'
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_reconciliation/psak_id_fiscal_reconciliation.json:198
 #: frappe_psak_id/psak_id/doctype/psak_id_management_performance_measure/psak_id_management_performance_measure.json:159
 msgid "Adjustments"
+msgstr ""
+
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_reconciliation/psak_id_fiscal_reconciliation.py:343
+msgid "Adjustments are copied only into a draft."
+msgstr ""
+
+#: frappe_psak_id/psak_id/fiscal_adjustments.py:44
+msgid "Administrative penalties"
 msgstr ""
 
 #. Label of the adoption_date (Date) field in DocType 'PSAK ID Company Policy'
@@ -317,6 +393,7 @@ msgid "All checks pass. Amounts above the threshold are explained. Computed on {
 msgstr ""
 
 #: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.js:161
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_reconciliation/psak_id_fiscal_reconciliation.js:195
 #, python-brace-format
 msgid "All checks pass. Computed on {0}."
 msgstr ""
@@ -329,9 +406,12 @@ msgstr ""
 
 #. Label of the amended_from (Link) field in DocType 'PSAK ID Financial
 #. Statement'
+#. Label of the amended_from (Link) field in DocType 'PSAK ID Fiscal
+#. Reconciliation'
 #. Label of the amended_from (Link) field in DocType 'PSAK ID Management
 #. Performance Measure'
 #: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.json:157
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_reconciliation/psak_id_fiscal_reconciliation.json:319
 #: frappe_psak_id/psak_id/doctype/psak_id_management_performance_measure/psak_id_management_performance_measure.json:233
 msgid "Amended From"
 msgstr ""
@@ -356,6 +436,7 @@ msgstr ""
 #. Label of the amount (Currency) field in DocType 'PSAK ID Financial Statement
 #. Label of the section_rules (Section Break) field in DocType 'PSAK ID Fiscal
 #. Account'
+#. Label of the amount (Currency) field in DocType 'PSAK ID Fiscal Adjustment'
 #. Label of the amount (Currency) field in DocType 'PSAK ID Non-cash
 #. Transaction'
 #. Label of the amount (Currency) field in DocType 'PSAK ID Statement Equity
@@ -365,6 +446,7 @@ msgstr ""
 #: frappe_psak_id/psak_id/doctype/psak_id_expense_nature_line/psak_id_expense_nature_line.json:55
 #: frappe_psak_id/psak_id/doctype/psak_id_financial_statement_line/psak_id_financial_statement_line.json:77
 #: frappe_psak_id/psak_id/doctype/psak_id_fiscal_account/psak_id_fiscal_account.json:84
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_adjustment/psak_id_fiscal_adjustment.json:59
 #: frappe_psak_id/psak_id/doctype/psak_id_non_cash_transaction/psak_id_non_cash_transaction.json:57
 #: frappe_psak_id/psak_id/doctype/psak_id_statement_equity_line/psak_id_statement_equity_line.json:62
 #: frappe_psak_id/psak_id/doctype/psak_id_statement_mpm_line/psak_id_statement_mpm_line.json:72
@@ -372,6 +454,18 @@ msgstr ""
 #: frappe_psak_id/psak_id/report/psak_id_fiscal_mapping_control/psak_id_fiscal_mapping_control.py:62
 #: frappe_psak_id/psak_id/report/psak_id_mapping_control/psak_id_mapping_control.py:97
 msgid "Amount"
+msgstr ""
+
+#. Label of the ledger_amount (Currency) field in DocType 'PSAK ID Fiscal
+#. Reconciliation Line'
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_reconciliation_line/psak_id_fiscal_reconciliation_line.json:166
+msgid "Amount in the Ledger"
+msgstr ""
+
+#. Label of the section_amounts (Section Break) field in DocType 'PSAK ID
+#. Fiscal Reconciliation Line'
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_reconciliation_line/psak_id_fiscal_reconciliation_line.json:84
+msgid "Amounts"
 msgstr ""
 
 #. Description of the 'Other Items Line' (Check) field in DocType 'PSAK ID
@@ -394,6 +488,10 @@ msgstr ""
 
 #: frappe_psak_id/psak_id/doctype/psak_id_management_performance_measure/psak_id_management_performance_measure.py:72
 msgid "An approved measure is not cancelled. Use Revise to change it or Stop Using to end it: both keep this version."
+msgstr ""
+
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_reconciliation/psak_id_fiscal_reconciliation.py:103
+msgid "An approved reconciliation is not cancelled. Use Correct: it keeps this version and creates a new one."
 msgstr ""
 
 #. Description of the 'Account' (Link) field in DocType 'PSAK ID MPM
@@ -435,9 +533,11 @@ msgstr ""
 
 #. Label of the section_approval (Section Break) field in DocType 'PSAK ID
 #. Financial Statement'
+#. Fiscal Reconciliation'
 #. Label of the section_break_approval (Section Break) field in DocType 'PSAK
 #. ID Management Performance Measure'
 #: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.json:250
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_reconciliation/psak_id_fiscal_reconciliation.json:246
 #: frappe_psak_id/psak_id/doctype/psak_id_management_performance_measure/psak_id_management_performance_measure.json:201
 msgid "Approval"
 msgstr ""
@@ -459,18 +559,24 @@ msgstr ""
 
 #. Label of the approved_by (Link) field in DocType 'PSAK ID Financial
 #. Statement'
+#. Label of the approved_by (Link) field in DocType 'PSAK ID Fiscal
+#. Reconciliation'
 #. Label of the approved_by (Link) field in DocType 'PSAK ID Management
 #. Performance Measure'
 #: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.json:271
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_reconciliation/psak_id_fiscal_reconciliation.json:297
 #: frappe_psak_id/psak_id/doctype/psak_id_management_performance_measure/psak_id_management_performance_measure.json:206
 msgid "Approved By"
 msgstr ""
 
 #. Label of the approved_on (Datetime) field in DocType 'PSAK ID Financial
 #. Statement'
+#. Label of the approved_on (Datetime) field in DocType 'PSAK ID Fiscal
+#. Reconciliation'
 #. Label of the approved_on (Datetime) field in DocType 'PSAK ID Management
 #. Performance Measure'
 #: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.json:279
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_reconciliation/psak_id_fiscal_reconciliation.json:305
 #: frappe_psak_id/psak_id/doctype/psak_id_management_performance_measure/psak_id_management_performance_measure.json:214
 msgid "Approved On"
 msgstr ""
@@ -509,14 +615,26 @@ msgstr ""
 
 #. Label of the section_attachment (Section Break) field in DocType 'PSAK ID
 #. Fiscal Mapping'
+#. Label of the section_lines (Section Break) field in DocType 'PSAK ID Fiscal
+#. Reconciliation'
 #: frappe_psak_id/psak_id/doctype/psak_id_fiscal_mapping/psak_id_fiscal_mapping.json:84
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_reconciliation/psak_id_fiscal_reconciliation.json:205
 msgid "Attachment 1"
 msgstr ""
 
 #. Label of the fiscal_sector (Select) field in DocType 'PSAK ID Company
 #. Policy'
+#. Label of the sector (Select) field in DocType 'PSAK ID Fiscal
+#. Reconciliation'
 #: frappe_psak_id/psak_id/doctype/psak_id_company_policy/psak_id_company_policy.json:300
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_reconciliation/psak_id_fiscal_reconciliation.json:83
 msgid "Attachment 1 Sector"
+msgstr ""
+
+#. Label of the lines_view (HTML) field in DocType 'PSAK ID Fiscal
+#. Reconciliation'
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_reconciliation/psak_id_fiscal_reconciliation.json:210
+msgid "Attachment 1 Table"
 msgstr ""
 
 #. Label of the section_audit (Section Break) field in DocType 'PSAK ID Company
@@ -606,7 +724,10 @@ msgstr ""
 
 #. Label of the blocking_issues (Int) field in DocType 'PSAK ID Financial
 #. Statement'
+#. Label of the blocking_issues (Int) field in DocType 'PSAK ID Fiscal
+#. Reconciliation'
 #: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.json:171
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_reconciliation/psak_id_fiscal_reconciliation.json:335
 #: frappe_psak_id/psak_id/report/psak_id_mapping_control/psak_id_mapping_control.py:268
 msgid "Blocking Issues"
 msgstr ""
@@ -747,6 +868,12 @@ msgstr ""
 msgid "Changed"
 msgstr ""
 
+#. Label of the ledger_changes (Small Text) field in DocType 'PSAK ID Fiscal
+#. Reconciliation'
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_reconciliation/psak_id_fiscal_reconciliation.json:230
+msgid "Changes"
+msgstr ""
+
 #. Label of the section_equity (Section Break) field in DocType 'PSAK ID
 #. Financial Statement'
 #. Label of the equity_lines (Table) field in DocType 'PSAK ID Financial
@@ -771,13 +898,19 @@ msgstr ""
 
 #. Label of the check_messages (Small Text) field in DocType 'PSAK ID Financial
 #. Statement'
+#. Label of the check_messages (Small Text) field in DocType 'PSAK ID Fiscal
+#. Reconciliation'
 #: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.json:213
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_reconciliation/psak_id_fiscal_reconciliation.json:342
 msgid "Check Results"
 msgstr ""
 
 #. Label of the section_checks (Section Break) field in DocType 'PSAK ID
 #. Financial Statement'
+#. Label of the section_checks (Section Break) field in DocType 'PSAK ID Fiscal
+#. Reconciliation'
 #: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.json:166
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_reconciliation/psak_id_fiscal_reconciliation.json:330
 msgid "Checks"
 msgstr ""
 
@@ -787,6 +920,10 @@ msgstr ""
 
 #: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.js:149
 msgid "Checks pass. Other changes in equity are above the threshold: explain them in Other Changes in Equity Explanation."
+msgstr ""
+
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_reconciliation/psak_id_fiscal_reconciliation.js:189
+msgid "Checks pass. The ledger changed after the financial statement was final: explain it below."
 msgstr ""
 
 #: frappe_psak_id/psak_id/export_statement.py:156
@@ -841,7 +978,7 @@ msgstr ""
 msgid "Choose the expense nature. Operating expenses are also disclosed by nature (depreciation, employee benefits, ...)."
 msgstr ""
 
-#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_mapping/psak_id_fiscal_mapping.py:53
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_mapping/psak_id_fiscal_mapping.py:60
 #, python-brace-format
 msgid "Choose the line of Attachment 1 for {0}."
 msgstr ""
@@ -893,7 +1030,7 @@ msgstr ""
 msgid "Close"
 msgstr ""
 
-#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:788
+#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:791
 #, python-brace-format
 msgid "Close {0} to {1} in ERPNext before approving: a closed Accounting Period covering it, or a Period Closing Voucher for an annual statement. Then no entry can change the approved amounts."
 msgstr ""
@@ -928,7 +1065,11 @@ msgstr ""
 
 #. Label of the obligation_code (Data) field in DocType 'PSAK ID Compliance
 #. Obligation'
+#. Label of the adjustment_code (Select) field in DocType 'PSAK ID Fiscal
+#. Adjustment'
 #: frappe_psak_id/psak_id/doctype/psak_id_compliance_obligation/psak_id_compliance_obligation.json:42
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_adjustment/psak_id_fiscal_adjustment.json:46
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_reconciliation/psak_id_fiscal_reconciliation.js:287
 msgid "Code"
 msgstr ""
 
@@ -938,11 +1079,88 @@ msgstr ""
 msgid "Code printed on the form, for example 5311. Headings have no code on the form and use H01, H02 and so on."
 msgstr ""
 
+#. Description of the 'Fiscal Amount' (Currency) field in DocType 'PSAK ID
+#. Fiscal Reconciliation Line'
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_reconciliation_line/psak_id_fiscal_reconciliation_line.json:149
+msgid "Column (10)."
+msgstr ""
+
+#. Description of the 'Commercial Amount' (Currency) field in DocType 'PSAK ID
+#. Fiscal Reconciliation Line'
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_reconciliation_line/psak_id_fiscal_reconciliation_line.json:88
+msgid "Column (3)."
+msgstr ""
+
+#. Description of the 'Not Taxable' (Currency) field in DocType 'PSAK ID Fiscal
+#. Reconciliation Line'
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_reconciliation_line/psak_id_fiscal_reconciliation_line.json:97
+msgid "Column (4)."
+msgstr ""
+
+#. Description of the 'Final Tax' (Currency) field in DocType 'PSAK ID Fiscal
+#. Reconciliation Line'
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_reconciliation_line/psak_id_fiscal_reconciliation_line.json:105
+msgid "Column (5)."
+msgstr ""
+
+#. Description of the 'Taxable, Not Final' (Currency) field in DocType 'PSAK ID
+#. Fiscal Reconciliation Line'
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_reconciliation_line/psak_id_fiscal_reconciliation_line.json:113
+msgid "Column (6): (3) - (4) - (5)."
+msgstr ""
+
+#. Description of the 'Positive Fiscal Adjustment' (Currency) field in DocType
+#. 'PSAK ID Fiscal Reconciliation Line'
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_reconciliation_line/psak_id_fiscal_reconciliation_line.json:125
+msgid "Column (7)."
+msgstr ""
+
+#. Description of the 'Negative Fiscal Adjustment' (Currency) field in DocType
+#. 'PSAK ID Fiscal Reconciliation Line'
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_reconciliation_line/psak_id_fiscal_reconciliation_line.json:133
+msgid "Column (8)."
+msgstr ""
+
+#. Description of the 'Adjustment Codes' (Data) field in DocType 'PSAK ID
+#. Fiscal Reconciliation Line'
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_reconciliation_line/psak_id_fiscal_reconciliation_line.json:141
+msgid "Column (9)."
+msgstr ""
+
+#. Label of the commercial (Currency) field in DocType 'PSAK ID Fiscal
+#. Reconciliation Line'
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_reconciliation_line/psak_id_fiscal_reconciliation_line.json:92
+msgid "Commercial Amount"
+msgstr ""
+
+#. Label of the commercial_profit (Currency) field in DocType 'PSAK ID Fiscal
+#. Reconciliation'
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_reconciliation/psak_id_fiscal_reconciliation.json:125
+msgid "Commercial Profit before Tax"
+msgstr ""
+
+#: frappe_psak_id/psak_id/fiscal_adjustments.py:46
+msgid "Commercial amortisation above fiscal amortisation"
+msgstr ""
+
+#: frappe_psak_id/psak_id/fiscal_adjustments.py:51
+msgid "Commercial amortisation below fiscal amortisation"
+msgstr ""
+
+#: frappe_psak_id/psak_id/fiscal_adjustments.py:45
+msgid "Commercial depreciation above fiscal depreciation"
+msgstr ""
+
+#: frappe_psak_id/psak_id/fiscal_adjustments.py:50
+msgid "Commercial depreciation below fiscal depreciation"
+msgstr ""
+
 #. Label of the company (Link) field in DocType 'PSAK ID Account Mapping'
 #. Label of the company (Link) field in DocType 'PSAK ID Company Policy'
 #. Label of the company (Link) field in DocType 'PSAK ID Compliance Deadline'
 #. Label of the company (Link) field in DocType 'PSAK ID Financial Statement'
 #. Label of the company (Link) field in DocType 'PSAK ID Fiscal Mapping'
+#. Label of the company (Link) field in DocType 'PSAK ID Fiscal Reconciliation'
 #. Label of the company (Link) field in DocType 'PSAK ID Management Performance
 #. Measure'
 #: frappe_psak_id/psak_id/doctype/psak_id_account_mapping/psak_id_account_mapping.json:46
@@ -951,6 +1169,7 @@ msgstr ""
 #: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.json:84
 #: frappe_psak_id/psak_id/doctype/psak_id_fiscal_mapping/psak_id_fiscal_mapping.json:29
 #: frappe_psak_id/psak_id/doctype/psak_id_fiscal_mapping/psak_id_fiscal_mapping_list.js:42
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_reconciliation/psak_id_fiscal_reconciliation.json:60
 #: frappe_psak_id/psak_id/doctype/psak_id_management_performance_measure/psak_id_management_performance_measure.json:54
 #: frappe_psak_id/psak_id/doctype/psak_id_mapping_template/psak_id_mapping_template.js:48
 #: frappe_psak_id/psak_id/report/psak_118_cash_flows/psak_118_cash_flows.js:10
@@ -1076,7 +1295,10 @@ msgstr ""
 
 #. Label of the computed_on (Datetime) field in DocType 'PSAK ID Financial
 #. Statement'
+#. Label of the computed_on (Datetime) field in DocType 'PSAK ID Fiscal
+#. Reconciliation'
 #: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.json:185
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_reconciliation/psak_id_fiscal_reconciliation.json:184
 msgid "Computed On"
 msgstr ""
 
@@ -1113,6 +1335,11 @@ msgstr ""
 msgid "Confirm"
 msgstr ""
 
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_reconciliation/psak_id_fiscal_reconciliation.py:190
+#, python-brace-format
+msgid "Confirm the mapping of these accounts: {0}"
+msgstr ""
+
 #: frappe_psak_id/psak_id/report/psak_id_fiscal_mapping_control/psak_id_fiscal_mapping_control.py:99
 msgid "Confirm the suggested line or choose another one."
 msgstr ""
@@ -1127,6 +1354,10 @@ msgstr ""
 
 #: frappe_psak_id/psak_id/doctype/psak_id_fiscal_mapping/psak_id_fiscal_mapping_list.js:104
 msgid "Copy"
+msgstr ""
+
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_reconciliation/psak_id_fiscal_reconciliation.js:40
+msgid "Copy Adjustments from Earlier Year"
 msgstr ""
 
 #: frappe_psak_id/psak_id/doctype/psak_id_fiscal_mapping/psak_id_fiscal_mapping_list.js:27
@@ -1145,6 +1376,32 @@ msgstr ""
 msgid "Corporate Income Tax Return"
 msgstr ""
 
+#. Label of the outside_profit (Currency) field in DocType 'PSAK ID Fiscal
+#. Reconciliation'
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_reconciliation/psak_id_fiscal_reconciliation.json:148
+msgid "Corporate Income Tax outside Attachment 1"
+msgstr ""
+
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_reconciliation/psak_id_fiscal_reconciliation.py:215
+#, python-brace-format
+msgid "Corporate income tax is booked in equity, so ERPNext's net profit does not include it. It is shown in retained earnings: {0}"
+msgstr ""
+
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_reconciliation/psak_id_fiscal_reconciliation.js:57
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_reconciliation/psak_id_fiscal_reconciliation.js:351
+msgid "Correct"
+msgstr ""
+
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_reconciliation/psak_id_fiscal_reconciliation.js:350
+#, python-brace-format
+msgid "Correct {0}"
+msgstr ""
+
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_reconciliation/psak_id_fiscal_reconciliation.py:432
+#, python-brace-format
+msgid "Corrected: {0}"
+msgstr ""
+
 #. Option for the 'Condition Type' (Select) field in DocType 'PSAK ID Account
 #. Mapping'
 #: frappe_psak_id/psak_id/doctype/psak_id_account_mapping/psak_id_account_mapping.json:116
@@ -1157,14 +1414,36 @@ msgstr ""
 msgid "Cost center {0} does not belong to {1}."
 msgstr ""
 
+#: frappe_psak_id/psak_id/fiscal_adjustments.py:38
+msgid "Costs for the personal benefit of shareholders, partners or members"
+msgstr ""
+
+#: frappe_psak_id/psak_id/fiscal_adjustments.py:47
+msgid "Costs of income under final tax or not taxable"
+msgstr ""
+
+#. Description of the 'Revision No.' (Int) field in DocType 'PSAK ID Fiscal
+#. Reconciliation'
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_reconciliation/psak_id_fiscal_reconciliation.json:99
+msgid "Counts the corrections of an approved reconciliation."
+msgstr ""
+
 #: frappe_psak_id/psak_id/doctype/psak_id_mapping_template/psak_id_mapping_template.js:88
 msgid "Creating mappings..."
 msgstr ""
 
 #. Label of the currency (Link) field in DocType 'PSAK ID Company Policy'
 #. Label of the currency (Link) field in DocType 'PSAK ID Financial Statement'
+#. Label of the currency (Link) field in DocType 'PSAK ID Fiscal Adjustment'
+#. Label of the currency (Link) field in DocType 'PSAK ID Fiscal
+#. Reconciliation'
+#. Label of the currency (Link) field in DocType 'PSAK ID Fiscal Reconciliation
+#. Line'
 #: frappe_psak_id/psak_id/doctype/psak_id_company_policy/psak_id_company_policy.json:92
 #: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.json:140
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_adjustment/psak_id_fiscal_adjustment.json:86
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_reconciliation/psak_id_fiscal_reconciliation.json:110
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_reconciliation_line/psak_id_fiscal_reconciliation_line.json:181
 msgid "Currency"
 msgstr ""
 
@@ -1228,7 +1507,10 @@ msgid "Decides which reporting obligations the company has."
 msgstr ""
 
 #. Label of the is_contra (Check) field in DocType 'PSAK ID Fiscal Account'
+#. Label of the is_contra (Check) field in DocType 'PSAK ID Fiscal
+#. Reconciliation Line'
 #: frappe_psak_id/psak_id/doctype/psak_id_fiscal_account/psak_id_fiscal_account.json:112
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_reconciliation_line/psak_id_fiscal_reconciliation_line.json:78
 msgid "Deduction"
 msgstr ""
 
@@ -1276,8 +1558,16 @@ msgstr ""
 
 #. Option for the 'Line Type' (Select) field in DocType 'PSAK ID Fiscal
 #. Account'
+#. Reconciliation Line'
 #: frappe_psak_id/psak_id/doctype/psak_id_fiscal_account/psak_id_fiscal_account.json:94
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_reconciliation_line/psak_id_fiscal_reconciliation_line.json:71
 msgid "Derived"
+msgstr ""
+
+#. Label of the difference_type (Select) field in DocType 'PSAK ID Fiscal
+#. Adjustment'
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_adjustment/psak_id_fiscal_adjustment.json:69
+msgid "Difference"
 msgstr ""
 
 #: frappe_psak_id/psak_id/report/psak_118_financial_position/psak_118_financial_position.py:147
@@ -1287,7 +1577,10 @@ msgstr ""
 
 #. Label of the erpnext_bs_difference (Currency) field in DocType 'PSAK ID
 #. Financial Statement'
+#. Label of the bs_difference (Currency) field in DocType 'PSAK ID Fiscal
+#. Reconciliation'
 #: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.json:396
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_reconciliation/psak_id_fiscal_reconciliation.json:176
 #: frappe_psak_id/psak_id/report/psak_id_mapping_control/psak_id_mapping_control.py:149
 #: frappe_psak_id/psak_id/report/psak_id_mapping_control/psak_id_mapping_control.py:288
 msgid "Difference to ERPNext Balance Sheet"
@@ -1295,7 +1588,10 @@ msgstr ""
 
 #. Label of the erpnext_pl_difference (Currency) field in DocType 'PSAK ID
 #. Financial Statement'
+#. Label of the pl_difference (Currency) field in DocType 'PSAK ID Fiscal
+#. Reconciliation'
 #: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.json:196
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_reconciliation/psak_id_fiscal_reconciliation.json:168
 #: frappe_psak_id/psak_id/report/psak_id_mapping_control/psak_id_mapping_control.py:214
 #: frappe_psak_id/psak_id/report/psak_id_mapping_control/psak_id_mapping_control.py:280
 msgid "Difference to ERPNext Profit and Loss"
@@ -1320,6 +1616,10 @@ msgstr ""
 #. Option for the 'Category' (Select) field in DocType 'PSAK ID Report Line'
 #: frappe_psak_id/psak_id/doctype/psak_id_report_line/psak_id_report_line.json:76
 msgid "Discontinued Operations"
+msgstr ""
+
+#: frappe_psak_id/psak_id/fiscal_adjustments.py:41
+msgid "Donated assets, aid and donations"
 msgstr ""
 
 #: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.js:73
@@ -1578,13 +1878,21 @@ msgstr ""
 msgid "Expenses by Nature"
 msgstr ""
 
+#. Label of the explanation (Small Text) field in DocType 'PSAK ID Fiscal
+#. Adjustment'
 #. Label of the section_break_explanation (Section Break) field in DocType
 #. 'PSAK ID Management Performance Measure'
 #. Label of the explanation (Small Text) field in DocType 'PSAK ID MPM
-#. Adjustment'
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_adjustment/psak_id_fiscal_adjustment.json:80
 #: frappe_psak_id/psak_id/doctype/psak_id_management_performance_measure/psak_id_management_performance_measure.json:131
 #: frappe_psak_id/psak_id/doctype/psak_id_mpm_adjustment/psak_id_mpm_adjustment.json:135
 msgid "Explanation"
+msgstr ""
+
+#. Label of the ledger_change_note (Small Text) field in DocType 'PSAK ID
+#. Fiscal Reconciliation'
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_reconciliation/psak_id_fiscal_reconciliation.json:238
+msgid "Explanation of the Changes"
 msgstr ""
 
 #: frappe_psak_id/psak_id/doctype/psak_id_compliance_deadline/psak_id_compliance_deadline.js:40
@@ -1612,6 +1920,81 @@ msgstr ""
 msgid "Extra Days"
 msgstr ""
 
+#. Option for the 'Code' (Select) field in DocType 'PSAK ID Fiscal Adjustment'
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_adjustment/psak_id_fiscal_adjustment.json:48
+msgid "FNE-01"
+msgstr ""
+
+#. Option for the 'Code' (Select) field in DocType 'PSAK ID Fiscal Adjustment'
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_adjustment/psak_id_fiscal_adjustment.json:48
+msgid "FNE-02"
+msgstr ""
+
+#. Option for the 'Code' (Select) field in DocType 'PSAK ID Fiscal Adjustment'
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_adjustment/psak_id_fiscal_adjustment.json:48
+msgid "FNE-03"
+msgstr ""
+
+#. Option for the 'Code' (Select) field in DocType 'PSAK ID Fiscal Adjustment'
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_adjustment/psak_id_fiscal_adjustment.json:48
+msgid "FNE-04"
+msgstr ""
+
+#. Option for the 'Code' (Select) field in DocType 'PSAK ID Fiscal Adjustment'
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_adjustment/psak_id_fiscal_adjustment.json:48
+msgid "FPO-01"
+msgstr ""
+
+#. Option for the 'Code' (Select) field in DocType 'PSAK ID Fiscal Adjustment'
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_adjustment/psak_id_fiscal_adjustment.json:48
+msgid "FPO-02"
+msgstr ""
+
+#. Option for the 'Code' (Select) field in DocType 'PSAK ID Fiscal Adjustment'
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_adjustment/psak_id_fiscal_adjustment.json:48
+msgid "FPO-04"
+msgstr ""
+
+#. Option for the 'Code' (Select) field in DocType 'PSAK ID Fiscal Adjustment'
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_adjustment/psak_id_fiscal_adjustment.json:48
+msgid "FPO-05"
+msgstr ""
+
+#. Option for the 'Code' (Select) field in DocType 'PSAK ID Fiscal Adjustment'
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_adjustment/psak_id_fiscal_adjustment.json:48
+msgid "FPO-06"
+msgstr ""
+
+#. Option for the 'Code' (Select) field in DocType 'PSAK ID Fiscal Adjustment'
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_adjustment/psak_id_fiscal_adjustment.json:48
+msgid "FPO-07"
+msgstr ""
+
+#. Option for the 'Code' (Select) field in DocType 'PSAK ID Fiscal Adjustment'
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_adjustment/psak_id_fiscal_adjustment.json:48
+msgid "FPO-08"
+msgstr ""
+
+#. Option for the 'Code' (Select) field in DocType 'PSAK ID Fiscal Adjustment'
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_adjustment/psak_id_fiscal_adjustment.json:48
+msgid "FPO-09"
+msgstr ""
+
+#. Option for the 'Code' (Select) field in DocType 'PSAK ID Fiscal Adjustment'
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_adjustment/psak_id_fiscal_adjustment.json:48
+msgid "FPO-10"
+msgstr ""
+
+#. Option for the 'Code' (Select) field in DocType 'PSAK ID Fiscal Adjustment'
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_adjustment/psak_id_fiscal_adjustment.json:48
+msgid "FPO-11"
+msgstr ""
+
+#. Option for the 'Code' (Select) field in DocType 'PSAK ID Fiscal Adjustment'
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_adjustment/psak_id_fiscal_adjustment.json:48
+msgid "FPO-12"
+msgstr ""
+
 #. State of the workflow PSAK ID Financial Statement
 #. Option for the 'Last Reminder' (Select) field in DocType 'PSAK ID Compliance
 #. Deadline'
@@ -1621,11 +2004,16 @@ msgid "Final"
 msgstr ""
 
 #. Label of the is_final_tax (Check) field in DocType 'PSAK ID Account Mapping'
+#. Option for the 'Type' (Select) field in DocType 'PSAK ID Fiscal Adjustment'
+#. Label of the final_tax (Currency) field in DocType 'PSAK ID Fiscal
+#. Reconciliation Line'
 #. Label of the is_final_tax (Check) field in DocType 'PSAK ID Mapping Template
 #. Row'
 #. Option for the 'Reason for No Tax Effect' (Select) field in DocType 'PSAK ID
 #. MPM Adjustment'
 #: frappe_psak_id/psak_id/doctype/psak_id_account_mapping/psak_id_account_mapping.json:171
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_adjustment/psak_id_fiscal_adjustment.json:37
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_reconciliation_line/psak_id_fiscal_reconciliation_line.json:108
 #: frappe_psak_id/psak_id/doctype/psak_id_mapping_template_row/psak_id_mapping_template_row.json:72
 #: frappe_psak_id/psak_id/doctype/psak_id_mpm_adjustment/psak_id_mpm_adjustment.json:125
 msgid "Final Tax"
@@ -1665,10 +2053,13 @@ msgstr ""
 #. Statement Line'
 #. Option for the 'Statement' (Select) field in DocType 'PSAK ID Fiscal
 #. Account'
+#. Reconciliation Line'
 #. Option for the 'Statement' (Select) field in DocType 'PSAK ID Report Line'
 #. Label of a Sidebar Item
 #: frappe_psak_id/psak_id/doctype/psak_id_financial_statement_line/psak_id_financial_statement_line.json:95
 #: frappe_psak_id/psak_id/doctype/psak_id_fiscal_account/psak_id_fiscal_account.json:62
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_reconciliation/psak_id_fiscal_reconciliation.js:234
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_reconciliation_line/psak_id_fiscal_reconciliation_line.json:64
 #: frappe_psak_id/psak_id/doctype/psak_id_report_line/psak_id_report_line.json:54
 #: frappe_psak_id/psak_id/sidebar/psak_118/psak_118.json:92
 msgid "Financial Position"
@@ -1676,7 +2067,10 @@ msgstr ""
 
 #. Label of the financial_statement (Link) field in DocType 'PSAK ID Compliance
 #. Deadline'
+#. Label of the financial_statement (Link) field in DocType 'PSAK ID Fiscal
+#. Reconciliation'
 #: frappe_psak_id/psak_id/doctype/psak_id_compliance_deadline/psak_id_compliance_deadline.json:148
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_reconciliation/psak_id_fiscal_reconciliation.json:92
 msgid "Financial Statement"
 msgstr ""
 
@@ -1722,8 +2116,13 @@ msgstr ""
 msgid "First day PSAK 118 applies. Statements in that year show the prior year restated for comparison."
 msgstr ""
 
+#. Label of the fiscal_account (Link) field in DocType 'PSAK ID Fiscal
+#. Adjustment'
 #. Label of the fiscal_account (Link) field in DocType 'PSAK ID Fiscal Mapping'
+#. Reconciliation Line'
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_adjustment/psak_id_fiscal_adjustment.json:26
 #: frappe_psak_id/psak_id/doctype/psak_id_fiscal_mapping/psak_id_fiscal_mapping.json:93
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_reconciliation_line/psak_id_fiscal_reconciliation_line.json:52
 #: frappe_psak_id/psak_id/report/psak_id_fiscal_mapping_control/psak_id_fiscal_mapping_control.py:70
 msgid "Fiscal Account"
 msgstr ""
@@ -1732,6 +2131,32 @@ msgstr ""
 #. Mapping'
 #: frappe_psak_id/psak_id/doctype/psak_id_fiscal_mapping/psak_id_fiscal_mapping.json:102
 msgid "Fiscal Account for Related Parties"
+msgstr ""
+
+#. Label of the section_adjustments (Section Break) field in DocType 'PSAK ID
+#. Fiscal Reconciliation'
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_reconciliation/psak_id_fiscal_reconciliation.json:192
+msgid "Fiscal Adjustments"
+msgstr ""
+
+#. Label of the fiscal (Currency) field in DocType 'PSAK ID Fiscal
+#. Reconciliation Line'
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_reconciliation_line/psak_id_fiscal_reconciliation_line.json:153
+msgid "Fiscal Amount"
+msgstr ""
+
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_reconciliation/psak_id_fiscal_reconciliation.js:69
+msgid "Fiscal Mapping"
+msgstr ""
+
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_reconciliation/psak_id_fiscal_reconciliation.js:60
+msgid "Fiscal Mapping Control"
+msgstr ""
+
+#. Label of the fiscal_net_income (Currency) field in DocType 'PSAK ID Fiscal
+#. Reconciliation'
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_reconciliation/psak_id_fiscal_reconciliation.json:136
+msgid "Fiscal Net Income"
 msgstr ""
 
 #: frappe_psak_id/psak_id/report/psak_id_fiscal_mapping_control/psak_id_fiscal_mapping_control.py:78
@@ -1833,6 +2258,16 @@ msgstr ""
 msgid "From Date"
 msgstr ""
 
+#. Description of the 'Attachment 1 Sector' (Select) field in DocType 'PSAK ID
+#. Fiscal Reconciliation'
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_reconciliation/psak_id_fiscal_reconciliation.json:80
+msgid "From the PSAK ID Company Policy."
+msgstr ""
+
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_reconciliation/psak_id_fiscal_reconciliation.js:295
+msgid "From the inventory balance"
+msgstr ""
+
 #. Option for the 'Default Unit' (Select) field in DocType 'PSAK ID Company
 #. Policy'
 #. Option for the 'Unit' (Select) field in DocType 'PSAK ID Financial
@@ -1860,7 +2295,7 @@ msgstr ""
 msgid "General Meeting of Shareholders"
 msgstr ""
 
-#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:957
+#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:960
 msgid "Give the reason for reopening the statement."
 msgstr ""
 
@@ -1873,9 +2308,18 @@ msgstr ""
 msgid "Give the reason for sending the measure back."
 msgstr ""
 
-#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:758
-#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:940
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_reconciliation/psak_id_fiscal_reconciliation.py:280
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_reconciliation/psak_id_fiscal_reconciliation.py:407
+msgid "Give the reason for sending the reconciliation back."
+msgstr ""
+
+#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:761
+#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:943
 msgid "Give the reason for sending the statement back."
+msgstr ""
+
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_reconciliation/psak_id_fiscal_reconciliation.py:425
+msgid "Give the reason for the correction."
 msgstr ""
 
 #: frappe_psak_id/psak_id/doctype/psak_id_compliance_deadline/psak_id_compliance_deadline.py:238
@@ -1908,10 +2352,22 @@ msgstr ""
 
 #. Option for the 'Line Type' (Select) field in DocType 'PSAK ID Fiscal
 #. Account'
+#. Reconciliation Line'
 #. Option for the 'Line Type' (Select) field in DocType 'PSAK ID Report Line'
 #: frappe_psak_id/psak_id/doctype/psak_id_fiscal_account/psak_id_fiscal_account.json:94
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_reconciliation_line/psak_id_fiscal_reconciliation_line.json:71
 #: frappe_psak_id/psak_id/doctype/psak_id_report_line/psak_id_report_line.json:65
 msgid "Heading"
+msgstr ""
+
+#: frappe_psak_id/psak_id/fiscal_adjustments.py:39
+msgid "Health, accident, life, endowment and scholarship insurance premiums"
+msgstr ""
+
+#. Label of the hints (Small Text) field in DocType 'PSAK ID Fiscal
+#. Reconciliation'
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_reconciliation/psak_id_fiscal_reconciliation.json:356
+msgid "Hints"
 msgstr ""
 
 #. Label of the holiday_list (Link) field in DocType 'PSAK ID Company Policy'
@@ -2006,6 +2462,19 @@ msgstr ""
 #: frappe_psak_id/psak_id/doctype/psak_id_mpm_adjustment/psak_id_mpm_adjustment.json:98
 #: frappe_psak_id/psak_id/doctype/psak_id_statement_mpm_line/psak_id_statement_mpm_line.json:81
 msgid "Income Tax Effect"
+msgstr ""
+
+#: frappe_psak_id/psak_id/fiscal_adjustments.py:141
+#, python-brace-format
+msgid "Income is taken out as not taxable or under final tax, but no cost of earning it is adjusted with {0}."
+msgstr ""
+
+#: frappe_psak_id/psak_id/fiscal_adjustments.py:42
+msgid "Income tax"
+msgstr ""
+
+#: frappe_psak_id/psak_id/fiscal_adjustments.py:49
+msgid "Income under final tax or not taxable that is part of turnover"
 msgstr ""
 
 #: frappe_psak_id/psak_id/report/psak_118_cash_flows/psak_118_cash_flows.js:61
@@ -2184,6 +2653,12 @@ msgstr ""
 msgid "Leave empty to match income and expense accounts."
 msgstr ""
 
+#. Label of the section_ledger_change (Section Break) field in DocType 'PSAK ID
+#. Fiscal Reconciliation'
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_reconciliation/psak_id_fiscal_reconciliation.json:225
+msgid "Ledger Changes after the Financial Statement"
+msgstr ""
+
 #. Label of the lft (Int) field in DocType 'PSAK ID Report Line'
 #: frappe_psak_id/psak_id/doctype/psak_id_report_line/psak_id_report_line.json:181
 msgid "Left"
@@ -2264,6 +2739,18 @@ msgstr ""
 msgid "Line"
 msgstr ""
 
+#. Description of the 'Fiscal Net Income' (Currency) field in DocType 'PSAK ID
+#. Fiscal Reconciliation'
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_reconciliation/psak_id_fiscal_reconciliation.json:132
+msgid "Line 4800, column (10). It goes to part D number 4 of the main form."
+msgstr ""
+
+#. Description of the 'Commercial Profit before Tax' (Currency) field in
+#. DocType 'PSAK ID Fiscal Reconciliation'
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_reconciliation/psak_id_fiscal_reconciliation.json:121
+msgid "Line 4800, column (3)."
+msgstr ""
+
 #. Label of the line_code (Data) field in DocType 'PSAK ID Report Line'
 #: frappe_psak_id/psak_id/doctype/psak_id_report_line/psak_id_report_line.json:44
 msgid "Line Code"
@@ -2279,11 +2766,14 @@ msgstr ""
 #. Label of the line_type (Data) field in DocType 'PSAK ID Financial Statement
 #. Line'
 #. Label of the line_type (Select) field in DocType 'PSAK ID Fiscal Account'
+#. Label of the line_type (Select) field in DocType 'PSAK ID Fiscal
+#. Reconciliation Line'
 #. Label of the line_type (Select) field in DocType 'PSAK ID Report Line'
 #. Label of the line_type (Data) field in DocType 'PSAK ID Statement Equity
 #. Label of the line_type (Select) field in DocType 'PSAK ID Statement MPM
 #: frappe_psak_id/psak_id/doctype/psak_id_financial_statement_line/psak_id_financial_statement_line.json:54
 #: frappe_psak_id/psak_id/doctype/psak_id_fiscal_account/psak_id_fiscal_account.json:93
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_reconciliation_line/psak_id_fiscal_reconciliation_line.json:70
 #: frappe_psak_id/psak_id/doctype/psak_id_report_line/psak_id_report_line.json:64
 #: frappe_psak_id/psak_id/doctype/psak_id_statement_equity_line/psak_id_statement_equity_line.json:45
 #: frappe_psak_id/psak_id/doctype/psak_id_statement_mpm_line/psak_id_statement_mpm_line.json:35
@@ -2303,7 +2793,9 @@ msgid "Line: accounts are mapped to it. Subtotal: calculated from the formula. H
 msgstr ""
 
 #. Label of the lines (Table) field in DocType 'PSAK ID Financial Statement'
+#. Label of the lines (Table) field in DocType 'PSAK ID Fiscal Reconciliation'
 #: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.json:232
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_reconciliation/psak_id_fiscal_reconciliation.json:216
 msgid "Lines"
 msgstr ""
 
@@ -2377,6 +2869,11 @@ msgstr ""
 
 #: frappe_psak_id/psak_id/report/psak_id_fiscal_mapping_control/psak_id_fiscal_mapping_control.py:94
 msgid "Map it to a line of Attachment 1."
+msgstr ""
+
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_reconciliation/psak_id_fiscal_reconciliation.py:188
+#, python-brace-format
+msgid "Map these accounts to Attachment 1: {0}"
 msgstr ""
 
 #: frappe_psak_id/psak_id/report/psak_id_mapping_control/psak_id_mapping_control.py:134
@@ -2511,6 +3008,23 @@ msgstr ""
 msgid "Needed for operating expenses: the note on expenses by nature is built from it."
 msgstr ""
 
+#. Option for the 'Type' (Select) field in DocType 'PSAK ID Fiscal Adjustment'
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_adjustment/psak_id_fiscal_adjustment.json:37
+msgid "Negative"
+msgstr ""
+
+#. Label of the negative (Currency) field in DocType 'PSAK ID Fiscal
+#. Reconciliation Line'
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_reconciliation_line/psak_id_fiscal_reconciliation_line.json:136
+msgid "Negative Fiscal Adjustment"
+msgstr ""
+
+#. Label of the net_profit (Currency) field in DocType 'PSAK ID Fiscal
+#. Reconciliation'
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_reconciliation/psak_id_fiscal_reconciliation.json:156
+msgid "Net Profit in ERPNext"
+msgstr ""
+
 #: frappe_psak_id/psak_id/report/psak_118_profit_or_loss/psak_118_profit_or_loss.py:256
 msgid "Net Profit in ERPNext Profit and Loss"
 msgstr ""
@@ -2532,7 +3046,7 @@ msgstr ""
 msgid "No Longer Used"
 msgstr ""
 
-#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:562
+#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:565
 msgid "No PSAK 201 line"
 msgstr ""
 
@@ -2601,6 +3115,20 @@ msgstr ""
 msgid "Not Applicable"
 msgstr ""
 
+#. Option for the 'Type' (Select) field in DocType 'PSAK ID Fiscal Adjustment'
+#. Label of the not_taxable (Currency) field in DocType 'PSAK ID Fiscal
+#. Reconciliation Line'
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_adjustment/psak_id_fiscal_adjustment.json:37
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_reconciliation_line/psak_id_fiscal_reconciliation_line.json:100
+msgid "Not Taxable"
+msgstr ""
+
+#. Description of the 'Type' (Select) field in DocType 'PSAK ID Fiscal
+#. Adjustment'
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_adjustment/psak_id_fiscal_adjustment.json:32
+msgid "Not Taxable and Final Tax take income out of the taxable amount, columns (4) and (5). Positive raises taxable income and Negative lowers it, columns (7) and (8)."
+msgstr ""
+
 #. Label of the stopped_from (Date) field in DocType 'PSAK ID Management
 #. Performance Measure'
 #: frappe_psak_id/psak_id/doctype/psak_id_management_performance_measure/psak_id_management_performance_measure.js:132
@@ -2616,8 +3144,8 @@ msgstr ""
 msgid "Not copied, because they are mapped to the form of another sector:"
 msgstr ""
 
-#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:574
-#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:575
+#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:577
+#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:578
 #: frappe_psak_id/psak_id/report/psak_id_fiscal_mapping_control/psak_id_fiscal_mapping_control.py:87
 msgid "Not mapped"
 msgstr ""
@@ -2708,7 +3236,7 @@ msgstr ""
 msgid "One policy per company. PSAK ID statements can only be prepared for companies that have a policy."
 msgstr ""
 
-#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:923
+#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:926
 msgid "Only Draft or Reopened statements are recomputed. Send this one back to Draft first."
 msgstr ""
 
@@ -2720,7 +3248,11 @@ msgstr ""
 msgid "Only a Profit or Loss line can be derived from another line."
 msgstr ""
 
-#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:954
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_reconciliation/psak_id_fiscal_reconciliation.py:333
+msgid "Only a draft is recomputed. Send this reconciliation back to Draft first."
+msgstr ""
+
+#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:957
 msgid "Only a final statement can be reopened."
 msgstr ""
 
@@ -2732,7 +3264,11 @@ msgstr ""
 msgid "Only a measure awaiting approval is sent back."
 msgstr ""
 
-#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:935
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_reconciliation/psak_id_fiscal_reconciliation.py:402
+msgid "Only a reconciliation under review or awaiting approval is sent back."
+msgstr ""
+
+#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:938
 msgid "Only a statement under review or awaiting approval is sent back."
 msgstr ""
 
@@ -2744,7 +3280,11 @@ msgstr ""
 msgid "Only an Accounting Head or the CFO can change an approved measure."
 msgstr ""
 
-#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:951
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_reconciliation/psak_id_fiscal_reconciliation.py:418
+msgid "Only an Accounting Head or the CFO can correct an approved reconciliation."
+msgstr ""
+
+#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:954
 msgid "Only an Accounting Head or the CFO can reopen a final statement."
 msgstr ""
 
@@ -2752,12 +3292,16 @@ msgstr ""
 msgid "Only an approved measure that is still used can be changed."
 msgstr ""
 
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_reconciliation/psak_id_fiscal_reconciliation.py:422
+msgid "Only an approved reconciliation can be corrected."
+msgstr ""
+
 #: frappe_psak_id/psak_id/report_lines.py:95
 #, python-brace-format
 msgid "Only assets and liabilities are split into {0} in the subtotal formula. Found: {1}"
 msgstr ""
 
-#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_mapping/psak_id_fiscal_mapping.py:42
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_mapping/psak_id_fiscal_mapping.py:49
 #, python-brace-format
 msgid "Only corporate income tax can be left outside Attachment 1, and {0} is neither an expense nor an equity account."
 msgstr ""
@@ -2774,7 +3318,13 @@ msgstr ""
 msgid "Only for corporate income tax: Attachment 1 stops at profit before tax and has no line for it."
 msgstr ""
 
-#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_mapping/psak_id_fiscal_mapping.py:75
+#. Description of the 'Amount in the Ledger' (Currency) field in DocType 'PSAK
+#. ID Fiscal Reconciliation Line'
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_reconciliation_line/psak_id_fiscal_reconciliation_line.json:163
+msgid "Only for purchases, which are worked back from the cost of goods sold."
+msgstr ""
+
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_mapping/psak_id_fiscal_mapping.py:82
 msgid "Only receivable and payable accounts can be split by related party."
 msgstr ""
 
@@ -2834,6 +3384,10 @@ msgstr ""
 
 #: frappe_psak_id/psak_id/report/psak_id_mapping_control/psak_id_mapping_control.js:92
 msgid "Open Voucher"
+msgstr ""
+
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_reconciliation/psak_id_fiscal_reconciliation.js:310
+msgid "Open the General Ledger"
 msgstr ""
 
 #. Option for the 'Category' (Select) field in DocType 'PSAK ID Report Line'
@@ -2940,7 +3494,7 @@ msgstr ""
 msgid "Other Items above threshold"
 msgstr ""
 
-#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:768
+#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:771
 msgid "Other Items lines are above the company threshold. Explain what they consist of in Other Items Breakdown."
 msgstr ""
 
@@ -2948,7 +3502,7 @@ msgstr ""
 msgid "Other changes in equity above threshold"
 msgstr ""
 
-#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:775
+#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:778
 msgid "Other changes in equity are above the company threshold. Explain them in Other Changes in Equity Explanation."
 msgstr ""
 
@@ -2956,6 +3510,14 @@ msgstr ""
 #. in DocType 'PSAK ID Company Policy'
 #: frappe_psak_id/psak_id/doctype/psak_id_company_policy/psak_id_company_policy.json:219
 msgid "Other changes in equity of a component above the threshold are a warning in Mapping Control and must be explained in a quarterly or yearly package. Leave it empty to warn about every amount."
+msgstr ""
+
+#: frappe_psak_id/psak_id/fiscal_adjustments.py:52
+msgid "Other negative adjustments"
+msgstr ""
+
+#: frappe_psak_id/psak_id/fiscal_adjustments.py:48
+msgid "Other positive adjustments"
 msgstr ""
 
 #: frappe_psak_id/psak_id/report/psak_id_fiscal_mapping_control/psak_id_fiscal_mapping_control.py:87
@@ -3063,6 +3625,7 @@ msgstr ""
 #: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.json:519
 #: frappe_psak_id/psak_id/doctype/psak_id_fiscal_account/psak_id_fiscal_account.json:157
 #: frappe_psak_id/psak_id/doctype/psak_id_fiscal_mapping/psak_id_fiscal_mapping.json:159
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_reconciliation/psak_id_fiscal_reconciliation.json:420
 #: frappe_psak_id/psak_id/doctype/psak_id_management_performance_measure/psak_id_management_performance_measure.json:330
 #: frappe_psak_id/psak_id/doctype/psak_id_mapping_template/psak_id_mapping_template.json:92
 #: frappe_psak_id/psak_id/doctype/psak_id_report_line/psak_id_report_line.json:258
@@ -3077,6 +3640,7 @@ msgstr ""
 #: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.json:530
 #: frappe_psak_id/psak_id/doctype/psak_id_fiscal_account/psak_id_fiscal_account.json:167
 #: frappe_psak_id/psak_id/doctype/psak_id_fiscal_mapping/psak_id_fiscal_mapping.json:169
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_reconciliation/psak_id_fiscal_reconciliation.json:410
 #: frappe_psak_id/psak_id/doctype/psak_id_management_performance_measure/psak_id_management_performance_measure.json:351
 #: frappe_psak_id/psak_id/doctype/psak_id_mapping_template/psak_id_mapping_template.json:102
 #: frappe_psak_id/psak_id/doctype/psak_id_report_line/psak_id_report_line.json:268
@@ -3091,6 +3655,7 @@ msgstr ""
 #: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.json:551
 #: frappe_psak_id/psak_id/doctype/psak_id_fiscal_account/psak_id_fiscal_account.json:183
 #: frappe_psak_id/psak_id/doctype/psak_id_fiscal_mapping/psak_id_fiscal_mapping.json:185
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_reconciliation/psak_id_fiscal_reconciliation.json:441
 #: frappe_psak_id/psak_id/doctype/psak_id_management_performance_measure/psak_id_management_performance_measure.json:359
 #: frappe_psak_id/psak_id/doctype/psak_id_mapping_template/psak_id_mapping_template.json:118
 #: frappe_psak_id/psak_id/doctype/psak_id_report_line/psak_id_report_line.json:284
@@ -3105,6 +3670,7 @@ msgstr ""
 #: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.json:540
 #: frappe_psak_id/psak_id/doctype/psak_id_fiscal_account/psak_id_fiscal_account.json:175
 #: frappe_psak_id/psak_id/doctype/psak_id_fiscal_mapping/psak_id_fiscal_mapping.json:177
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_reconciliation/psak_id_fiscal_reconciliation.json:430
 #: frappe_psak_id/psak_id/doctype/psak_id_management_performance_measure/psak_id_management_performance_measure.json:340
 #: frappe_psak_id/psak_id/doctype/psak_id_mapping_template/psak_id_mapping_template.json:110
 #: frappe_psak_id/psak_id/doctype/psak_id_report_line/psak_id_report_line.json:276
@@ -3152,6 +3718,11 @@ msgid "PSAK ID Fiscal Account"
 msgstr ""
 
 #. Name of a DocType
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_adjustment/psak_id_fiscal_adjustment.json:99
+msgid "PSAK ID Fiscal Adjustment"
+msgstr ""
+
+#. Name of a DocType
 #: frappe_psak_id/psak_id/doctype/psak_id_fiscal_mapping/psak_id_fiscal_mapping.json:135
 msgid "PSAK ID Fiscal Mapping"
 msgstr ""
@@ -3159,6 +3730,16 @@ msgstr ""
 #. Name of a report
 #: frappe_psak_id/psak_id/report/psak_id_fiscal_mapping_control/psak_id_fiscal_mapping_control.json:22
 msgid "PSAK ID Fiscal Mapping Control"
+msgstr ""
+
+#. Name of a DocType
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_reconciliation/psak_id_fiscal_reconciliation.json:386
+msgid "PSAK ID Fiscal Reconciliation"
+msgstr ""
+
+#. Name of a DocType
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_reconciliation_line/psak_id_fiscal_reconciliation_line.json:194
+msgid "PSAK ID Fiscal Reconciliation Line"
 msgstr ""
 
 #. Name of a DocType
@@ -3248,6 +3829,10 @@ msgstr ""
 msgid "Party Type"
 msgstr ""
 
+#: frappe_psak_id/psak_id/fiscal_adjustments.py:40
+msgid "Payments above fair value to parties with a special relationship"
+msgstr ""
+
 #. Label of the mpm_warnings (Small Text) field in DocType 'PSAK ID Financial
 #. Statement'
 #: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.json:461
@@ -3282,10 +3867,31 @@ msgstr ""
 msgid "Periodicity"
 msgstr ""
 
+#. Option for the 'Difference' (Select) field in DocType 'PSAK ID Fiscal
+#. Adjustment'
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_adjustment/psak_id_fiscal_adjustment.json:70
+msgid "Permanent"
+msgstr ""
+
 #. Option for the 'Reason for No Tax Effect' (Select) field in DocType 'PSAK ID
 #. MPM Adjustment'
 #: frappe_psak_id/psak_id/doctype/psak_id_mpm_adjustment/psak_id_mpm_adjustment.json:125
 msgid "Permanent Difference"
+msgstr ""
+
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_reconciliation/psak_id_fiscal_reconciliation.js:198
+msgid "Please check:"
+msgstr ""
+
+#. Option for the 'Type' (Select) field in DocType 'PSAK ID Fiscal Adjustment'
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_adjustment/psak_id_fiscal_adjustment.json:37
+msgid "Positive"
+msgstr ""
+
+#. Label of the positive (Currency) field in DocType 'PSAK ID Fiscal
+#. Reconciliation Line'
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_reconciliation_line/psak_id_fiscal_reconciliation_line.json:128
+msgid "Positive Fiscal Adjustment"
 msgstr ""
 
 #. Label of the posting_date (Date) field in DocType 'PSAK ID Non-cash
@@ -3296,13 +3902,19 @@ msgstr ""
 
 #. Label of the prepared_by (Link) field in DocType 'PSAK ID Financial
 #. Statement'
+#. Label of the prepared_by (Link) field in DocType 'PSAK ID Fiscal
+#. Reconciliation'
 #: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.json:255
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_reconciliation/psak_id_fiscal_reconciliation.json:251
 msgid "Prepared By"
 msgstr ""
 
 #. Label of the prepared_on (Datetime) field in DocType 'PSAK ID Financial
 #. Statement'
+#. Label of the prepared_on (Datetime) field in DocType 'PSAK ID Fiscal
+#. Reconciliation'
 #: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.json:381
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_reconciliation/psak_id_fiscal_reconciliation.json:259
 msgid "Prepared On"
 msgstr ""
 
@@ -3363,14 +3975,22 @@ msgstr ""
 msgid "Priority"
 msgstr ""
 
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_reconciliation/psak_id_fiscal_reconciliation.py:197
+#, python-brace-format
+msgid "Profit differs from ERPNext's Profit and Loss by {0}."
+msgstr ""
+
 #. Option for the 'Statement' (Select) field in DocType 'PSAK ID Financial
 #. Statement Line'
 #. Option for the 'Statement' (Select) field in DocType 'PSAK ID Fiscal
 #. Account'
+#. Reconciliation Line'
 #. Option for the 'Statement' (Select) field in DocType 'PSAK ID Report Line'
 #. Label of a Sidebar Item
 #: frappe_psak_id/psak_id/doctype/psak_id_financial_statement_line/psak_id_financial_statement_line.json:95
 #: frappe_psak_id/psak_id/doctype/psak_id_fiscal_account/psak_id_fiscal_account.json:62
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_reconciliation/psak_id_fiscal_reconciliation.js:228
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_reconciliation_line/psak_id_fiscal_reconciliation_line.json:64
 #: frappe_psak_id/psak_id/doctype/psak_id_report_line/psak_id_report_line.json:54
 #: frappe_psak_id/psak_id/sidebar/psak_118/psak_118.json:74
 msgid "Profit or Loss"
@@ -3412,6 +4032,11 @@ msgstr ""
 msgid "Public Company"
 msgstr ""
 
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_reconciliation/psak_id_fiscal_reconciliation.py:228
+#, python-brace-format
+msgid "Purchases ({0}) come out negative. Check the accounts mapped to the cost of goods sold and to inventory."
+msgstr ""
+
 #. Option for the 'Periodicity' (Select) field in DocType 'PSAK ID Financial
 #. Statement'
 #: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.json:94
@@ -3441,6 +4066,8 @@ msgstr ""
 #: frappe_psak_id/psak_id/doctype/psak_id_compliance_deadline/psak_id_compliance_deadline.js:192
 #: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.js:96
 #: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.js:194
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_reconciliation/psak_id_fiscal_reconciliation.js:90
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_reconciliation/psak_id_fiscal_reconciliation.js:338
 #: frappe_psak_id/psak_id/doctype/psak_id_management_performance_measure/psak_id_management_performance_measure.js:54
 #: frappe_psak_id/psak_id/doctype/psak_id_statement_mpm_change/psak_id_statement_mpm_change.json:61
 msgid "Reason"
@@ -3466,6 +4093,13 @@ msgstr ""
 msgid "Reason for the Change"
 msgstr ""
 
+#. Label of the correction_reason (Small Text) field in DocType 'PSAK ID Fiscal
+#. Reconciliation'
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_reconciliation/psak_id_fiscal_reconciliation.js:203
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_reconciliation/psak_id_fiscal_reconciliation.json:312
+msgid "Reason for the Correction"
+msgstr ""
+
 #. Label of the extension_reason (Small Text) field in DocType 'PSAK ID
 #. Compliance Deadline'
 #: frappe_psak_id/psak_id/doctype/psak_id_compliance_deadline/psak_id_compliance_deadline.json:193
@@ -3480,6 +4114,7 @@ msgid "Receipt No."
 msgstr ""
 
 #: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.js:31
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_reconciliation/psak_id_fiscal_reconciliation.js:37
 msgid "Recompute"
 msgstr ""
 
@@ -3572,7 +4207,7 @@ msgid "Reopened On"
 msgstr ""
 
 #: frappe_psak_id/psak_id/doctype/psak_id_compliance_deadline/psak_id_compliance_deadline.py:155
-#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:964
+#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:967
 #, python-brace-format
 msgid "Reopened: {0}"
 msgstr ""
@@ -3628,6 +4263,12 @@ msgstr ""
 msgid "Reports"
 msgstr ""
 
+#. Description of the 'Explanation' (Small Text) field in DocType 'PSAK ID
+#. Fiscal Adjustment'
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_adjustment/psak_id_fiscal_adjustment.json:77
+msgid "Required before the review: what the adjustment is and how the amount was worked out."
+msgstr ""
+
 #. Description of the 'Mandatory' (Check) field in DocType 'PSAK ID Report
 #. Line'
 #: frappe_psak_id/psak_id/doctype/psak_id_report_line/psak_id_report_line.json:165
@@ -3673,11 +4314,20 @@ msgstr ""
 msgid "Restatement difference"
 msgstr ""
 
+#. Label of the section_result (Section Break) field in DocType 'PSAK ID Fiscal
+#. Reconciliation'
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_reconciliation/psak_id_fiscal_reconciliation.json:118
+msgid "Result"
+msgstr ""
+
 #. Label of the return_reason (Small Text) field in DocType 'PSAK ID Financial
 #. Statement'
+#. Label of the return_reason (Small Text) field in DocType 'PSAK ID Fiscal
+#. Reconciliation'
 #. Label of the return_reason (Small Text) field in DocType 'PSAK ID Management
 #. Performance Measure'
 #: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.json:291
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_reconciliation/psak_id_fiscal_reconciliation.json:267
 #: frappe_psak_id/psak_id/doctype/psak_id_management_performance_measure/psak_id_management_performance_measure.json:222
 msgid "Return Reason"
 msgstr ""
@@ -3696,13 +4346,19 @@ msgstr ""
 
 #. Label of the reviewed_by (Link) field in DocType 'PSAK ID Financial
 #. Statement'
+#. Label of the reviewed_by (Link) field in DocType 'PSAK ID Fiscal
+#. Reconciliation'
 #: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.json:263
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_reconciliation/psak_id_fiscal_reconciliation.json:278
 msgid "Reviewed By"
 msgstr ""
 
 #. Label of the reviewed_on (Datetime) field in DocType 'PSAK ID Financial
 #. Statement'
+#. Label of the reviewed_on (Datetime) field in DocType 'PSAK ID Fiscal
+#. Reconciliation'
 #: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.json:388
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_reconciliation/psak_id_fiscal_reconciliation.json:286
 msgid "Reviewed On"
 msgstr ""
 
@@ -3719,6 +4375,12 @@ msgstr ""
 #: frappe_psak_id/psak_id/doctype/psak_id_management_performance_measure/psak_id_management_performance_measure.py:277
 #, python-brace-format
 msgid "Revised: {0}"
+msgstr ""
+
+#. Label of the revision_no (Int) field in DocType 'PSAK ID Fiscal
+#. Reconciliation'
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_reconciliation/psak_id_fiscal_reconciliation.json:102
+msgid "Revision No."
 msgstr ""
 
 #. Label of the rgt (Int) field in DocType 'PSAK ID Report Line'
@@ -3746,6 +4408,11 @@ msgstr ""
 #: frappe_psak_id/psak_id/doctype/psak_id_mapping_template/psak_id_mapping_template.py:120
 #, python-brace-format
 msgid "Row {0}: accounts of {1} are the cash the statement presents; leave the cash flow lines empty."
+msgstr ""
+
+#: frappe_psak_id/psak_id/fiscal_adjustments.py:86
+#, python-brace-format
+msgid "Row {0}: choose a code that starts with {1} for this type of adjustment."
 msgstr ""
 
 #: frappe_psak_id/psak_id/doctype/psak_id_mapping_template/psak_id_mapping_template.py:125
@@ -3820,6 +4487,11 @@ msgstr ""
 msgid "Row {0}: {1} is already part of {2}. Including it would count it twice."
 msgstr ""
 
+#: frappe_psak_id/psak_id/fiscal_adjustments.py:71
+#, python-brace-format
+msgid "Row {0}: {1} is not a line of sector {2}."
+msgstr ""
+
 #: frappe_psak_id/psak_id/doctype/psak_id_mapping_template/psak_id_mapping_template.py:47
 #, python-brace-format
 msgid "Row {0}: {1} is not an account type."
@@ -3838,6 +4510,11 @@ msgstr ""
 #: frappe_psak_id/psak_id/doctype/psak_id_management_performance_measure/psak_id_management_performance_measure.py:167
 #, python-brace-format
 msgid "Row {0}: {1} must be an income or expense account of {2}, and not a group."
+msgstr ""
+
+#: frappe_psak_id/psak_id/fiscal_adjustments.py:75
+#, python-brace-format
+msgid "Row {0}: {1} takes no adjustment. Choose an income or expense line."
 msgstr ""
 
 #. Label of the section_rows (Section Break) field in DocType 'PSAK ID Mapping
@@ -3877,6 +4554,10 @@ msgstr ""
 msgid "SAK Syariah"
 msgstr ""
 
+#: frappe_psak_id/psak_id/fiscal_adjustments.py:43
+msgid "Salaries paid to the owner or their dependants"
+msgstr ""
+
 #. Option for the 'Comparative' (Select) field in DocType 'PSAK ID Financial
 #. Statement'
 #: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.json:126
@@ -3898,10 +4579,15 @@ msgstr ""
 msgid "Send to CFO"
 msgstr ""
 
-#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:760
+#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:763
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_reconciliation/psak_id_fiscal_reconciliation.py:282
 #: frappe_psak_id/psak_id/doctype/psak_id_management_performance_measure/psak_id_management_performance_measure.py:209
 #, python-brace-format
 msgid "Sent back to {0}: {1}"
+msgstr ""
+
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_reconciliation/psak_id_fiscal_reconciliation.js:202
+msgid "Sent back:"
 msgstr ""
 
 #: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.js:172
@@ -3997,6 +4683,10 @@ msgstr ""
 msgid "Show in Quarterly Statements"
 msgstr ""
 
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_reconciliation/psak_id_fiscal_reconciliation.js:218
+msgid "Show lines without an amount"
+msgstr ""
+
 #. Description of the 'Follows Operating for Main Business' (Check) field in
 #. DocType 'PSAK ID Report Line'
 #: frappe_psak_id/psak_id/doctype/psak_id_report_line/psak_id_report_line.json:148
@@ -4028,7 +4718,10 @@ msgstr ""
 
 #. Label of the source_url (Data) field in DocType 'PSAK ID Compliance
 #. Obligation'
+#. Label of the section_source (Section Break) field in DocType 'PSAK ID Fiscal
+#. Reconciliation Line'
 #: frappe_psak_id/psak_id/doctype/psak_id_compliance_obligation/psak_id_compliance_obligation.json:200
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_reconciliation_line/psak_id_fiscal_reconciliation_line.json:160
 msgid "Source"
 msgstr ""
 
@@ -4070,9 +4763,12 @@ msgstr ""
 #. Label of the statement (Select) field in DocType 'PSAK ID Financial
 #. Statement Line'
 #. Label of the section (Select) field in DocType 'PSAK ID Fiscal Account'
+#. Label of the section (Select) field in DocType 'PSAK ID Fiscal
+#. Reconciliation Line'
 #. Label of the statement (Select) field in DocType 'PSAK ID Report Line'
 #: frappe_psak_id/psak_id/doctype/psak_id_financial_statement_line/psak_id_financial_statement_line.json:94
 #: frappe_psak_id/psak_id/doctype/psak_id_fiscal_account/psak_id_fiscal_account.json:61
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_reconciliation_line/psak_id_fiscal_reconciliation_line.json:63
 #: frappe_psak_id/psak_id/doctype/psak_id_report_line/psak_id_report_line.json:53
 msgid "Statement"
 msgstr ""
@@ -4191,8 +4887,10 @@ msgstr ""
 
 #. Option for the 'Line Type' (Select) field in DocType 'PSAK ID Fiscal
 #. Account'
+#. Reconciliation Line'
 #. Option for the 'Line Type' (Select) field in DocType 'PSAK ID Report Line'
 #: frappe_psak_id/psak_id/doctype/psak_id_fiscal_account/psak_id_fiscal_account.json:94
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_reconciliation_line/psak_id_fiscal_reconciliation_line.json:71
 #: frappe_psak_id/psak_id/doctype/psak_id_report_line/psak_id_report_line.json:65
 msgid "Subtotal"
 msgstr ""
@@ -4253,6 +4951,7 @@ msgstr ""
 #: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.json:508
 #: frappe_psak_id/psak_id/doctype/psak_id_fiscal_account/psak_id_fiscal_account.json:146
 #: frappe_psak_id/psak_id/doctype/psak_id_fiscal_mapping/psak_id_fiscal_mapping.json:147
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_reconciliation/psak_id_fiscal_reconciliation.json:398
 #: frappe_psak_id/psak_id/doctype/psak_id_management_performance_measure/psak_id_management_performance_measure.json:318
 #: frappe_psak_id/psak_id/doctype/psak_id_mapping_template/psak_id_mapping_template.json:80
 #: frappe_psak_id/psak_id/doctype/psak_id_report_line/psak_id_report_line.json:246
@@ -4288,13 +4987,23 @@ msgid "Tax Treatment"
 msgstr ""
 
 #. Label of the tax_year (Link) field in DocType 'PSAK ID Fiscal Mapping'
+#. Label of the tax_year (Link) field in DocType 'PSAK ID Fiscal
+#. Reconciliation'
 #: frappe_psak_id/psak_id/doctype/psak_id_fiscal_mapping/psak_id_fiscal_mapping.json:39
 #: frappe_psak_id/psak_id/doctype/psak_id_fiscal_mapping/psak_id_fiscal_mapping_list.js:50
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_reconciliation/psak_id_fiscal_reconciliation.json:70
 #: frappe_psak_id/psak_id/report/psak_id_fiscal_mapping_control/psak_id_fiscal_mapping_control.js:16
 msgid "Tax Year"
 msgstr ""
 
+#. Label of the taxable (Currency) field in DocType 'PSAK ID Fiscal
+#. Reconciliation Line'
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_reconciliation_line/psak_id_fiscal_reconciliation_line.json:116
+msgid "Taxable, Not Final"
+msgstr ""
+
 #: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.js:99
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_reconciliation/psak_id_fiscal_reconciliation.js:93
 #: frappe_psak_id/psak_id/doctype/psak_id_management_performance_measure/psak_id_management_performance_measure.js:57
 msgid "Tell the preparer what to change."
 msgstr ""
@@ -4313,6 +5022,18 @@ msgstr ""
 #. Template'
 #: frappe_psak_id/psak_id/doctype/psak_id_mapping_template/psak_id_mapping_template.json:44
 msgid "Template Version"
+msgstr ""
+
+#. Option for the 'Difference' (Select) field in DocType 'PSAK ID Fiscal
+#. Adjustment'
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_adjustment/psak_id_fiscal_adjustment.json:70
+msgid "Temporary"
+msgstr ""
+
+#. Description of the 'Difference' (Select) field in DocType 'PSAK ID Fiscal
+#. Adjustment'
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_adjustment/psak_id_fiscal_adjustment.json:65
+msgid "Temporary differences reverse in a later year, for example depreciation."
 msgstr ""
 
 #. Description of the 'Subtotal Formula' (Small Text) field in DocType 'PSAK ID
@@ -4369,7 +5090,14 @@ msgstr ""
 msgid "The PSAK 118 package of the same period, filled in automatically."
 msgstr ""
 
-#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:827
+#. Description of the 'Accounts' (JSON) field in DocType 'PSAK ID Fiscal
+#. Reconciliation Line'
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_reconciliation_line/psak_id_fiscal_reconciliation_line.json:171
+msgid "The accounts of the company and their amounts on this line."
+msgstr ""
+
+#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:830
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_reconciliation/psak_id_fiscal_reconciliation.py:265
 msgid "The amounts no longer match the ledger"
 msgstr ""
 
@@ -4399,17 +5127,17 @@ msgstr ""
 msgid "The closing balance of {0} differs from the statement of financial position by {1}, because an account's Equity Component is not its report line."
 msgstr ""
 
-#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:659
+#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:662
 #, python-brace-format
 msgid "The closing balance of {0} in the statement of changes in equity differs from its line in the statement of financial position. Open Mapping Control to find the accounts."
 msgstr ""
 
-#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:638
+#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:641
 #, python-brace-format
 msgid "The closing cash of the statement of cash flows differs from the cash and cash equivalents in the ledger by {0}. Open Mapping Control to find the accounts."
 msgstr ""
 
-#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:652
+#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:655
 #, python-brace-format
 msgid "The closing equity of the statement of changes in equity differs from the statement of financial position by {0}. Open Mapping Control to find the accounts."
 msgstr ""
@@ -4426,6 +5154,7 @@ msgstr ""
 msgid "The company is an issuer or a public company supervised by OJK."
 msgstr ""
 
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_reconciliation/psak_id_fiscal_reconciliation.py:458
 #: frappe_psak_id/psak_id/workflow_lock.py:50
 msgid "The content is locked"
 msgstr ""
@@ -4460,6 +5189,17 @@ msgstr ""
 msgid "The extended due date must be after {0} and no later than {1}."
 msgstr ""
 
+#. Description of the 'Financial Statement' (Link) field in DocType 'PSAK ID
+#. Fiscal Reconciliation'
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_reconciliation/psak_id_fiscal_reconciliation.json:89
+msgid "The final annual statement of the year, when there is one."
+msgstr ""
+
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_reconciliation/psak_id_fiscal_reconciliation.py:203
+#, python-brace-format
+msgid "The financial position differs from ERPNext's Balance Sheet by {0}."
+msgstr ""
+
 #: frappe_psak_id/psak_id/doctype/psak_id_fiscal_account/psak_id_fiscal_account.py:91
 #, python-brace-format
 msgid "The formula refers to {0}, which is not a {1} line of sector {2}."
@@ -4480,12 +5220,21 @@ msgstr ""
 msgid "The income tax effect of adjustments to management-defined performance measures uses this rate, unless an adjustment sets its own. Change it when the company is taxed at another rate, such as a qualifying public company."
 msgstr ""
 
-#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:824
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_reconciliation/psak_id_fiscal_reconciliation.py:242
+msgid "The ledger changed after the financial statement was final. Explain it in Explanation of the Changes."
+msgstr ""
+
+#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:827
 #, python-brace-format
 msgid "The ledger or a performance measure changed after the statement was reviewed ({0}). Send it back to Draft, where it is recomputed on the next review."
 msgstr ""
 
-#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_mapping/psak_id_fiscal_mapping.py:80
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_reconciliation/psak_id_fiscal_reconciliation.py:263
+#, python-brace-format
+msgid "The ledger or the mapping changed after the review, on lines {0}. Send the reconciliation back to be reviewed again."
+msgstr ""
+
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_mapping/psak_id_fiscal_mapping.py:87
 msgid "The line for related parties must have the same nature as the fiscal account."
 msgstr ""
 
@@ -4501,12 +5250,17 @@ msgstr ""
 msgid "The mapping applies to statements whose period ends on or after this date."
 msgstr ""
 
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_reconciliation/psak_id_fiscal_reconciliation.py:455
+#, python-brace-format
+msgid "The mapping of tax year {0} is locked: {1} is approved. Use Correct on it first."
+msgstr ""
+
 #: frappe_psak_id/psak_id/doctype/psak_id_management_performance_measure/psak_id_management_performance_measure.py:305
 #, python-brace-format
 msgid "The measure is valid from {0}. Stop using it on that date or later."
 msgstr ""
 
-#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:792
+#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:795
 msgid "The period is not closed"
 msgstr ""
 
@@ -4534,7 +5288,7 @@ msgstr ""
 msgid "The profit or loss differs from ERPNext's Profit and Loss by this amount. Map the accounts listed above; nothing is absorbed into a line."
 msgstr ""
 
-#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:609
+#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:612
 #, python-brace-format
 msgid "The profit or loss differs from ERPNext's Profit and Loss by {0}. Open Mapping Control to find the accounts."
 msgstr ""
@@ -4550,6 +5304,10 @@ msgstr ""
 msgid "The public communications that use this measure, such as the annual report, press releases or investor presentations. A measure used only inside the company is not disclosed."
 msgstr ""
 
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_reconciliation/psak_id_fiscal_reconciliation.py:248
+msgid "The reconciliation is not ready"
+msgstr ""
+
 #. Description of the 'Regulation' (Small Text) field in DocType 'PSAK ID
 #. Compliance Obligation'
 #: frappe_psak_id/psak_id/doctype/psak_id_compliance_obligation/psak_id_compliance_obligation.json:186
@@ -4560,14 +5318,20 @@ msgstr ""
 msgid "The restated prior year differs from its PSAK 201 profit or loss (ERPNext's Profit and Loss). Restating only reclassifies, so map the accounts listed for the restated period."
 msgstr ""
 
-#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:674
+#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:677
 #, python-brace-format
 msgid "The restated prior year differs from its PSAK 201 profit or loss by {0}. Map the prior year's accounts in Mapping Control."
 msgstr ""
 
-#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:624
+#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:627
 #, python-brace-format
 msgid "The restated statement of financial position on {0} differs from ERPNext's Balance Sheet by {1}. Map the prior year's accounts in Mapping Control."
+msgstr ""
+
+#. Description of the 'Explanation of the Changes' (Small Text) field in
+#. DocType 'PSAK ID Fiscal Reconciliation'
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_reconciliation/psak_id_fiscal_reconciliation.json:235
+msgid "The return and the financial statements should come from the same books. Explain why the ledger changed after the statement was final."
 msgstr ""
 
 #. Description of the 'Adjustment' (Int) field in DocType 'PSAK ID Statement
@@ -4585,7 +5349,7 @@ msgstr ""
 msgid "The source line {0} must belong to another statement than {1}."
 msgstr ""
 
-#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:781
+#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:784
 msgid "The statement is not ready for review"
 msgstr ""
 
@@ -4599,7 +5363,7 @@ msgstr ""
 msgid "The statement of financial position differs from ERPNext's Balance Sheet by this amount. Map the balance sheet accounts listed above. Profit or loss accounts left unmapped since the start of the fiscal year also leave their profit out of retained earnings."
 msgstr ""
 
-#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:616
+#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:619
 #, python-brace-format
 msgid "The statement of financial position differs from ERPNext's Balance Sheet by {0}. Open Mapping Control to find the accounts."
 msgstr ""
@@ -4654,6 +5418,22 @@ msgstr ""
 msgid "The version this one replaces is valid from {0}. Start on that date or later."
 msgstr ""
 
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_reconciliation/psak_id_fiscal_reconciliation.py:189
+#, python-brace-format
+msgid "These accounts are mapped to the form of another sector: {0}"
+msgstr ""
+
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_reconciliation/psak_id_fiscal_reconciliation.py:233
+#, python-brace-format
+msgid "These lines have a negative amount. Check their accounts: {0}"
+msgstr ""
+
+#. Description of the 'Adjustments' (Table) field in DocType 'PSAK ID Fiscal
+#. Reconciliation'
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_reconciliation/psak_id_fiscal_reconciliation.json:195
+msgid "They change this reconciliation only and never create a journal entry."
+msgstr ""
+
 #: frappe_psak_id/psak_id/doctype/psak_id_compliance_deadline/psak_id_compliance_deadline.py:141
 msgid "This deadline is already open."
 msgstr ""
@@ -4676,6 +5456,7 @@ msgid "This report cannot be extended."
 msgstr ""
 
 #: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.js:197
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_reconciliation/psak_id_fiscal_reconciliation.js:341
 msgid "This version is cancelled and kept. A new version is created to correct, review and approve again."
 msgstr ""
 
@@ -4787,7 +5568,7 @@ msgstr ""
 msgid "Total assets, and total liabilities and equity, less ERPNext's Balance Sheet on the end date. Must be zero."
 msgstr ""
 
-#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:666
+#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:669
 #, python-brace-format
 msgid "Total comprehensive income in the statement of changes in equity differs from the statement of profit or loss and other comprehensive income by {0}. Open Mapping Control to find the accounts."
 msgstr ""
@@ -4806,6 +5587,12 @@ msgstr ""
 #. Financial Statement'
 #: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.json:322
 msgid "Transition Reconciliation"
+msgstr ""
+
+#. Label of the adjustment_type (Select) field in DocType 'PSAK ID Fiscal
+#. Adjustment'
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_adjustment/psak_id_fiscal_adjustment.json:36
+msgid "Type"
 msgstr ""
 
 #. Option for the 'Interim Statements Are' (Select) field in DocType 'PSAK ID
@@ -4898,6 +5685,8 @@ msgstr ""
 #: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.js:47
 #: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.js:52
 #: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.js:60
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_reconciliation/psak_id_fiscal_reconciliation.js:66
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_reconciliation/psak_id_fiscal_reconciliation.js:75
 msgid "View"
 msgstr ""
 
@@ -4917,6 +5706,9 @@ msgstr ""
 msgid "Warning"
 msgstr ""
 
+#. Label of the warnings (Small Text) field in DocType 'PSAK ID Fiscal
+#. Reconciliation'
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_reconciliation/psak_id_fiscal_reconciliation.json:349
 #: frappe_psak_id/psak_id/report/psak_id_mapping_control/psak_id_mapping_control.py:274
 msgid "Warnings"
 msgstr ""
@@ -5022,16 +5814,30 @@ msgid "Why the measure was added or changed."
 msgstr ""
 
 #. Description of the 'Return Reason' (Small Text) field in DocType 'PSAK ID
+#. Fiscal Reconciliation'
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_reconciliation/psak_id_fiscal_reconciliation.json:264
+msgid "Why the reconciliation was last sent back for changes."
+msgstr ""
+
+#. Description of the 'Return Reason' (Small Text) field in DocType 'PSAK ID
 #. Financial Statement'
 #: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.json:288
 msgid "Why the statement was last sent back for changes."
 msgstr ""
 
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_reconciliation/psak_id_fiscal_reconciliation.js:297
+#, python-brace-format
+msgid "Worked back from {0} in the ledger and the inventory balances"
+msgstr ""
+
 #. Label of the workflow_state (Link) field in DocType 'PSAK ID Financial
 #. Statement'
+#. Label of the workflow_state (Link) field in DocType 'PSAK ID Fiscal
+#. Reconciliation'
 #. Label of the workflow_state (Link) field in DocType 'PSAK ID Management
 #. Performance Measure'
 #: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.json:149
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_reconciliation/psak_id_fiscal_reconciliation.json:372
 #: frappe_psak_id/psak_id/doctype/psak_id_management_performance_measure/psak_id_management_performance_measure.json:245
 msgid "Workflow State"
 msgstr ""
@@ -5056,7 +5862,7 @@ msgstr ""
 msgid "You are not allowed to see the statements of {0}."
 msgstr ""
 
-#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:826
+#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:829
 msgid "check results"
 msgstr ""
 
@@ -5079,27 +5885,27 @@ msgstr ""
 msgid "{0} (restated)"
 msgstr ""
 
-#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:403
+#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:406
 #, python-brace-format
 msgid "{0} ({1}) is left out until the CFO approves it."
 msgstr ""
 
-#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:445
+#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:448
 #, python-brace-format
 msgid "{0} ({1}) is reconciled to {2}, which this statement does not present. Revise the measure with another base subtotal."
 msgstr ""
 
-#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:379
+#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:382
 #, python-brace-format
 msgid "{0} ({1}) no longer fits the statement. Revise it. {2}"
 msgstr ""
 
-#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:397
+#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:400
 #, python-brace-format
 msgid "{0} ({1}): row {2} has no effect, because {3} is on the other side of the base subtotal. Check its direction."
 msgstr ""
 
-#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:390
+#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:393
 #, python-brace-format
 msgid "{0} ({1}): rows {2} and {3} both adjust {4}. Revise the measure."
 msgstr ""
@@ -5109,12 +5915,12 @@ msgstr ""
 msgid "{0} accounts with a balance are not mapped to a PSAK 118 line ({1}). They are left out of the statement, so it does not match ERPNext's Profit and Loss yet. Map them in PSAK ID Account Mapping."
 msgstr ""
 
-#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:602
+#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:605
 #, python-brace-format
 msgid "{0} accounts with a balance have no PSAK 118 line. Map them in Mapping Control."
 msgstr ""
 
-#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:631
+#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:634
 #, python-brace-format
 msgid "{0} accounts with a balance or movements have no cash flow line. Mapping Control lists them; set the Cash Flow Line of their mappings in PSAK ID Account Mapping."
 msgstr ""
@@ -5124,7 +5930,17 @@ msgstr ""
 msgid "{0} accounts with movements in the period have no cash flow line ({1}). They are left out of the statement, so the closing cash does not match the ledger yet. Set their Cash Flow Line in PSAK ID Account Mapping."
 msgstr ""
 
-#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:736
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_reconciliation/psak_id_fiscal_reconciliation.js:43
+#, python-brace-format
+msgid "{0} adjustments copied from {1}. Enter their amounts."
+msgstr ""
+
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_reconciliation/psak_id_fiscal_reconciliation.py:297
+#, python-brace-format
+msgid "{0} already covers this company and tax year. Open that reconciliation."
+msgstr ""
+
+#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:739
 #, python-brace-format
 msgid "{0} already covers this company, period and finance book. Open that statement."
 msgstr ""
@@ -5139,6 +5955,7 @@ msgstr ""
 msgid "{0} already maps this account with the same condition, priority and start date. Edit that mapping or use another priority."
 msgstr ""
 
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_reconciliation/psak_id_fiscal_reconciliation.py:307
 #: frappe_psak_id/psak_id/report/psak_118_cash_flows/psak_118_cash_flows.py:162
 #: frappe_psak_id/psak_id/report/psak_118_cash_flows/psak_118_cash_flows.py:181
 #: frappe_psak_id/psak_id/report/psak_118_changes_in_equity/psak_118_changes_in_equity.py:180
@@ -5148,7 +5965,7 @@ msgstr ""
 msgid "{0} and {1} more"
 msgstr ""
 
-#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:717
+#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:720
 #, python-brace-format
 msgid "{0} applies PSAK 118 from {1}. In that first year the comparative is the prior year restated with this year's mappings: choose Restated Prior Year."
 msgstr ""
@@ -5168,12 +5985,17 @@ msgstr ""
 msgid "{0} cannot be negative."
 msgstr ""
 
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_reconciliation/psak_id_fiscal_reconciliation.js:184
+#, python-brace-format
+msgid "{0} checks fail. The reconciliation cannot be sent for review."
+msgstr ""
+
 #: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.js:139
 #, python-brace-format
 msgid "{0} checks fail. The statement cannot be sent for review."
 msgstr ""
 
-#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:645
+#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:648
 #, python-brace-format
 msgid "{0} equity accounts have an Equity Component that is not an enabled equity line of the statement of financial position. Correct their mappings in PSAK ID Account Mapping."
 msgstr ""
@@ -5188,6 +6010,11 @@ msgstr ""
 msgid "{0} has no PSAK ID Company Policy yet. Create one before preparing PSAK 118 statements."
 msgstr ""
 
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_reconciliation/psak_id_fiscal_reconciliation.py:346
+#, python-brace-format
+msgid "{0} has no reconciliation of an earlier tax year."
+msgstr ""
+
 #: frappe_psak_id/psak_id/doctype/psak_id_account_mapping/psak_id_account_mapping.py:80
 #, python-brace-format
 msgid "{0} has no root type. Set it on the account first."
@@ -5198,7 +6025,7 @@ msgstr ""
 msgid "{0} is a group account. Map the accounts under it instead."
 msgstr ""
 
-#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_mapping/psak_id_fiscal_mapping.py:32
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_mapping/psak_id_fiscal_mapping.py:39
 #, python-brace-format
 msgid "{0} is a group. Map the accounts below it."
 msgstr ""
@@ -5210,8 +6037,8 @@ msgstr ""
 msgid "{0} is a heading and has no amount to add."
 msgstr ""
 
-#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_mapping/psak_id_fiscal_mapping.py:59
 #: frappe_psak_id/psak_id/doctype/psak_id_fiscal_mapping/psak_id_fiscal_mapping.py:66
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_mapping/psak_id_fiscal_mapping.py:73
 #, python-brace-format
 msgid "{0} is a {1} account and cannot be reported on {2}, a {3} line."
 msgstr ""
@@ -5226,7 +6053,7 @@ msgstr ""
 msgid "{0} is a {1} account. Map it to a financial position line of category {1}."
 msgstr ""
 
-#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_mapping/psak_id_fiscal_mapping.py:100
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_mapping/psak_id_fiscal_mapping.py:107
 #, python-brace-format
 msgid "{0} is already mapped for tax year {1}, in {2}."
 msgstr ""
@@ -5236,7 +6063,7 @@ msgstr ""
 msgid "{0} is an income or expense account. Map it to a profit or loss line."
 msgstr ""
 
-#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_mapping/psak_id_fiscal_mapping.py:92
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_mapping/psak_id_fiscal_mapping.py:99
 #, python-brace-format
 msgid "{0} is calculated or a heading, so no account can be mapped to it."
 msgstr ""
@@ -5271,7 +6098,7 @@ msgstr ""
 msgid "{0} is not a category of the {1} statement."
 msgstr ""
 
-#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_mapping/psak_id_fiscal_mapping.py:89
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_mapping/psak_id_fiscal_mapping.py:96
 #, python-brace-format
 msgid "{0} is not a line of sector {1}, the sector of {2}."
 msgstr ""
@@ -5357,6 +6184,26 @@ msgstr ""
 msgid "{0} vouchers are non-cash transactions of investing or financing activities ({1}). They are left out of the cash flows and disclosed as non-cash transactions."
 msgstr ""
 
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_reconciliation/psak_id_fiscal_reconciliation.py:181
+#, python-brace-format
+msgid "{0} vouchers entered or cancelled after {1} was final: {2}"
+msgstr ""
+
+#: frappe_psak_id/psak_id/fiscal_adjustments.py:125
+#, python-brace-format
+msgid "{0} {1}: {2} is taken out as not taxable or under final tax (FNE-01 included), but the commercial amount is {3}."
+msgstr ""
+
+#: frappe_psak_id/psak_id/fiscal_adjustments.py:173
+#, python-brace-format
+msgid "{0}, on line {1}: check whether it is under final tax."
+msgstr ""
+
+#: frappe_psak_id/psak_id/fiscal_adjustments.py:183
+#, python-brace-format
+msgid "{0}, on line {1}: check {2}."
+msgstr ""
+
 #: frappe_psak_id/psak_id/compliance_reminders.py:161
 #, python-brace-format
 msgid "{0}: due on {1}. Days left: {2}."
@@ -5382,8 +6229,8 @@ msgstr ""
 msgid "{0}: the CFO approved the statements on {1}, so the report is now due on {2}."
 msgstr ""
 
-#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:235
-#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:242
+#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:238
+#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:245
 #, python-brace-format
 msgid "{0}: {1} is above the threshold of {2}."
 msgstr ""

@@ -1,0 +1,107 @@
+{
+ "actions": [],
+ "allow_bulk_edit": 1,
+ "allow_rename": 1,
+ "creation": "2026-12-16 21:00:46.662582",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "fiscal_account",
+  "adjustment_type",
+  "adjustment_code",
+  "column_break_amount",
+  "amount",
+  "difference_type",
+  "section_explanation",
+  "explanation",
+  "currency"
+ ],
+ "fields": [
+  {
+   "columns": 3,
+   "fieldname": "fiscal_account",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Fiscal Account",
+   "options": "PSAK ID Fiscal Account",
+   "reqd": 1
+  },
+  {
+   "columns": 2,
+   "description": "Not Taxable and Final Tax take income out of the taxable amount, columns (4) and (5). Positive raises taxable income and Negative lowers it, columns (7) and (8).",
+   "fieldname": "adjustment_type",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Type",
+   "options": "\nNot Taxable\nFinal Tax\nPositive\nNegative",
+   "reqd": 1
+  },
+  {
+   "columns": 2,
+   "depends_on": "eval:['Positive','Negative'].includes(doc.adjustment_type)",
+   "fieldname": "adjustment_code",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Code",
+   "mandatory_depends_on": "eval:['Positive','Negative'].includes(doc.adjustment_type)",
+   "options": "\nFPO-01\nFPO-02\nFPO-04\nFPO-05\nFPO-06\nFPO-07\nFPO-08\nFPO-09\nFPO-10\nFPO-11\nFPO-12\nFNE-01\nFNE-02\nFNE-03\nFNE-04"
+  },
+  {
+   "fieldname": "column_break_amount",
+   "fieldtype": "Column Break"
+  },
+  {
+   "columns": 2,
+   "fieldname": "amount",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Amount",
+   "options": "currency"
+  },
+  {
+   "columns": 1,
+   "depends_on": "eval:['Positive','Negative'].includes(doc.adjustment_type)",
+   "description": "Temporary differences reverse in a later year, for example depreciation.",
+   "fieldname": "difference_type",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Difference",
+   "options": "\nPermanent\nTemporary"
+  },
+  {
+   "fieldname": "section_explanation",
+   "fieldtype": "Section Break"
+  },
+  {
+   "description": "Required before the review: what the adjustment is and how the amount was worked out.",
+   "fieldname": "explanation",
+   "fieldtype": "Small Text",
+   "label": "Explanation"
+  },
+  {
+   "fieldname": "currency",
+   "fieldtype": "Link",
+   "hidden": 1,
+   "label": "Currency",
+   "options": "Currency",
+   "read_only": 1
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "istable": 1,
+ "link_display_mode": "Search",
+ "links": [],
+ "modified": "2026-12-16 21:00:46.662582",
+ "modified_by": "Administrator",
+ "module": "PSAK ID",
+ "name": "PSAK ID Fiscal Adjustment",
+ "owner": "Administrator",
+ "permissions": [],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": []
+}
