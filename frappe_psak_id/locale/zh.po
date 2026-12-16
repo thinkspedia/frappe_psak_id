@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PSAK ID VERSION\n"
 "Report-Msgid-Bugs-To: helpdesk@thinkspedia.com\n"
-"POT-Creation-Date: 2026-12-16 14:46+0000\n"
+"POT-Creation-Date: 2026-12-16 15:09+0000\n"
 "PO-Revision-Date: 2026-11-23 12:08+0000\n"
 "Last-Translator: helpdesk@thinkspedia.com\n"
 "Language: zh\n"
@@ -1108,7 +1108,7 @@ msgstr ""
 msgid "Condition Value"
 msgstr ""
 
-#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_mapping/psak_id_fiscal_mapping.js:24
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_mapping/psak_id_fiscal_mapping.js:27
 #: frappe_psak_id/psak_id/doctype/psak_id_fiscal_mapping/psak_id_fiscal_mapping_list.js:30
 msgid "Confirm"
 msgstr ""
@@ -2774,7 +2774,7 @@ msgstr ""
 msgid "Only for corporate income tax: Attachment 1 stops at profit before tax and has no line for it."
 msgstr ""
 
-#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_mapping/psak_id_fiscal_mapping.py:68
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_mapping/psak_id_fiscal_mapping.py:75
 msgid "Only receivable and payable accounts can be split by related party."
 msgstr ""
 
@@ -4485,7 +4485,7 @@ msgstr ""
 msgid "The ledger or a performance measure changed after the statement was reviewed ({0}). Send it back to Draft, where it is recomputed on the next review."
 msgstr ""
 
-#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_mapping/psak_id_fiscal_mapping.py:73
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_mapping/psak_id_fiscal_mapping.py:80
 msgid "The line for related parties must have the same nature as the fiscal account."
 msgstr ""
 
@@ -4667,7 +4667,7 @@ msgstr ""
 msgid "This definition results in {0}, a subtotal PSAK 118 specifies. Such a subtotal is not a management-defined performance measure and needs no reconciliation."
 msgstr ""
 
-#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_mapping/psak_id_fiscal_mapping.js:23
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_mapping/psak_id_fiscal_mapping.js:26
 msgid "This is a suggestion. Confirm it, or choose another line."
 msgstr ""
 
@@ -5211,6 +5211,7 @@ msgid "{0} is a heading and has no amount to add."
 msgstr ""
 
 #: frappe_psak_id/psak_id/doctype/psak_id_fiscal_mapping/psak_id_fiscal_mapping.py:59
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_mapping/psak_id_fiscal_mapping.py:66
 #, python-brace-format
 msgid "{0} is a {1} account and cannot be reported on {2}, a {3} line."
 msgstr ""
@@ -5225,7 +5226,7 @@ msgstr ""
 msgid "{0} is a {1} account. Map it to a financial position line of category {1}."
 msgstr ""
 
-#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_mapping/psak_id_fiscal_mapping.py:93
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_mapping/psak_id_fiscal_mapping.py:100
 #, python-brace-format
 msgid "{0} is already mapped for tax year {1}, in {2}."
 msgstr ""
@@ -5235,7 +5236,7 @@ msgstr ""
 msgid "{0} is an income or expense account. Map it to a profit or loss line."
 msgstr ""
 
-#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_mapping/psak_id_fiscal_mapping.py:85
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_mapping/psak_id_fiscal_mapping.py:92
 #, python-brace-format
 msgid "{0} is calculated or a heading, so no account can be mapped to it."
 msgstr ""
@@ -5270,7 +5271,7 @@ msgstr ""
 msgid "{0} is not a category of the {1} statement."
 msgstr ""
 
-#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_mapping/psak_id_fiscal_mapping.py:82
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_mapping/psak_id_fiscal_mapping.py:89
 #, python-brace-format
 msgid "{0} is not a line of sector {1}, the sector of {2}."
 msgstr ""

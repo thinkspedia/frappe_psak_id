@@ -122,10 +122,9 @@ def confirm_suggestions(names: list | str) -> int:
 	return confirmed
 
 
-def mapping_issues(company: str, tax_year: str) -> list:
-	"""Accounts with a balance in the tax year that keep the reconciliation from being complete."""
-	sector = get_fiscal_sector(company)
-	mappings = {
+def get_mappings(company: str, tax_year: str) -> dict:
+	"""The mappings of the tax year by account, suggestions included."""
+	return {
 		row.account: row
 		for row in frappe.get_all(
 			DOCTYPE,
@@ -140,9 +139,17 @@ def mapping_issues(company: str, tax_year: str) -> list:
 			],
 		)
 	}
+
+
+def mapping_issues(company: str, tax_year: str, balances: list | None = None) -> list:
+	"""Accounts with a balance in the tax year that keep the reconciliation from being complete.
+
+	``balances`` is the result of ``get_balances`` when the caller already has it."""
+	sector = get_fiscal_sector(company)
+	mappings = get_mappings(company, tax_year)
 	sectors = dict(frappe.get_all(FISCAL_ACCOUNT, fields=["name", "sector"], as_list=True))
 	issues = []
-	for balance in get_balances(company, tax_year):
+	for balance in get_balances(company, tax_year) if balances is None else balances:
 		mapping = mappings.get(balance.account)
 		if not mapping:
 			issue = NOT_MAPPED

@@ -124,6 +124,7 @@ class TestPSAKIDFiscalMapping(IntegrationTestCase):
 			(self.rent, {}),
 			(self.rent, {"fiscal_account": "1A-5315"}),
 			(self.rent, {"fiscal_account": "1D-1101"}),
+			(self.cash, {"fiscal_account": "1D-2102"}),
 			(self.rent, {"fiscal_account": "1D-5400"}),
 			(self.rent, {"fiscal_account": "1D-H01"}),
 			(self.rent, {"fiscal_account": "1D-5315", "related_fiscal_account": "1D-5399"}),

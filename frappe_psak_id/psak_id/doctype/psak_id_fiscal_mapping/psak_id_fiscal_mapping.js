@@ -10,6 +10,9 @@ frappe.ui.form.on("PSAK ID Fiscal Mapping", {
 				section: ["Income", "Expense"].includes(doc.root_type)
 					? "Profit or Loss"
 					: "Financial Position",
+				...(["Asset", "Liability", "Equity"].includes(doc.root_type)
+					? { nature: doc.root_type }
+					: {}),
 				...(frm.fiscal_sector ? { sector: frm.fiscal_sector } : {}),
 			},
 		});
