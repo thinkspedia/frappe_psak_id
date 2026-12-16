@@ -52,6 +52,20 @@ class TestPSAKIDCompanyPolicy(IntegrationTestCase):
 			with self.assertRaises(frappe.ValidationError):
 				self._policy(statutory_tax_rate=rate).insert()
 
+	def test_related_party_is_listed_once(self):
+		customer = frappe.get_doc(
+			{
+				"doctype": "Customer",
+				"customer_name": "_Test PSAK Related Customer",
+				"customer_type": "Company",
+			}
+		).insert(ignore_mandatory=True)
+		row = {"party_type": "Customer", "party": customer.name}
+		policy = self._policy(fiscal_sector="1D", related_parties=[row]).insert()
+		policy.append("related_parties", row)
+		with self.assertRaises(frappe.ValidationError):
+			policy.save()
+
 	def test_one_policy_per_company(self):
 		self._policy().insert()
 		with self.assertRaises(frappe.DuplicateEntryError):

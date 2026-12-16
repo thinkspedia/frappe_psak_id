@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PSAK ID VERSION\n"
 "Report-Msgid-Bugs-To: helpdesk@thinkspedia.com\n"
-"POT-Creation-Date: 2026-12-16 12:58+0000\n"
+"POT-Creation-Date: 2026-12-16 14:02+0000\n"
 "PO-Revision-Date: 2026-11-23 12:08+0000\n"
 "Last-Translator: helpdesk@thinkspedia.com\n"
 "Language: id\n"
@@ -23,6 +23,58 @@ msgstr ""
 #: frappe_psak_id/psak_id/doctype/psak_id_mapping_template_row/psak_id_mapping_template_row.json:42
 msgid "* matches any text, case is ignored. Example: *interest income* or 41*. With Match On Account Type, the account type, e.g. Bank."
 msgstr "* cocok dengan teks apa pun, huruf besar/kecil diabaikan. Contoh: *pendapatan bunga* atau 41*. Dengan Cocokkan Pada Tipe Akun, isi tipe akunnya, mis. Bank."
+
+#. Option for the 'Attachment 1 Sector' (Select) field in DocType 'PSAK ID
+#. Company Policy'
+#. Option for the 'Sector' (Select) field in DocType 'PSAK ID Fiscal Account'
+#: frappe_psak_id/psak_id/doctype/psak_id_company_policy/psak_id_company_policy.json:301
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_account/psak_id_fiscal_account.json:32
+msgid "1A"
+msgstr "1A"
+
+#. Description of the 'Sector' (Select) field in DocType 'PSAK ID Fiscal
+#. Account'
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_account/psak_id_fiscal_account.json:26
+msgid "1A General, 1B Manufacturing, 1C Trading, 1D Services, 1H Property."
+msgstr "1A Umum, 1B Manufaktur, 1C Dagang, 1D Jasa, 1H Properti."
+
+#. Description of the 'Attachment 1 Sector' (Select) field in DocType 'PSAK ID
+#. Company Policy'
+#: frappe_psak_id/psak_id/doctype/psak_id_company_policy/psak_id_company_policy.json:297
+msgid "1A General, 1B Manufacturing, 1C Trading, 1D Services, 1H Property. Choose the sector the company uses in its return."
+msgstr "1A Umum, 1B Manufaktur, 1C Dagang, 1D Jasa, 1H Properti. Pilih sektor yang dipakai perusahaan di SPT-nya."
+
+#. Option for the 'Attachment 1 Sector' (Select) field in DocType 'PSAK ID
+#. Company Policy'
+#. Option for the 'Sector' (Select) field in DocType 'PSAK ID Fiscal Account'
+#: frappe_psak_id/psak_id/doctype/psak_id_company_policy/psak_id_company_policy.json:301
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_account/psak_id_fiscal_account.json:32
+msgid "1B"
+msgstr "1B"
+
+#. Option for the 'Attachment 1 Sector' (Select) field in DocType 'PSAK ID
+#. Company Policy'
+#. Option for the 'Sector' (Select) field in DocType 'PSAK ID Fiscal Account'
+#: frappe_psak_id/psak_id/doctype/psak_id_company_policy/psak_id_company_policy.json:301
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_account/psak_id_fiscal_account.json:32
+msgid "1C"
+msgstr "1C"
+
+#. Option for the 'Attachment 1 Sector' (Select) field in DocType 'PSAK ID
+#. Company Policy'
+#. Option for the 'Sector' (Select) field in DocType 'PSAK ID Fiscal Account'
+#: frappe_psak_id/psak_id/doctype/psak_id_company_policy/psak_id_company_policy.json:301
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_account/psak_id_fiscal_account.json:32
+msgid "1D"
+msgstr "1D"
+
+#. Option for the 'Attachment 1 Sector' (Select) field in DocType 'PSAK ID
+#. Company Policy'
+#. Option for the 'Sector' (Select) field in DocType 'PSAK ID Fiscal Account'
+#: frappe_psak_id/psak_id/doctype/psak_id_company_policy/psak_id_company_policy.json:301
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_account/psak_id_fiscal_account.json:32
+msgid "1H"
+msgstr "1H"
 
 #. Header text in the PSAK 118 Workspace
 #: frappe_psak_id/psak_id/workspace/psak_118/psak_118.json:3
@@ -74,6 +126,7 @@ msgstr "Pos laba rugi untuk akun pendapatan dan beban; pos posisi keuangan denga
 msgid "A statement becomes final only when the CFO approves it."
 msgstr "Laporan menjadi Final hanya setelah disetujui CFO."
 
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_account/psak_id_fiscal_account.py:87
 #: frappe_psak_id/psak_id/doctype/psak_id_report_line/psak_id_report_line.py:142
 msgid "A subtotal cannot refer to itself."
 msgstr "Subtotal tidak boleh merujuk dirinya sendiri."
@@ -82,6 +135,11 @@ msgstr "Subtotal tidak boleh merujuk dirinya sendiri."
 #, python-brace-format
 msgid "A {0} line belongs to one of these categories: {1}."
 msgstr "Pos {0} termasuk salah satu kategori berikut: {1}."
+
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_account/psak_id_fiscal_account.py:61
+#, python-brace-format
+msgid "A {0} line has one of these natures: {1}."
+msgstr "Baris {0} memiliki salah satu sifat ini: {1}."
 
 #: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:690
 #, python-brace-format
@@ -99,16 +157,24 @@ msgid "Above the threshold of {0}. Explain it in a quarterly or yearly package, 
 msgstr "Di atas ambang {0}. Jelaskan di paket kuartalan atau tahunan, atau atur pos arus kas pada pemetaan akun ekuitasnya agar perubahan ini masuk pos yang spesifik."
 
 #. Label of the account (Link) field in DocType 'PSAK ID Account Mapping'
+#. Option for the 'Line Type' (Select) field in DocType 'PSAK ID Fiscal
+#. Account'
 #. Option for the 'Source Type' (Select) field in DocType 'PSAK ID MPM
 #. Adjustment'
 #. Label of the account (Link) field in DocType 'PSAK ID MPM Adjustment'
 #. Label of the account (Link) field in DocType 'PSAK ID Non-cash Transaction'
 #: frappe_psak_id/psak_id/doctype/psak_id_account_mapping/psak_id_account_mapping.json:57
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_account/psak_id_fiscal_account.json:94
 #: frappe_psak_id/psak_id/doctype/psak_id_mpm_adjustment/psak_id_mpm_adjustment.json:62
 #: frappe_psak_id/psak_id/doctype/psak_id_mpm_adjustment/psak_id_mpm_adjustment.json:81
 #: frappe_psak_id/psak_id/doctype/psak_id_non_cash_transaction/psak_id_non_cash_transaction.json:48
 msgid "Account"
 msgstr "Akun"
+
+#. Label of the account_code (Data) field in DocType 'PSAK ID Fiscal Account'
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_account/psak_id_fiscal_account.json:41
+msgid "Account Code"
+msgstr "Kode Akun"
 
 #. Label of a Sidebar Item
 #. Label of a Link in the PSAK 118 Workspace
@@ -116,6 +182,11 @@ msgstr "Akun"
 #: frappe_psak_id/psak_id/workspace/psak_118/psak_118.json:97
 msgid "Account Mapping"
 msgstr "Pemetaan Akun"
+
+#. Label of the label_id (Data) field in DocType 'PSAK ID Fiscal Account'
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_account/psak_id_fiscal_account.json:50
+msgid "Account Name"
+msgstr "Nama Akun"
 
 #. Label of the account_pattern (Data) field in DocType 'PSAK ID Mapping
 #. Template Row'
@@ -142,6 +213,12 @@ msgstr "Akun {0} tidak ada."
 #: frappe_psak_id/psak_id/report/psak_id_mapping_control/psak_id_mapping_control.py:94
 msgid "Account, Line or Voucher"
 msgstr "Akun, Pos, atau Voucher"
+
+#. Description of the 'Line Type' (Select) field in DocType 'PSAK ID Fiscal
+#. Account'
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_account/psak_id_fiscal_account.json:88
+msgid "Account: accounts of the company are mapped to it. Derived: taken from the balance of another line. Subtotal: calculated from the formula. Heading: a title without amount."
+msgstr "Akun: akun perusahaan dipetakan ke baris ini. Turunan: diambil dari saldo baris lain. Subtotal: dihitung dari rumus. Judul: hanya judul, tanpa jumlah."
 
 #. Option for the 'Condition Type' (Select) field in DocType 'PSAK ID Account
 #. Mapping'
@@ -172,7 +249,7 @@ msgstr "Ditambahkan"
 
 #. Description of the 'Audit Required' (Check) field in DocType 'PSAK ID
 #. Company Policy'
-#: frappe_psak_id/psak_id/doctype/psak_id_company_policy/psak_id_company_policy.json:202
+#: frappe_psak_id/psak_id/doctype/psak_id_company_policy/psak_id_company_policy.json:206
 msgid "Adds the compliance obligations that apply to audited companies."
 msgstr "Menambahkan kewajiban pelaporan yang berlaku untuk perusahaan yang diaudit."
 
@@ -197,7 +274,7 @@ msgid "Adjustments"
 msgstr "Penyesuaian"
 
 #. Label of the adoption_date (Date) field in DocType 'PSAK ID Company Policy'
-#: frappe_psak_id/psak_id/doctype/psak_id_company_policy/psak_id_company_policy.json:80
+#: frappe_psak_id/psak_id/doctype/psak_id_company_policy/psak_id_company_policy.json:84
 msgid "Adoption Date"
 msgstr "Tanggal Penerapan"
 
@@ -209,11 +286,11 @@ msgstr "Semua"
 
 #. Label of the financing_all_operating (Check) field in DocType 'PSAK ID
 #. Company Policy'
-#: frappe_psak_id/psak_id/doctype/psak_id_company_policy/psak_id_company_policy.json:123
+#: frappe_psak_id/psak_id/doctype/psak_id_company_policy/psak_id_company_policy.json:127
 msgid "All Financing Expenses in Operating"
 msgstr "Seluruh Beban Pendanaan di Operasi"
 
-#: frappe_psak_id/psak_id/doctype/psak_id_company_policy/psak_id_company_policy.py:47
+#: frappe_psak_id/psak_id/doctype/psak_id_company_policy/psak_id_company_policy.py:48
 msgid "All Financing Expenses in Operating can only be ticked when customer financing is a main business activity of the company. Tick Main Business: Customer Financing first."
 msgstr "Seluruh Beban Pendanaan di Operasi hanya bisa dicentang bila pembiayaan pelanggan adalah aktivitas utama perusahaan. Centang dulu Aktivitas Utama: Pembiayaan Pelanggan."
 
@@ -260,6 +337,8 @@ msgstr "Amortisasi"
 #. Label of the amount (Currency) field in DocType 'PSAK ID Expense Nature
 #. Line'
 #. Label of the amount (Currency) field in DocType 'PSAK ID Financial Statement
+#. Label of the section_rules (Section Break) field in DocType 'PSAK ID Fiscal
+#. Account'
 #. Label of the amount (Currency) field in DocType 'PSAK ID Non-cash
 #. Transaction'
 #. Label of the amount (Currency) field in DocType 'PSAK ID Statement Equity
@@ -268,6 +347,7 @@ msgstr "Amortisasi"
 #. Reconciliation Line'
 #: frappe_psak_id/psak_id/doctype/psak_id_expense_nature_line/psak_id_expense_nature_line.json:55
 #: frappe_psak_id/psak_id/doctype/psak_id_financial_statement_line/psak_id_financial_statement_line.json:77
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_account/psak_id_fiscal_account.json:84
 #: frappe_psak_id/psak_id/doctype/psak_id_non_cash_transaction/psak_id_non_cash_transaction.json:57
 #: frappe_psak_id/psak_id/doctype/psak_id_statement_equity_line/psak_id_statement_equity_line.json:62
 #: frappe_psak_id/psak_id/doctype/psak_id_statement_mpm_line/psak_id_statement_mpm_line.json:72
@@ -284,7 +364,7 @@ msgstr "Pos Lain-lain yang melebihi ambang perusahaan wajib dijelaskan sebelum r
 
 #. Description of the 'Other Items Threshold' (Section Break) field in DocType
 #. 'PSAK ID Company Policy'
-#: frappe_psak_id/psak_id/doctype/psak_id_company_policy/psak_id_company_policy.json:174
+#: frappe_psak_id/psak_id/doctype/psak_id_company_policy/psak_id_company_policy.json:178
 msgid "An Other Items line above the threshold must be explained in a note before the statement can be sent for review. When both are set, the smaller one applies."
 msgstr "Pos Lain-lain yang melebihi ambang wajib dijelaskan di catatan sebelum laporan bisa diajukan review. Bila keduanya diisi, yang lebih kecil yang berlaku."
 
@@ -389,9 +469,11 @@ msgstr "Seperti tercetak di laporan berbahasa Inggris, misalnya Depreciation."
 msgid "As printed in the reconciliation, for example Penyusutan."
 msgstr "Seperti tercetak di rekonsiliasi, misalnya Penyusutan."
 
+#. Option for the 'Nature' (Select) field in DocType 'PSAK ID Fiscal Account'
 #. Option for the 'Applies To' (Select) field in DocType 'PSAK ID Mapping
 #. Template Row'
 #. Option for the 'Category' (Select) field in DocType 'PSAK ID Report Line'
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_account/psak_id_fiscal_account.json:104
 #: frappe_psak_id/psak_id/doctype/psak_id_mapping_template_row/psak_id_mapping_template_row.json:28
 #: frappe_psak_id/psak_id/doctype/psak_id_report_line/psak_id_report_line.json:76
 msgid "Asset"
@@ -407,27 +489,33 @@ msgstr "Paling lama {0} bulan setelah tenggat semula."
 msgid "At {0}"
 msgstr "Per {0}"
 
+#. Label of the fiscal_sector (Select) field in DocType 'PSAK ID Company
+#. Policy'
+#: frappe_psak_id/psak_id/doctype/psak_id_company_policy/psak_id_company_policy.json:300
+msgid "Attachment 1 Sector"
+msgstr "Sektor Lampiran 1"
+
 #. Label of the section_audit (Section Break) field in DocType 'PSAK ID Company
 #. Policy'
-#: frappe_psak_id/psak_id/doctype/psak_id_company_policy/psak_id_company_policy.json:198
+#: frappe_psak_id/psak_id/doctype/psak_id_company_policy/psak_id_company_policy.json:202
 msgid "Audit"
 msgstr "Audit"
 
 #. Label of the audit_criteria (Small Text) field in DocType 'PSAK ID Company
 #. Policy'
-#: frappe_psak_id/psak_id/doctype/psak_id_company_policy/psak_id_company_policy.json:212
+#: frappe_psak_id/psak_id/doctype/psak_id_company_policy/psak_id_company_policy.json:216
 msgid "Audit Criteria"
 msgstr "Kriteria Audit"
 
 #. Label of the audit_required (Check) field in DocType 'PSAK ID Company
 #. Policy'
-#: frappe_psak_id/psak_id/doctype/psak_id_company_policy/psak_id_company_policy.json:205
+#: frappe_psak_id/psak_id/doctype/psak_id_company_policy/psak_id_company_policy.json:209
 msgid "Audit Required"
 msgstr "Wajib Audit"
 
 #. Option for the 'Interim Statements Are' (Select) field in DocType 'PSAK ID
 #. Company Policy'
-#: frappe_psak_id/psak_id/doctype/psak_id_company_policy/psak_id_company_policy.json:267
+#: frappe_psak_id/psak_id/doctype/psak_id_company_policy/psak_id_company_policy.json:271
 msgid "Audited"
 msgstr "Diaudit"
 
@@ -499,25 +587,25 @@ msgstr "Keduanya tercetak di laporan tahun tersebut."
 
 #. Option for the 'Expense Presentation' (Select) field in DocType 'PSAK ID
 #. Company Policy'
-#: frappe_psak_id/psak_id/doctype/psak_id_company_policy/psak_id_company_policy.json:143
+#: frappe_psak_id/psak_id/doctype/psak_id_company_policy/psak_id_company_policy.json:147
 msgid "By Function"
 msgstr "Per Fungsi"
 
 #. Description of the 'Expense Presentation' (Select) field in DocType 'PSAK ID
 #. Company Policy'
-#: frappe_psak_id/psak_id/doctype/psak_id_company_policy/psak_id_company_policy.json:139
+#: frappe_psak_id/psak_id/doctype/psak_id_company_policy/psak_id_company_policy.json:143
 msgid "By Function or Mixed adds a note with expenses by nature."
 msgstr "Per Fungsi atau Campuran menambahkan catatan beban per sifat."
 
 #. Option for the 'Expense Presentation' (Select) field in DocType 'PSAK ID
 #. Company Policy'
-#: frappe_psak_id/psak_id/doctype/psak_id_company_policy/psak_id_company_policy.json:143
+#: frappe_psak_id/psak_id/doctype/psak_id_company_policy/psak_id_company_policy.json:147
 msgid "By Nature"
 msgstr "Per Sifat"
 
 #. Label of the compliance_start_date (Date) field in DocType 'PSAK ID Company
 #. Policy'
-#: frappe_psak_id/psak_id/doctype/psak_id_company_policy/psak_id_company_policy.json:284
+#: frappe_psak_id/psak_id/doctype/psak_id_company_policy/psak_id_company_policy.json:288
 msgid "Calendar Starts On"
 msgstr "Kalender Mulai Tanggal"
 
@@ -710,6 +798,10 @@ msgstr "Pilih tanggal mulai berlakunya pemetaan."
 msgid "Choose the expense nature. Operating expenses are also disclosed by nature (depreciation, employee benefits, ...)."
 msgstr "Pilih sifat beban. Beban operasi juga diungkapkan per sifat (penyusutan, imbalan kerja, ...)."
 
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_account/psak_id_fiscal_account.py:58
+msgid "Choose the nature of this line."
+msgstr "Pilih sifat baris ini."
+
 #: frappe_psak_id/psak_id/doctype/psak_id_account_mapping/psak_id_account_mapping.py:186
 msgid "Choose the party type of the condition."
 msgstr "Pilih tipe pihak untuk kondisi ini."
@@ -732,7 +824,7 @@ msgstr "Pilih {0} yang menjadi kondisi."
 msgid "Choose the {0} to check."
 msgstr "Pilih {0} yang akan diperiksa."
 
-#: frappe_psak_id/psak_id/doctype/psak_id_company_policy/psak_id_company_policy.py:63
+#: frappe_psak_id/psak_id/doctype/psak_id_company_policy/psak_id_company_policy.py:72
 msgid "Choose what the public accountant does on the interim statements of this public company."
 msgstr "Pilih pekerjaan akuntan publik atas laporan interim perusahaan publik ini."
 
@@ -792,6 +884,12 @@ msgstr "Ekuitas akhir laporan perubahan ekuitas dikurangi jumlah ekuitas di lapo
 msgid "Code"
 msgstr "Kode"
 
+#. Description of the 'Account Code' (Data) field in DocType 'PSAK ID Fiscal
+#. Account'
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_account/psak_id_fiscal_account.json:37
+msgid "Code printed on the form, for example 5311. Headings have no code on the form and use H01, H02 and so on."
+msgstr "Kode yang tercetak di formulir, misalnya 5311. Judul tidak punya kode di formulir dan memakai H01, H02, dan seterusnya."
+
 #. Label of the company (Link) field in DocType 'PSAK ID Account Mapping'
 #. Label of the company (Link) field in DocType 'PSAK ID Company Policy'
 #. Label of the company (Link) field in DocType 'PSAK ID Compliance Deadline'
@@ -799,7 +897,7 @@ msgstr "Kode"
 #. Label of the company (Link) field in DocType 'PSAK ID Management Performance
 #. Measure'
 #: frappe_psak_id/psak_id/doctype/psak_id_account_mapping/psak_id_account_mapping.json:46
-#: frappe_psak_id/psak_id/doctype/psak_id_company_policy/psak_id_company_policy.json:54
+#: frappe_psak_id/psak_id/doctype/psak_id_company_policy/psak_id_company_policy.json:58
 #: frappe_psak_id/psak_id/doctype/psak_id_compliance_deadline/psak_id_compliance_deadline.json:45
 #: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.json:84
 #: frappe_psak_id/psak_id/doctype/psak_id_management_performance_measure/psak_id_management_performance_measure.json:54
@@ -891,7 +989,7 @@ msgstr "Kepatuhan"
 #. Company Policy'
 #. Label of a shortcut in the PSAK 118 Workspace
 #: frappe_psak_id/psak_id/compliance_reminders.py:144
-#: frappe_psak_id/psak_id/doctype/psak_id_company_policy/psak_id_company_policy.json:243
+#: frappe_psak_id/psak_id/doctype/psak_id_company_policy/psak_id_company_policy.json:247
 #: frappe_psak_id/psak_id/workspace/psak_118/psak_118.json:268
 msgid "Compliance Calendar"
 msgstr "Kalender Kepatuhan"
@@ -962,6 +1060,12 @@ msgstr "Nilai Kondisi"
 msgid "Conflicting mappings"
 msgstr "Pemetaan bertentangan"
 
+#. Label of the section_fiscal (Section Break) field in DocType 'PSAK ID
+#. Company Policy'
+#: frappe_psak_id/psak_id/doctype/psak_id_company_policy/psak_id_company_policy.json:294
+msgid "Corporate Income Tax Return"
+msgstr "SPT Tahunan PPh Badan"
+
 #. Option for the 'Condition Type' (Select) field in DocType 'PSAK ID Account
 #. Mapping'
 #: frappe_psak_id/psak_id/doctype/psak_id_account_mapping/psak_id_account_mapping.json:116
@@ -980,7 +1084,7 @@ msgstr "Membuat pemetaan..."
 
 #. Label of the currency (Link) field in DocType 'PSAK ID Company Policy'
 #. Label of the currency (Link) field in DocType 'PSAK ID Financial Statement'
-#: frappe_psak_id/psak_id/doctype/psak_id_company_policy/psak_id_company_policy.json:88
+#: frappe_psak_id/psak_id/doctype/psak_id_company_policy/psak_id_company_policy.json:92
 #: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.json:140
 msgid "Currency"
 msgstr "Mata Uang"
@@ -996,6 +1100,12 @@ msgstr "Lancar"
 #: frappe_psak_id/psak_id/doctype/psak_id_mpm_adjustment/psak_id_mpm_adjustment.json:107
 msgid "Custom Rate"
 msgstr "Tarif Khusus"
+
+#. Option for the 'Party Type' (Select) field in DocType 'PSAK ID Related
+#. Party'
+#: frappe_psak_id/psak_id/doctype/psak_id_related_party/psak_id_related_party.json:20
+msgid "Customer"
+msgstr "Pelanggan"
 
 #: frappe_psak_id/psak_id/report/psak_118_financial_position/psak_118_financial_position.js:18
 #: frappe_psak_id/psak_id/report/psak_118_financial_position/psak_118_financial_position.py:54
@@ -1034,9 +1144,14 @@ msgstr "Tenggat dikelola oleh kalender kepatuhan. Gunakan tombol pada tenggat te
 
 #. Description of the 'Compliance Calendar' (Section Break) field in DocType
 #. 'PSAK ID Company Policy'
-#: frappe_psak_id/psak_id/doctype/psak_id_company_policy/psak_id_company_policy.json:240
+#: frappe_psak_id/psak_id/doctype/psak_id_company_policy/psak_id_company_policy.json:244
 msgid "Decides which reporting obligations the company has."
 msgstr "Menentukan kewajiban pelaporan yang dimiliki perusahaan."
+
+#. Label of the is_contra (Check) field in DocType 'PSAK ID Fiscal Account'
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_account/psak_id_fiscal_account.json:112
+msgid "Deduction"
+msgstr "Pengurang"
 
 #. Label of the deed_date (Date) field in DocType 'PSAK ID Compliance Deadline'
 #. Option for the 'Due Date Counts From' (Select) field in DocType 'PSAK ID
@@ -1055,7 +1170,7 @@ msgid "Deed Date is the date of the notarial deed that records the approval of t
 msgstr "Tanggal Akta adalah tanggal akta notaris yang memuat persetujuan RUPS."
 
 #. Label of the default_unit (Select) field in DocType 'PSAK ID Company Policy'
-#: frappe_psak_id/psak_id/doctype/psak_id_company_policy/psak_id_company_policy.json:151
+#: frappe_psak_id/psak_id/doctype/psak_id_company_policy/psak_id_company_policy.json:155
 msgid "Default Unit"
 msgstr "Satuan Default"
 
@@ -1079,6 +1194,12 @@ msgstr "Default dari kebijakan perusahaan. Nilai disimpan penuh; satuan hanya un
 #: frappe_psak_id/psak_id/doctype/psak_id_mpm_adjustment/psak_id_mpm_adjustment.json:93
 msgid "Depreciation"
 msgstr "Penyusutan"
+
+#. Option for the 'Line Type' (Select) field in DocType 'PSAK ID Fiscal
+#. Account'
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_account/psak_id_fiscal_account.json:94
+msgid "Derived"
+msgstr "Turunan"
 
 #: frappe_psak_id/psak_id/report/psak_118_financial_position/psak_118_financial_position.py:147
 #: frappe_psak_id/psak_id/report/psak_118_profit_or_loss/psak_118_profit_or_loss.py:263
@@ -1160,7 +1281,7 @@ msgstr "Tenggat sebelum bergeser karena akhir pekan, hari libur, otorisasi lebih
 
 #. Description of the 'Calendar Starts On' (Date) field in DocType 'PSAK ID
 #. Company Policy'
-#: frappe_psak_id/psak_id/doctype/psak_id_company_policy/psak_id_company_policy.json:281
+#: frappe_psak_id/psak_id/doctype/psak_id_company_policy/psak_id_company_policy.json:285
 msgid "Due dates before this day are left out. Filled in with today when left empty."
 msgstr "Tenggat sebelum tanggal ini tidak dibuat. Diisi tanggal hari ini bila dikosongkan."
 
@@ -1191,6 +1312,12 @@ msgstr "Setiap ukuran direkonsiliasi ke subtotalnya dalam laporan laba rugi. Def
 #: frappe_psak_id/psak_id/doctype/psak_id_management_performance_measure/psak_id_management_performance_measure.json:293
 msgid "Effects of Stopping"
 msgstr "Dampak Penghentian"
+
+#. Option for the 'Party Type' (Select) field in DocType 'PSAK ID Related
+#. Party'
+#: frappe_psak_id/psak_id/doctype/psak_id_related_party/psak_id_related_party.json:20
+msgid "Employee"
+msgstr "Karyawan"
 
 #. Option for the 'Expense Nature' (Select) field in DocType 'PSAK ID Account
 #. Mapping'
@@ -1224,7 +1351,7 @@ msgstr "Inggris"
 msgid "Enter how many days after the deed date the report is due."
 msgstr "Isi berapa hari setelah tanggal akta laporan ini jatuh tempo."
 
-#: frappe_psak_id/psak_id/doctype/psak_id_company_policy/psak_id_company_policy.py:32
+#: frappe_psak_id/psak_id/doctype/psak_id_company_policy/psak_id_company_policy.py:33
 msgid "Enter the first day PSAK 118 applies to this company."
 msgstr "Isi hari pertama PSAK 118 berlaku untuk perusahaan ini."
 
@@ -1245,9 +1372,17 @@ msgstr "Isi tenggat laporan ini sebelum mengaktifkan kewajibannya."
 msgid "Enter {0}."
 msgstr "Isi {0}."
 
+#. Description of the 'Deduction' (Check) field in DocType 'PSAK ID Fiscal
+#. Account'
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_account/psak_id_fiscal_account.json:109
+msgid "Entered as a positive amount and deducted, for example sales returns or accumulated depreciation."
+msgstr "Diisi sebagai angka positif lalu dikurangkan, misalnya retur penjualan atau akumulasi penyusutan."
+
+#. Option for the 'Nature' (Select) field in DocType 'PSAK ID Fiscal Account'
 #. Option for the 'Applies To' (Select) field in DocType 'PSAK ID Mapping
 #. Template Row'
 #. Option for the 'Category' (Select) field in DocType 'PSAK ID Report Line'
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_account/psak_id_fiscal_account.json:104
 #: frappe_psak_id/psak_id/doctype/psak_id_mapping_template_row/psak_id_mapping_template_row.json:28
 #: frappe_psak_id/psak_id/doctype/psak_id_report_line/psak_id_report_line.json:76
 msgid "Equity"
@@ -1321,8 +1456,10 @@ msgstr "Keluarkan"
 msgid "Exclude takes an amount out of the base subtotal. Include brings in an amount the base subtotal leaves out."
 msgstr "Keluarkan mengambil suatu jumlah dari subtotal acuan. Masukkan menambahkan jumlah yang tidak ada di subtotal acuan."
 
+#. Option for the 'Nature' (Select) field in DocType 'PSAK ID Fiscal Account'
 #. Option for the 'Applies To' (Select) field in DocType 'PSAK ID Mapping
 #. Template Row'
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_account/psak_id_fiscal_account.json:104
 #: frappe_psak_id/psak_id/doctype/psak_id_mapping_template_row/psak_id_mapping_template_row.json:28
 msgid "Expense"
 msgstr "Beban"
@@ -1346,7 +1483,7 @@ msgstr "Sifat Beban"
 
 #. Label of the expense_presentation (Select) field in DocType 'PSAK ID Company
 #. Policy'
-#: frappe_psak_id/psak_id/doctype/psak_id_company_policy/psak_id_company_policy.json:142
+#: frappe_psak_id/psak_id/doctype/psak_id_company_policy/psak_id_company_policy.json:146
 msgid "Expense Presentation"
 msgstr "Penyajian Beban"
 
@@ -1443,9 +1580,12 @@ msgstr "Buku Keuangan"
 
 #. Option for the 'Statement' (Select) field in DocType 'PSAK ID Financial
 #. Statement Line'
+#. Option for the 'Statement' (Select) field in DocType 'PSAK ID Fiscal
+#. Account'
 #. Option for the 'Statement' (Select) field in DocType 'PSAK ID Report Line'
 #. Label of a Sidebar Item
 #: frappe_psak_id/psak_id/doctype/psak_id_financial_statement_line/psak_id_financial_statement_line.json:95
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_account/psak_id_fiscal_account.json:62
 #: frappe_psak_id/psak_id/doctype/psak_id_report_line/psak_id_report_line.json:54
 #: frappe_psak_id/psak_id/sidebar/psak_118/psak_118.json:92
 msgid "Financial Position"
@@ -1471,7 +1611,7 @@ msgstr "Pendanaan"
 
 #. Description of the 'Main Business: Customer Financing' (Check) field in
 #. DocType 'PSAK ID Company Policy'
-#: frappe_psak_id/psak_id/doctype/psak_id_company_policy/psak_id_company_policy.json:108
+#: frappe_psak_id/psak_id/doctype/psak_id_company_policy/psak_id_company_policy.json:112
 msgid "Financing income and expenses marked to follow Operating are shown in the Operating category."
 msgstr "Penghasilan dan beban pendanaan yang ditandai ikut Operasi disajikan di kategori Operasi."
 
@@ -1495,7 +1635,7 @@ msgstr "Kuartal I dan III"
 
 #. Description of the 'Adoption Date' (Date) field in DocType 'PSAK ID Company
 #. Policy'
-#: frappe_psak_id/psak_id/doctype/psak_id_company_policy/psak_id_company_policy.json:76
+#: frappe_psak_id/psak_id/doctype/psak_id_company_policy/psak_id_company_policy.json:80
 msgid "First day PSAK 118 applies. Statements in that year show the prior year restated for comparison."
 msgstr "Hari pertama PSAK 118 berlaku. Laporan pada tahun tersebut menyajikan tahun sebelumnya yang disajikan kembali sebagai pembanding."
 
@@ -1563,9 +1703,14 @@ msgstr "Untuk cadangan penghasilan komprehensif lain: pos tempat mutasinya disaj
 
 #. Label of the fx_in_operating (Check) field in DocType 'PSAK ID Company
 #. Policy'
-#: frappe_psak_id/psak_id/doctype/psak_id_company_policy/psak_id_company_policy.json:130
+#: frappe_psak_id/psak_id/doctype/psak_id_company_policy/psak_id_company_policy.json:134
 msgid "Foreign Exchange Differences in Operating"
 msgstr "Selisih Kurs di Operasi"
+
+#. Label of the formula (Small Text) field in DocType 'PSAK ID Fiscal Account'
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_account/psak_id_fiscal_account.json:123
+msgid "Formula"
+msgstr "Rumus"
 
 #. Label of the frequency (Select) field in DocType 'PSAK ID Compliance
 #. Obligation'
@@ -1596,7 +1741,7 @@ msgstr "Dari Tanggal"
 #. Policy'
 #. Option for the 'Unit' (Select) field in DocType 'PSAK ID Financial
 #. Statement'
-#: frappe_psak_id/psak_id/doctype/psak_id_company_policy/psak_id_company_policy.json:152
+#: frappe_psak_id/psak_id/doctype/psak_id_company_policy/psak_id_company_policy.json:156
 #: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.json:134
 #: frappe_psak_id/psak_id/report/psak_118_cash_flows/psak_118_cash_flows.js:50
 #: frappe_psak_id/psak_id/report/psak_118_changes_in_equity/psak_118_changes_in_equity.js:50
@@ -1665,19 +1810,22 @@ msgstr "Memiliki saldo tetapi pemetaannya tidak memiliki pos arus kas, sehingga 
 msgid "Has a balance but no mapping in force at the end of the period. Map it to a line."
 msgstr "Bersaldo tetapi tidak punya pemetaan yang berlaku pada akhir periode. Petakan ke sebuah pos."
 
+#. Option for the 'Line Type' (Select) field in DocType 'PSAK ID Fiscal
+#. Account'
 #. Option for the 'Line Type' (Select) field in DocType 'PSAK ID Report Line'
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_account/psak_id_fiscal_account.json:94
 #: frappe_psak_id/psak_id/doctype/psak_id_report_line/psak_id_report_line.json:65
 msgid "Heading"
 msgstr "Judul"
 
 #. Label of the holiday_list (Link) field in DocType 'PSAK ID Company Policy'
-#: frappe_psak_id/psak_id/doctype/psak_id_company_policy/psak_id_company_policy.json:277
+#: frappe_psak_id/psak_id/doctype/psak_id_company_policy/psak_id_company_policy.json:281
 msgid "Holiday List"
 msgstr "Daftar Hari Libur"
 
 #. Description of the 'Holiday List' (Link) field in DocType 'PSAK ID Company
 #. Policy'
-#: frappe_psak_id/psak_id/doctype/psak_id_company_policy/psak_id_company_policy.json:274
+#: frappe_psak_id/psak_id/doctype/psak_id_company_policy/psak_id_company_policy.json:278
 msgid "Holidays that move a due date to the next working day. Empty uses the default holiday list of the company."
 msgstr "Hari libur yang menggeser tenggat ke hari kerja berikutnya. Kosong berarti memakai daftar hari libur bawaan perusahaan."
 
@@ -1739,8 +1887,10 @@ msgstr "Pada tahun pertama penerapan PSAK 118, komparatifnya adalah tahun sebelu
 msgid "Include"
 msgstr "Masukkan"
 
+#. Option for the 'Nature' (Select) field in DocType 'PSAK ID Fiscal Account'
 #. Option for the 'Applies To' (Select) field in DocType 'PSAK ID Mapping
 #. Template Row'
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_account/psak_id_fiscal_account.json:104
 #: frappe_psak_id/psak_id/doctype/psak_id_mapping_template_row/psak_id_mapping_template_row.json:28
 msgid "Income"
 msgstr "Pendapatan"
@@ -1748,7 +1898,7 @@ msgstr "Pendapatan"
 #. Label of the section_income_tax (Section Break) field in DocType 'PSAK ID
 #. Company Policy'
 #. Option for the 'Category' (Select) field in DocType 'PSAK ID Report Line'
-#: frappe_psak_id/psak_id/doctype/psak_id_company_policy/psak_id_company_policy.json:230
+#: frappe_psak_id/psak_id/doctype/psak_id_company_policy/psak_id_company_policy.json:234
 #: frappe_psak_id/psak_id/doctype/psak_id_report_line/psak_id_report_line.json:76
 msgid "Income Tax"
 msgstr "Pajak Penghasilan"
@@ -1787,7 +1937,7 @@ msgstr "Informasi"
 
 #. Label of the interim_assurance (Select) field in DocType 'PSAK ID Company
 #. Policy'
-#: frappe_psak_id/psak_id/doctype/psak_id_company_policy/psak_id_company_policy.json:265
+#: frappe_psak_id/psak_id/doctype/psak_id_company_policy/psak_id_company_policy.json:269
 msgid "Interim Statements Are"
 msgstr "Laporan Interim"
 
@@ -1823,7 +1973,7 @@ msgstr "Holding Investasi"
 
 #. Description of the 'Main Business: Investing' (Check) field in DocType 'PSAK
 #. ID Company Policy'
-#: frappe_psak_id/psak_id/doctype/psak_id_company_policy/psak_id_company_policy.json:101
+#: frappe_psak_id/psak_id/doctype/psak_id_company_policy/psak_id_company_policy.json:105
 msgid "Investment income and expenses marked to follow Operating are shown in the Operating category."
 msgstr "Penghasilan dan beban investasi yang ditandai ikut Operasi disajikan di kategori Operasi."
 
@@ -1946,24 +2096,26 @@ msgid "Legal Basis"
 msgstr "Dasar Hukum"
 
 #. Label of the legal_form (Select) field in DocType 'PSAK ID Company Policy'
-#: frappe_psak_id/psak_id/doctype/psak_id_company_policy/psak_id_company_policy.json:249
+#: frappe_psak_id/psak_id/doctype/psak_id_company_policy/psak_id_company_policy.json:253
 msgid "Legal Form"
 msgstr "Bentuk Badan"
 
 #. Label of the letter_head (Link) field in DocType 'PSAK ID Company Policy'
-#: frappe_psak_id/psak_id/doctype/psak_id_company_policy/psak_id_company_policy.json:170
+#: frappe_psak_id/psak_id/doctype/psak_id_company_policy/psak_id_company_policy.json:174
 msgid "Letter Head"
 msgstr "Kop Surat"
 
 #. Description of the 'Letter Head' (Link) field in DocType 'PSAK ID Company
 #. Policy'
-#: frappe_psak_id/psak_id/doctype/psak_id_company_policy/psak_id_company_policy.json:167
+#: frappe_psak_id/psak_id/doctype/psak_id_company_policy/psak_id_company_policy.json:171
 msgid "Letter head printed on the first page of PDF statements."
 msgstr "Kop surat yang dicetak di halaman pertama laporan PDF."
 
+#. Option for the 'Nature' (Select) field in DocType 'PSAK ID Fiscal Account'
 #. Option for the 'Applies To' (Select) field in DocType 'PSAK ID Mapping
 #. Template Row'
 #. Option for the 'Category' (Select) field in DocType 'PSAK ID Report Line'
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_account/psak_id_fiscal_account.json:104
 #: frappe_psak_id/psak_id/doctype/psak_id_mapping_template_row/psak_id_mapping_template_row.json:28
 #: frappe_psak_id/psak_id/doctype/psak_id_report_line/psak_id_report_line.json:76
 msgid "Liability"
@@ -1973,26 +2125,26 @@ msgstr "Liabilitas"
 #. Policy'
 #. Option for the 'Applies To' (Select) field in DocType 'PSAK ID Compliance
 #. Obligation'
-#: frappe_psak_id/psak_id/doctype/psak_id_company_policy/psak_id_company_policy.json:250
+#: frappe_psak_id/psak_id/doctype/psak_id_company_policy/psak_id_company_policy.json:254
 #: frappe_psak_id/psak_id/doctype/psak_id_compliance_obligation/psak_id_compliance_obligation.json:92
 msgid "Limited Company"
 msgstr "PT"
 
 #. Description of the 'Legal Form' (Select) field in DocType 'PSAK ID Company
 #. Policy'
-#: frappe_psak_id/psak_id/doctype/psak_id_company_policy/psak_id_company_policy.json:246
+#: frappe_psak_id/psak_id/doctype/psak_id_company_policy/psak_id_company_policy.json:250
 msgid "Limited Company is a PT, Sole-Shareholder Company a PT Perorangan, Limited Partnership a CV. Leave empty to keep the company out of the compliance calendar."
 msgstr "Kosongkan bila perusahaan tidak memakai kalender kepatuhan."
 
 #. Option for the 'Legal Form' (Select) field in DocType 'PSAK ID Company
 #. Policy'
-#: frappe_psak_id/psak_id/doctype/psak_id_company_policy/psak_id_company_policy.json:250
+#: frappe_psak_id/psak_id/doctype/psak_id_company_policy/psak_id_company_policy.json:254
 msgid "Limited Partnership"
 msgstr "CV"
 
 #. Option for the 'Interim Statements Are' (Select) field in DocType 'PSAK ID
 #. Company Policy'
-#: frappe_psak_id/psak_id/doctype/psak_id_company_policy/psak_id_company_policy.json:267
+#: frappe_psak_id/psak_id/doctype/psak_id_company_policy/psak_id_company_policy.json:271
 msgid "Limited Review"
 msgstr "Penelaahan Terbatas"
 
@@ -2022,10 +2174,12 @@ msgstr "Label Pos"
 
 #. Label of the line_type (Data) field in DocType 'PSAK ID Financial Statement
 #. Line'
+#. Label of the line_type (Select) field in DocType 'PSAK ID Fiscal Account'
 #. Label of the line_type (Select) field in DocType 'PSAK ID Report Line'
 #. Label of the line_type (Data) field in DocType 'PSAK ID Statement Equity
 #. Label of the line_type (Select) field in DocType 'PSAK ID Statement MPM
 #: frappe_psak_id/psak_id/doctype/psak_id_financial_statement_line/psak_id_financial_statement_line.json:54
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_account/psak_id_fiscal_account.json:93
 #: frappe_psak_id/psak_id/doctype/psak_id_report_line/psak_id_report_line.json:64
 #: frappe_psak_id/psak_id/doctype/psak_id_statement_equity_line/psak_id_statement_equity_line.json:45
 #: frappe_psak_id/psak_id/doctype/psak_id_statement_mpm_line/psak_id_statement_mpm_line.json:35
@@ -2049,6 +2203,12 @@ msgstr "Pos: akun dipetakan ke sini. Subtotal: dihitung dari rumus. Judul: teks 
 msgid "Lines"
 msgstr "Pos"
 
+#. Description of the 'Sequence' (Int) field in DocType 'PSAK ID Fiscal
+#. Account'
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_account/psak_id_fiscal_account.json:66
+msgid "Lines are listed in ascending sequence, as on the form."
+msgstr "Baris ditampilkan menurut urutan ini, sama seperti di formulir."
+
 #. Description of the 'Sequence' (Int) field in DocType 'PSAK ID Report Line'
 #: frappe_psak_id/psak_id/doctype/psak_id_report_line/psak_id_report_line.json:83
 msgid "Lines are printed in ascending sequence."
@@ -2068,19 +2228,19 @@ msgstr "Perpanjangan Terlama (Bulan)"
 
 #. Label of the section_main_business (Section Break) field in DocType 'PSAK ID
 #. Company Policy'
-#: frappe_psak_id/psak_id/doctype/psak_id_company_policy/psak_id_company_policy.json:97
+#: frappe_psak_id/psak_id/doctype/psak_id_company_policy/psak_id_company_policy.json:101
 msgid "Main Business Activities"
 msgstr "Aktivitas Utama"
 
 #. Label of the main_business_financing (Check) field in DocType 'PSAK ID
 #. Company Policy'
-#: frappe_psak_id/psak_id/doctype/psak_id_company_policy/psak_id_company_policy.json:111
+#: frappe_psak_id/psak_id/doctype/psak_id_company_policy/psak_id_company_policy.json:115
 msgid "Main Business: Customer Financing"
 msgstr "Aktivitas Utama: Pembiayaan Pelanggan"
 
 #. Label of the main_business_investing (Check) field in DocType 'PSAK ID
 #. Company Policy'
-#: frappe_psak_id/psak_id/doctype/psak_id_company_policy/psak_id_company_policy.json:104
+#: frappe_psak_id/psak_id/doctype/psak_id_company_policy/psak_id_company_policy.json:108
 msgid "Main Business: Investing"
 msgstr "Aktivitas Utama: Investasi"
 
@@ -2177,7 +2337,7 @@ msgstr "Ukuran"
 #. Policy'
 #. Option for the 'Unit' (Select) field in DocType 'PSAK ID Financial
 #. Statement'
-#: frappe_psak_id/psak_id/doctype/psak_id_company_policy/psak_id_company_policy.json:152
+#: frappe_psak_id/psak_id/doctype/psak_id_company_policy/psak_id_company_policy.json:156
 #: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.json:134
 #: frappe_psak_id/psak_id/report/psak_118_cash_flows/psak_118_cash_flows.js:52
 #: frappe_psak_id/psak_id/report/psak_118_changes_in_equity/psak_118_changes_in_equity.js:52
@@ -2196,7 +2356,7 @@ msgstr "Kementerian Hukum"
 
 #. Option for the 'Expense Presentation' (Select) field in DocType 'PSAK ID
 #. Company Policy'
-#: frappe_psak_id/psak_id/doctype/psak_id_company_policy/psak_id_company_policy.json:143
+#: frappe_psak_id/psak_id/doctype/psak_id_company_policy/psak_id_company_policy.json:147
 msgid "Mixed"
 msgstr "Campuran"
 
@@ -2225,6 +2385,17 @@ msgstr "Jumlah Bulan Mengikuti Pekerjaan Akuntan Publik"
 #: frappe_psak_id/psak_id/doctype/psak_id_mapping_template_row/psak_id_mapping_template_row.json:37
 msgid "Name"
 msgstr "Nama"
+
+#. Description of the 'Account Name' (Data) field in DocType 'PSAK ID Fiscal
+#. Account'
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_account/psak_id_fiscal_account.json:46
+msgid "Name printed on the form, in Indonesian."
+msgstr "Nama yang tercetak di formulir."
+
+#. Label of the nature (Select) field in DocType 'PSAK ID Fiscal Account'
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_account/psak_id_fiscal_account.json:102
+msgid "Nature"
+msgstr "Sifat"
 
 #. Description of the 'Expense Nature' (Select) field in DocType 'PSAK ID
 #. Account Mapping'
@@ -2412,7 +2583,7 @@ msgstr "Satu bulan untuk laporan interim yang tidak diaudit, dua bulan bila dite
 
 #. Description of the 'Company' (Link) field in DocType 'PSAK ID Company
 #. Policy'
-#: frappe_psak_id/psak_id/doctype/psak_id_company_policy/psak_id_company_policy.json:49
+#: frappe_psak_id/psak_id/doctype/psak_id_company_policy/psak_id_company_policy.json:53
 msgid "One policy per company. PSAK ID statements can only be prepared for companies that have a policy."
 msgstr "Satu kebijakan per perusahaan. Laporan PSAK ID hanya bisa disusun untuk perusahaan yang punya kebijakan."
 
@@ -2424,11 +2595,15 @@ msgstr "Hanya laporan Draft atau Dibuka Kembali yang bisa dihitung ulang. Kembal
 msgid "Only Investing or Financing lines can follow Operating."
 msgstr "Hanya pos Investasi atau Pendanaan yang bisa ikut Operasi."
 
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_account/psak_id_fiscal_account.py:75
+msgid "Only a Profit or Loss line can be derived from another line."
+msgstr "Hanya baris Laba Rugi yang bisa diturunkan dari baris lain."
+
 #: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:954
 msgid "Only a final statement can be reopened."
 msgstr "Hanya laporan Final yang bisa dibuka kembali."
 
-#: frappe_psak_id/psak_id/doctype/psak_id_company_policy/psak_id_company_policy.py:58
+#: frappe_psak_id/psak_id/doctype/psak_id_company_policy/psak_id_company_policy.py:67
 msgid "Only a limited company (PT) can be a public company."
 msgstr "Hanya PT yang dapat menjadi perusahaan publik."
 
@@ -2560,7 +2735,7 @@ msgstr "Opsional. Gunakan kondisi bila satu akun menampung nilai dari kategori b
 #. Option for the 'Expense Nature' (Select) field in DocType 'PSAK ID MPM
 #. Adjustment'
 #: frappe_psak_id/psak_id/doctype/psak_id_account_mapping/psak_id_account_mapping.json:163
-#: frappe_psak_id/psak_id/doctype/psak_id_company_policy/psak_id_company_policy.json:250
+#: frappe_psak_id/psak_id/doctype/psak_id_company_policy/psak_id_company_policy.json:254
 #: frappe_psak_id/psak_id/doctype/psak_id_compliance_deadline/psak_id_compliance_deadline.json:64
 #: frappe_psak_id/psak_id/doctype/psak_id_compliance_obligation/psak_id_compliance_obligation.json:81
 #: frappe_psak_id/psak_id/doctype/psak_id_expense_nature_line/psak_id_expense_nature_line.json:24
@@ -2577,7 +2752,7 @@ msgstr "Penjelasan Perubahan Ekuitas Lainnya"
 
 #. Label of the section_equity_other (Section Break) field in DocType 'PSAK ID
 #. Company Policy'
-#: frappe_psak_id/psak_id/doctype/psak_id_company_policy/psak_id_company_policy.json:218
+#: frappe_psak_id/psak_id/doctype/psak_id_company_policy/psak_id_company_policy.json:222
 msgid "Other Changes in Equity Threshold"
 msgstr "Ambang Perubahan Ekuitas Lainnya"
 
@@ -2614,7 +2789,7 @@ msgstr "Pos Lain-lain"
 
 #. Label of the section_other_items (Section Break) field in DocType 'PSAK ID
 #. Company Policy'
-#: frappe_psak_id/psak_id/doctype/psak_id_company_policy/psak_id_company_policy.json:177
+#: frappe_psak_id/psak_id/doctype/psak_id_company_policy/psak_id_company_policy.json:181
 msgid "Other Items Threshold"
 msgstr "Ambang Pos Lain-lain"
 
@@ -2642,7 +2817,7 @@ msgstr "Perubahan ekuitas lainnya di atas ambang perusahaan. Jelaskan di Penjela
 
 #. Description of the 'Other Changes in Equity Threshold' (Section Break) field
 #. in DocType 'PSAK ID Company Policy'
-#: frappe_psak_id/psak_id/doctype/psak_id_company_policy/psak_id_company_policy.json:215
+#: frappe_psak_id/psak_id/doctype/psak_id_company_policy/psak_id_company_policy.json:219
 msgid "Other changes in equity of a component above the threshold are a warning in Mapping Control and must be explained in a quarterly or yearly package. Leave it empty to warn about every amount."
 msgstr "Perubahan ekuitas lainnya suatu komponen di atas ambang menjadi peringatan di Mapping Control dan wajib dijelaskan di paket kuartalan atau tahunan. Kosongkan agar setiap jumlah diperingatkan."
 
@@ -2716,7 +2891,7 @@ msgstr "PSAK 118 mewajibkan alasan penghentian ukuran kinerja dan dampaknya."
 
 #. Description of the 'Reporting Framework' (Select) field in DocType 'PSAK ID
 #. Company Policy'
-#: frappe_psak_id/psak_id/doctype/psak_id_company_policy/psak_id_company_policy.json:61
+#: frappe_psak_id/psak_id/doctype/psak_id_company_policy/psak_id_company_policy.json:65
 msgid "PSAK 118 statements are available only for companies reporting under SAK Indonesia. The compliance calendar is available for every framework."
 msgstr "Laporan PSAK 118 hanya tersedia untuk perusahaan yang memakai SAK Indonesia. Kalender kepatuhan tersedia untuk semua kerangka pelaporan."
 
@@ -2735,10 +2910,11 @@ msgstr "Pos PSAK 201"
 
 #. Name of a role
 #: frappe_psak_id/psak_id/doctype/psak_id_account_mapping/psak_id_account_mapping.json:269
-#: frappe_psak_id/psak_id/doctype/psak_id_company_policy/psak_id_company_policy.json:317
+#: frappe_psak_id/psak_id/doctype/psak_id_company_policy/psak_id_company_policy.json:345
 #: frappe_psak_id/psak_id/doctype/psak_id_compliance_deadline/psak_id_compliance_deadline.json:273
 #: frappe_psak_id/psak_id/doctype/psak_id_compliance_obligation/psak_id_compliance_obligation.json:248
 #: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.json:519
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_account/psak_id_fiscal_account.json:157
 #: frappe_psak_id/psak_id/doctype/psak_id_management_performance_measure/psak_id_management_performance_measure.json:330
 #: frappe_psak_id/psak_id/doctype/psak_id_mapping_template/psak_id_mapping_template.json:92
 #: frappe_psak_id/psak_id/doctype/psak_id_report_line/psak_id_report_line.json:258
@@ -2747,10 +2923,11 @@ msgstr "PSAK ID - Accounting - Head"
 
 #. Name of a role
 #: frappe_psak_id/psak_id/doctype/psak_id_account_mapping/psak_id_account_mapping.json:279
-#: frappe_psak_id/psak_id/doctype/psak_id_company_policy/psak_id_company_policy.json:327
+#: frappe_psak_id/psak_id/doctype/psak_id_company_policy/psak_id_company_policy.json:355
 #: frappe_psak_id/psak_id/doctype/psak_id_compliance_deadline/psak_id_compliance_deadline.json:282
 #: frappe_psak_id/psak_id/doctype/psak_id_compliance_obligation/psak_id_compliance_obligation.json:258
 #: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.json:530
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_account/psak_id_fiscal_account.json:167
 #: frappe_psak_id/psak_id/doctype/psak_id_management_performance_measure/psak_id_management_performance_measure.json:351
 #: frappe_psak_id/psak_id/doctype/psak_id_mapping_template/psak_id_mapping_template.json:102
 #: frappe_psak_id/psak_id/doctype/psak_id_report_line/psak_id_report_line.json:268
@@ -2759,10 +2936,11 @@ msgstr "PSAK ID - Accounting - Staff"
 
 #. Name of a role
 #: frappe_psak_id/psak_id/doctype/psak_id_account_mapping/psak_id_account_mapping.json:295
-#: frappe_psak_id/psak_id/doctype/psak_id_company_policy/psak_id_company_policy.json:343
+#: frappe_psak_id/psak_id/doctype/psak_id_company_policy/psak_id_company_policy.json:371
 #: frappe_psak_id/psak_id/doctype/psak_id_compliance_deadline/psak_id_compliance_deadline.json:300
 #: frappe_psak_id/psak_id/doctype/psak_id_compliance_obligation/psak_id_compliance_obligation.json:274
 #: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.json:551
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_account/psak_id_fiscal_account.json:183
 #: frappe_psak_id/psak_id/doctype/psak_id_management_performance_measure/psak_id_management_performance_measure.json:359
 #: frappe_psak_id/psak_id/doctype/psak_id_mapping_template/psak_id_mapping_template.json:118
 #: frappe_psak_id/psak_id/doctype/psak_id_report_line/psak_id_report_line.json:284
@@ -2771,10 +2949,11 @@ msgstr "PSAK ID - Auditor"
 
 #. Name of a role
 #: frappe_psak_id/psak_id/doctype/psak_id_account_mapping/psak_id_account_mapping.json:287
-#: frappe_psak_id/psak_id/doctype/psak_id_company_policy/psak_id_company_policy.json:335
+#: frappe_psak_id/psak_id/doctype/psak_id_company_policy/psak_id_company_policy.json:363
 #: frappe_psak_id/psak_id/doctype/psak_id_compliance_deadline/psak_id_compliance_deadline.json:291
 #: frappe_psak_id/psak_id/doctype/psak_id_compliance_obligation/psak_id_compliance_obligation.json:266
 #: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.json:540
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_account/psak_id_fiscal_account.json:175
 #: frappe_psak_id/psak_id/doctype/psak_id_management_performance_measure/psak_id_management_performance_measure.json:340
 #: frappe_psak_id/psak_id/doctype/psak_id_mapping_template/psak_id_mapping_template.json:110
 #: frappe_psak_id/psak_id/doctype/psak_id_report_line/psak_id_report_line.json:276
@@ -2787,7 +2966,7 @@ msgid "PSAK ID Account Mapping"
 msgstr "Pemetaan Akun PSAK ID"
 
 #. Name of a DocType
-#: frappe_psak_id/psak_id/doctype/psak_id_company_policy/psak_id_company_policy.json:294
+#: frappe_psak_id/psak_id/doctype/psak_id_company_policy/psak_id_company_policy.json:322
 msgid "PSAK ID Company Policy"
 msgstr "Kebijakan PSAK Perusahaan"
 
@@ -2815,6 +2994,11 @@ msgstr "Laporan Keuangan PSAK"
 #: frappe_psak_id/psak_id/doctype/psak_id_financial_statement_line/psak_id_financial_statement_line.json:107
 msgid "PSAK ID Financial Statement Line"
 msgstr "Pos Laporan Keuangan PSAK"
+
+#. Name of a DocType
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_account/psak_id_fiscal_account.json:134
+msgid "PSAK ID Fiscal Account"
+msgstr "Akun Lampiran 1 SPT"
 
 #. Name of a DocType
 #: frappe_psak_id/psak_id/doctype/psak_id_mpm_adjustment/psak_id_mpm_adjustment.json:146
@@ -2847,6 +3031,11 @@ msgid "PSAK ID Non-cash Transaction"
 msgstr "Transaksi Nonkas PSAK ID"
 
 #. Name of a DocType
+#: frappe_psak_id/psak_id/doctype/psak_id_related_party/psak_id_related_party.json:40
+msgid "PSAK ID Related Party"
+msgstr "Pihak Berelasi"
+
+#. Name of a DocType
 #: frappe_psak_id/psak_id/doctype/psak_id_report_line/psak_id_report_line.json:233
 msgid "PSAK ID Report Line"
 msgstr "Pos Laporan PSAK ID"
@@ -2877,14 +3066,24 @@ msgstr "Baris Rekonsiliasi Transisi"
 msgid "Parent Line"
 msgstr "Pos Induk"
 
+#. Description of the 'Related Parties' (Table) field in DocType 'PSAK ID
+#. Company Policy'
+#: frappe_psak_id/psak_id/doctype/psak_id_company_policy/psak_id_company_policy.json:308
+msgid "Parties with a special relationship under tax law. Internal customers and suppliers of ERPNext are included without listing them here."
+msgstr "Pihak yang mempunyai hubungan istimewa menurut ketentuan pajak. Pelanggan dan pemasok internal ERPNext sudah termasuk tanpa perlu didaftarkan di sini."
+
 #. Option for the 'Condition Type' (Select) field in DocType 'PSAK ID Account
 #. Mapping'
+#. Label of the party (Dynamic Link) field in DocType 'PSAK ID Related Party'
 #: frappe_psak_id/psak_id/doctype/psak_id_account_mapping/psak_id_account_mapping.json:116
+#: frappe_psak_id/psak_id/doctype/psak_id_related_party/psak_id_related_party.json:27
 msgid "Party"
 msgstr "Pihak"
 
 #. Label of the party_type (Link) field in DocType 'PSAK ID Account Mapping'
+#. Label of the party_type (Select) field in DocType 'PSAK ID Related Party'
 #: frappe_psak_id/psak_id/doctype/psak_id_account_mapping/psak_id_account_mapping.json:129
+#: frappe_psak_id/psak_id/doctype/psak_id_related_party/psak_id_related_party.json:19
 msgid "Party Type"
 msgstr "Tipe Pihak"
 
@@ -2948,7 +3147,7 @@ msgstr "Disusun Pada"
 
 #. Label of the section_presentation (Section Break) field in DocType 'PSAK ID
 #. Company Policy'
-#: frappe_psak_id/psak_id/doctype/psak_id_company_policy/psak_id_company_policy.json:135
+#: frappe_psak_id/psak_id/doctype/psak_id_company_policy/psak_id_company_policy.json:139
 msgid "Presentation"
 msgstr "Penyajian"
 
@@ -2978,7 +3177,7 @@ msgstr "Tercetak di laporan tahun terjadinya perubahan. Keduanya wajib diisi seb
 
 #. Description of the 'Show Category Headings' (Check) field in DocType 'PSAK
 #. ID Company Policy'
-#: frappe_psak_id/psak_id/doctype/psak_id_company_policy/psak_id_company_policy.json:161
+#: frappe_psak_id/psak_id/doctype/psak_id_company_policy/psak_id_company_policy.json:165
 msgid "Prints a heading for each category (Operating, Investing, ...). Off by default: the subtotals already separate the categories."
 msgstr "Mencetak judul untuk setiap kategori (Operasi, Investasi, ...). Tidak aktif secara default: subtotal sudah memisahkan kategori."
 
@@ -3005,9 +3204,12 @@ msgstr "Prioritas"
 
 #. Option for the 'Statement' (Select) field in DocType 'PSAK ID Financial
 #. Statement Line'
+#. Option for the 'Statement' (Select) field in DocType 'PSAK ID Fiscal
+#. Account'
 #. Option for the 'Statement' (Select) field in DocType 'PSAK ID Report Line'
 #. Label of a Sidebar Item
 #: frappe_psak_id/psak_id/doctype/psak_id_financial_statement_line/psak_id_financial_statement_line.json:95
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_account/psak_id_fiscal_account.json:62
 #: frappe_psak_id/psak_id/doctype/psak_id_report_line/psak_id_report_line.json:54
 #: frappe_psak_id/psak_id/sidebar/psak_118/psak_118.json:74
 msgid "Profit or Loss"
@@ -3044,7 +3246,7 @@ msgstr "Komunikasi Publik"
 #. Policy'
 #. Option for the 'Applies To' (Select) field in DocType 'PSAK ID Compliance
 #. Obligation'
-#: frappe_psak_id/psak_id/doctype/psak_id_company_policy/psak_id_company_policy.json:258
+#: frappe_psak_id/psak_id/doctype/psak_id_company_policy/psak_id_company_policy.json:262
 #: frappe_psak_id/psak_id/doctype/psak_id_compliance_obligation/psak_id_compliance_obligation.json:92
 msgid "Public Company"
 msgstr "Perusahaan Publik"
@@ -3155,6 +3357,12 @@ msgstr "Ditolak"
 msgid "Regulation"
 msgstr "Peraturan"
 
+#. Label of the related_parties (Table) field in DocType 'PSAK ID Company
+#. Policy'
+#: frappe_psak_id/psak_id/doctype/psak_id_company_policy/psak_id_company_policy.json:311
+msgid "Related Parties"
+msgstr "Pihak Berelasi"
+
 #. Label of the reminded_due_date (Date) field in DocType 'PSAK ID Compliance
 #. Deadline'
 #: frappe_psak_id/psak_id/doctype/psak_id_compliance_deadline/psak_id_compliance_deadline.json:239
@@ -3248,7 +3456,7 @@ msgstr "Pos laporan {0} nonaktif."
 
 #. Label of the reporting_framework (Select) field in DocType 'PSAK ID Company
 #. Policy'
-#: frappe_psak_id/psak_id/doctype/psak_id_company_policy/psak_id_company_policy.json:65
+#: frappe_psak_id/psak_id/doctype/psak_id_company_policy/psak_id_company_policy.json:69
 msgid "Reporting Framework"
 msgstr "Kerangka Pelaporan"
 
@@ -3484,25 +3692,25 @@ msgstr "Baris dicoba dari atas ke bawah: baris pertama yang polanya cocok dengan
 
 #. Option for the 'Reporting Framework' (Select) field in DocType 'PSAK ID
 #. Company Policy'
-#: frappe_psak_id/psak_id/doctype/psak_id_company_policy/psak_id_company_policy.json:66
+#: frappe_psak_id/psak_id/doctype/psak_id_company_policy/psak_id_company_policy.json:70
 msgid "SAK EMKM"
 msgstr "SAK EMKM"
 
 #. Option for the 'Reporting Framework' (Select) field in DocType 'PSAK ID
 #. Company Policy'
-#: frappe_psak_id/psak_id/doctype/psak_id_company_policy/psak_id_company_policy.json:66
+#: frappe_psak_id/psak_id/doctype/psak_id_company_policy/psak_id_company_policy.json:70
 msgid "SAK EP"
 msgstr "SAK EP"
 
 #. Option for the 'Reporting Framework' (Select) field in DocType 'PSAK ID
 #. Company Policy'
-#: frappe_psak_id/psak_id/doctype/psak_id_company_policy/psak_id_company_policy.json:66
+#: frappe_psak_id/psak_id/doctype/psak_id_company_policy/psak_id_company_policy.json:70
 msgid "SAK Indonesia"
 msgstr "SAK Indonesia"
 
 #. Option for the 'Reporting Framework' (Select) field in DocType 'PSAK ID
 #. Company Policy'
-#: frappe_psak_id/psak_id/doctype/psak_id_company_policy/psak_id_company_policy.json:66
+#: frappe_psak_id/psak_id/doctype/psak_id_company_policy/psak_id_company_policy.json:70
 msgid "SAK Syariah"
 msgstr "SAK Syariah"
 
@@ -3516,6 +3724,11 @@ msgstr "Periode yang Sama Tahun Lalu"
 #: frappe_psak_id/psak_id/doctype/psak_id_compliance_deadline/psak_id_compliance_deadline.js:169
 msgid "Save"
 msgstr "Simpan"
+
+#. Label of the sector (Select) field in DocType 'PSAK ID Fiscal Account'
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_account/psak_id_fiscal_account.json:31
+msgid "Sector"
+msgstr "Sektor"
 
 #. Action of the workflow PSAK ID Financial Statement
 #: frappe_psak_id/fixtures/workflow.json:155
@@ -3539,7 +3752,9 @@ msgstr "Dikembalikan: {0}"
 msgid "Separate each line code in the subtotal formula with a space and a sign. Found: {0}"
 msgstr "Pisahkan setiap kode pos di rumus subtotal dengan spasi dan tanda. Ditemukan: {0}"
 
+#. Label of the sequence (Int) field in DocType 'PSAK ID Fiscal Account'
 #. Label of the sequence (Int) field in DocType 'PSAK ID Report Line'
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_account/psak_id_fiscal_account.json:69
 #: frappe_psak_id/psak_id/doctype/psak_id_report_line/psak_id_report_line.json:87
 msgid "Sequence"
 msgstr "Urutan"
@@ -3566,11 +3781,23 @@ msgstr "Pengaturan"
 msgid "Severity"
 msgstr "Tingkat"
 
+#. Option for the 'Party Type' (Select) field in DocType 'PSAK ID Related
+#. Party'
+#: frappe_psak_id/psak_id/doctype/psak_id_related_party/psak_id_related_party.json:20
+msgid "Shareholder"
+msgstr "Pemegang Saham"
+
 #. Description of the 'Standard' (Check) field in DocType 'PSAK ID Compliance
 #. Obligation'
 #: frappe_psak_id/psak_id/doctype/psak_id_compliance_obligation/psak_id_compliance_obligation.json:97
 msgid "Shipped with PSAK ID. It can be changed or disabled, not deleted."
 msgstr "Bawaan PSAK ID. Dapat diubah atau dinonaktifkan, tidak dapat dihapus."
+
+#. Description of the 'Standard' (Check) field in DocType 'PSAK ID Fiscal
+#. Account'
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_account/psak_id_fiscal_account.json:74
+msgid "Shipped with PSAK ID. It can be changed, not deleted."
+msgstr "Bawaan PSAK ID. Bisa diubah, tidak bisa dihapus."
 
 #. Description of the 'Code' (Data) field in DocType 'PSAK ID Compliance
 #. Obligation'
@@ -3585,7 +3812,7 @@ msgstr "Kode singkat yang unik, misalnya PL-OP-REV. Rumus subtotal merujuk pos d
 
 #. Label of the show_category_headings (Check) field in DocType 'PSAK ID
 #. Company Policy'
-#: frappe_psak_id/psak_id/doctype/psak_id_company_policy/psak_id_company_policy.json:164
+#: frappe_psak_id/psak_id/doctype/psak_id_company_policy/psak_id_company_policy.json:168
 msgid "Show Category Headings"
 msgstr "Tampilkan Judul Kategori"
 
@@ -3615,7 +3842,7 @@ msgstr "Disajikan di Operasi bila kebijakan perusahaan menandai investasi atau p
 
 #. Description of the 'All Financing Expenses in Operating' (Check) field in
 #. DocType 'PSAK ID Company Policy'
-#: frappe_psak_id/psak_id/doctype/psak_id_company_policy/psak_id_company_policy.json:120
+#: frappe_psak_id/psak_id/doctype/psak_id_company_policy/psak_id_company_policy.json:124
 msgid "Shows all expenses from financing liabilities in Operating. The subtotal Profit or Loss before Financing and Income Taxes is then not presented."
 msgstr "Menyajikan seluruh beban dari liabilitas pendanaan di Operasi. Subtotal Laba (Rugi) sebelum Pendanaan dan Pajak Penghasilan kemudian tidak disajikan."
 
@@ -3627,7 +3854,7 @@ msgstr "Dilewati"
 #. Policy'
 #. Option for the 'Applies To' (Select) field in DocType 'PSAK ID Compliance
 #. Obligation'
-#: frappe_psak_id/psak_id/doctype/psak_id_company_policy/psak_id_company_policy.json:250
+#: frappe_psak_id/psak_id/doctype/psak_id_company_policy/psak_id_company_policy.json:254
 #: frappe_psak_id/psak_id/doctype/psak_id_compliance_obligation/psak_id_compliance_obligation.json:92
 msgid "Sole-Shareholder Company"
 msgstr "PT Perorangan"
@@ -3666,7 +3893,9 @@ msgstr "Jenis Sumber"
 
 #. Label of the is_standard (Check) field in DocType 'PSAK ID Compliance
 #. Obligation'
+#. Label of the is_standard (Check) field in DocType 'PSAK ID Fiscal Account'
 #: frappe_psak_id/psak_id/doctype/psak_id_compliance_obligation/psak_id_compliance_obligation.json:100
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_account/psak_id_fiscal_account.json:77
 msgid "Standard"
 msgstr "Standar"
 
@@ -3677,8 +3906,10 @@ msgstr "Awali setiap bagian rumus subtotal dengan + atau -, misalnya +PL-OP-REV.
 
 #. Label of the statement (Select) field in DocType 'PSAK ID Financial
 #. Statement Line'
+#. Label of the section (Select) field in DocType 'PSAK ID Fiscal Account'
 #. Label of the statement (Select) field in DocType 'PSAK ID Report Line'
 #: frappe_psak_id/psak_id/doctype/psak_id_financial_statement_line/psak_id_financial_statement_line.json:94
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_account/psak_id_fiscal_account.json:61
 #: frappe_psak_id/psak_id/doctype/psak_id_report_line/psak_id_report_line.json:53
 msgid "Statement"
 msgstr "Laporan"
@@ -3730,7 +3961,7 @@ msgstr "Tarif Statutori"
 
 #. Label of the statutory_tax_rate (Percent) field in DocType 'PSAK ID Company
 #. Policy'
-#: frappe_psak_id/psak_id/doctype/psak_id_company_policy/psak_id_company_policy.json:237
+#: frappe_psak_id/psak_id/doctype/psak_id_company_policy/psak_id_company_policy.json:241
 msgid "Statutory Tax Rate"
 msgstr "Tarif Pajak Statutori"
 
@@ -3795,7 +4026,10 @@ msgstr "Dikirim"
 msgid "Submitted On"
 msgstr "Disampaikan Tanggal"
 
+#. Option for the 'Line Type' (Select) field in DocType 'PSAK ID Fiscal
+#. Account'
 #. Option for the 'Line Type' (Select) field in DocType 'PSAK ID Report Line'
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_account/psak_id_fiscal_account.json:94
 #: frappe_psak_id/psak_id/doctype/psak_id_report_line/psak_id_report_line.json:65
 msgid "Subtotal"
 msgstr "Subtotal"
@@ -3806,12 +4040,25 @@ msgstr "Subtotal"
 msgid "Subtotal Formula"
 msgstr "Rumus Subtotal"
 
+#. Description of the 'Formula' (Small Text) field in DocType 'PSAK ID Fiscal
+#. Account'
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_account/psak_id_fiscal_account.json:120
+msgid "Subtotal: account codes of the same sector, each starting with + or -, for example +4002 +4003. Derived: OPENING or CLOSING and the code of a financial position line, for example OPENING:1401."
+msgstr "Subtotal: kode akun di sektor yang sama, masing-masing diawali + atau -, misalnya +4002 +4003. Turunan: OPENING (saldo awal) atau CLOSING (saldo akhir) dan kode baris posisi keuangan, misalnya OPENING:1401."
+
+#. Option for the 'Party Type' (Select) field in DocType 'PSAK ID Related
+#. Party'
+#: frappe_psak_id/psak_id/doctype/psak_id_related_party/psak_id_related_party.json:20
+msgid "Supplier"
+msgstr "Pemasok"
+
 #. Name of a role
 #: frappe_psak_id/psak_id/doctype/psak_id_account_mapping/psak_id_account_mapping.json:257
-#: frappe_psak_id/psak_id/doctype/psak_id_company_policy/psak_id_company_policy.json:306
+#: frappe_psak_id/psak_id/doctype/psak_id_company_policy/psak_id_company_policy.json:334
 #: frappe_psak_id/psak_id/doctype/psak_id_compliance_deadline/psak_id_compliance_deadline.json:264
 #: frappe_psak_id/psak_id/doctype/psak_id_compliance_obligation/psak_id_compliance_obligation.json:237
 #: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.json:508
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_account/psak_id_fiscal_account.json:146
 #: frappe_psak_id/psak_id/doctype/psak_id_management_performance_measure/psak_id_management_performance_measure.json:318
 #: frappe_psak_id/psak_id/doctype/psak_id_mapping_template/psak_id_mapping_template.json:80
 #: frappe_psak_id/psak_id/doctype/psak_id_report_line/psak_id_report_line.json:246
@@ -3906,12 +4153,12 @@ msgstr "Buku Besar hanya menampilkan sebagian pos ini: entri lain akun-akun ini 
 msgid "The OCI line must be a line of {0}; {1} is not."
 msgstr "Pos PKL harus pos {0}; {1} bukan."
 
-#: frappe_psak_id/psak_id/doctype/psak_id_company_policy/psak_id_company_policy.py:40
+#: frappe_psak_id/psak_id/doctype/psak_id_company_policy/psak_id_company_policy.py:41
 #, python-format
 msgid "The Other Items threshold cannot be more than 100% of revenue."
 msgstr "Ambang Pos Lain-lain tidak boleh lebih dari 100% pendapatan."
 
-#: frappe_psak_id/psak_id/doctype/psak_id_company_policy/psak_id_company_policy.py:38
+#: frappe_psak_id/psak_id/doctype/psak_id_company_policy/psak_id_company_policy.py:39
 msgid "The Other Items threshold cannot be negative."
 msgstr "Ambang Pos Lain-lain tidak boleh negatif."
 
@@ -3974,7 +4221,7 @@ msgstr "Kolom laporan perubahan ekuitas. Default-nya pos laporan."
 
 #. Description of the 'Public Company' (Check) field in DocType 'PSAK ID
 #. Company Policy'
-#: frappe_psak_id/psak_id/doctype/psak_id_company_policy/psak_id_company_policy.json:255
+#: frappe_psak_id/psak_id/doctype/psak_id_company_policy/psak_id_company_policy.json:259
 msgid "The company is an issuer or a public company supervised by OJK."
 msgstr "Perusahaan adalah emiten atau perusahaan publik yang diawasi OJK."
 
@@ -4012,13 +4259,23 @@ msgstr "Komponen ekuitas harus pos ekuitas {0}; {1} bukan."
 msgid "The extended due date must be after {0} and no later than {1}."
 msgstr "Tenggat perpanjangan harus setelah {0} dan paling lambat {1}."
 
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_account/psak_id_fiscal_account.py:91
+#, python-brace-format
+msgid "The formula refers to {0}, which is not a {1} line of sector {2}."
+msgstr "Rumus merujuk ke {0}, yang bukan baris {1} di sektor {2}."
+
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_account/psak_id_fiscal_account.py:105
+#, python-brace-format
+msgid "The formulas refer to each other in a loop: {0}."
+msgstr "Rumus saling merujuk dan berputar: {0}."
+
 #: frappe_psak_id/psak_id/doctype/psak_id_compliance_deadline/psak_id_compliance_deadline.js:24
 msgid "The holiday list of the company does not cover this due date, so only weekends were taken into account. Check public holidays, or choose a holiday list for that year in the Company Policy."
 msgstr "Daftar hari libur perusahaan tidak mencakup tenggat ini, jadi hanya akhir pekan yang diperhitungkan. Periksa hari libur nasional, atau pilih daftar hari libur untuk tahun itu di Kebijakan Perusahaan."
 
 #. Description of the 'Statutory Tax Rate' (Percent) field in DocType 'PSAK ID
 #. Company Policy'
-#: frappe_psak_id/psak_id/doctype/psak_id_company_policy/psak_id_company_policy.json:234
+#: frappe_psak_id/psak_id/doctype/psak_id_company_policy/psak_id_company_policy.json:238
 msgid "The income tax effect of adjustments to management-defined performance measures uses this rate, unless an adjustment sets its own. Change it when the company is taxed at another rate, such as a qualifying public company."
 msgstr "Efek pajak penghasilan atas penyesuaian ukuran kinerja tetapan manajemen memakai tarif ini, kecuali penyesuaian menetapkan tarif sendiri. Ubah bila perusahaan dikenai tarif lain, misalnya perseroan terbuka yang memenuhi syarat."
 
@@ -4146,10 +4403,11 @@ msgstr "Laporan akan memiliki {0} kolom periode. Pilih rentang yang lebih pendek
 msgid "The statements of {0} are final up to {1}, and this mapping is in force then. Set Valid From after {1} to change the mapping from that date, or reopen the final statement."
 msgstr "Laporan {0} sudah Final sampai {1}, dan pemetaan ini berlaku pada periode itu. Isi Berlaku Mulai setelah {1} untuk mengubah pemetaan sejak tanggal tersebut, atau buka kembali laporan Final."
 
-#: frappe_psak_id/psak_id/doctype/psak_id_company_policy/psak_id_company_policy.py:54
+#: frappe_psak_id/psak_id/doctype/psak_id_company_policy/psak_id_company_policy.py:55
 msgid "The statutory tax rate must be between 0% and 100%."
 msgstr "Tarif pajak statutori harus antara 0% dan 100%."
 
+#: frappe_psak_id/psak_id/fiscal_accounts.py:486
 #: frappe_psak_id/psak_id/report_lines.py:68
 msgid "The subtotal formula is empty."
 msgstr "Rumus subtotal masih kosong."
@@ -4214,7 +4472,7 @@ msgstr "Versi ini tetap dipakai laporan sebelumnya. Sejak tanggal baru, laporan 
 #. Policy'
 #. Option for the 'Unit' (Select) field in DocType 'PSAK ID Financial
 #. Statement'
-#: frappe_psak_id/psak_id/doctype/psak_id_company_policy/psak_id_company_policy.json:152
+#: frappe_psak_id/psak_id/doctype/psak_id_company_policy/psak_id_company_policy.json:156
 #: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.json:134
 #: frappe_psak_id/psak_id/report/psak_118_cash_flows/psak_118_cash_flows.js:51
 #: frappe_psak_id/psak_id/report/psak_118_changes_in_equity/psak_118_changes_in_equity.js:51
@@ -4225,7 +4483,7 @@ msgstr "Ribuan"
 
 #. Label of the other_items_threshold_percent (Percent) field in DocType 'PSAK
 #. ID Company Policy'
-#: frappe_psak_id/psak_id/doctype/psak_id_company_policy/psak_id_company_policy.json:182
+#: frappe_psak_id/psak_id/doctype/psak_id_company_policy/psak_id_company_policy.json:186
 #, python-format
 msgid "Threshold (% of Revenue)"
 msgstr "Ambang (% dari Pendapatan)"
@@ -4234,19 +4492,19 @@ msgstr "Ambang (% dari Pendapatan)"
 #. ID Company Policy'
 #. Label of the equity_other_threshold (Currency) field in DocType 'PSAK ID
 #. Company Policy'
-#: frappe_psak_id/psak_id/doctype/psak_id_company_policy/psak_id_company_policy.json:191
+#: frappe_psak_id/psak_id/doctype/psak_id_company_policy/psak_id_company_policy.json:195
 msgid "Threshold (Amount)"
 msgstr "Ambang (Nominal)"
 
 #. Description of the 'Main Business Activities' (Section Break) field in
 #. DocType 'PSAK ID Company Policy'
-#: frappe_psak_id/psak_id/doctype/psak_id_company_policy/psak_id_company_policy.json:94
+#: frappe_psak_id/psak_id/doctype/psak_id_company_policy/psak_id_company_policy.json:98
 msgid "Tick only if investing or providing financing to customers is a main business activity of the company."
 msgstr "Centang hanya bila investasi atau pemberian pembiayaan kepada pelanggan adalah aktivitas utama perusahaan."
 
 #. Description of the 'Foreign Exchange Differences in Operating' (Check) field
 #. in DocType 'PSAK ID Company Policy'
-#: frappe_psak_id/psak_id/doctype/psak_id_company_policy/psak_id_company_policy.json:127
+#: frappe_psak_id/psak_id/doctype/psak_id_company_policy/psak_id_company_policy.json:131
 msgid "Tick when splitting exchange differences by their source would take undue cost or effort. The statement notes this policy."
 msgstr "Centang bila memisahkan selisih kurs menurut sumbernya membutuhkan biaya atau upaya berlebihan. Laporan mencantumkan kebijakan ini."
 
@@ -4337,7 +4595,7 @@ msgstr "Rekonsiliasi Transisi"
 
 #. Option for the 'Interim Statements Are' (Select) field in DocType 'PSAK ID
 #. Company Policy'
-#: frappe_psak_id/psak_id/doctype/psak_id_company_policy/psak_id_company_policy.json:267
+#: frappe_psak_id/psak_id/doctype/psak_id_company_policy/psak_id_company_policy.json:271
 msgid "Unaudited"
 msgstr "Tidak Diaudit"
 
@@ -4357,7 +4615,7 @@ msgstr "Satuan"
 
 #. Description of the 'Default Unit' (Select) field in DocType 'PSAK ID Company
 #. Policy'
-#: frappe_psak_id/psak_id/doctype/psak_id_company_policy/psak_id_company_policy.json:148
+#: frappe_psak_id/psak_id/doctype/psak_id_company_policy/psak_id_company_policy.json:152
 msgid "Unit used by default on new statements and exports."
 msgstr "Satuan yang dipakai secara default pada laporan dan ekspor baru."
 
@@ -4401,6 +4659,12 @@ msgstr "Unggah bukti sebagai file privat."
 #: frappe_psak_id/psak_id/doctype/psak_id_management_performance_measure/psak_id_management_performance_measure.json:103
 msgid "Used In"
 msgstr "Dipakai Di"
+
+#. Description of the 'Corporate Income Tax Return' (Section Break) field in
+#. DocType 'PSAK ID Company Policy'
+#: frappe_psak_id/psak_id/doctype/psak_id_company_policy/psak_id_company_policy.json:291
+msgid "Used by the fiscal reconciliation, Attachment 1 (Lampiran 1) of the annual return."
+msgstr "Dipakai oleh rekonsiliasi fiskal, yaitu Lampiran 1 SPT Tahunan."
 
 #: frappe_psak_id/psak_id/doctype/psak_id_mapping_template/psak_id_mapping_template.js:60
 msgid "Usually the PSAK 118 adoption date of the company, or the day after its last final statement."
@@ -4463,7 +4727,7 @@ msgstr "Isi penyesuaian ini, bila belum jelas dari labelnya."
 
 #. Description of the 'Interim Statements Are' (Select) field in DocType 'PSAK
 #. ID Company Policy'
-#: frappe_psak_id/psak_id/doctype/psak_id_company_policy/psak_id_company_policy.json:262
+#: frappe_psak_id/psak_id/doctype/psak_id_company_policy/psak_id_company_policy.json:266
 msgid "What the public accountant does on the interim statements. It sets how long the company has to submit them."
 msgstr "Pekerjaan akuntan publik atas laporan interim. Ini menentukan batas waktu penyampaiannya."
 
@@ -4491,7 +4755,7 @@ msgstr "Asal jumlah penyesuaian."
 
 #. Description of the 'Audit Criteria' (Small Text) field in DocType 'PSAK ID
 #. Company Policy'
-#: frappe_psak_id/psak_id/doctype/psak_id_company_policy/psak_id_company_policy.json:209
+#: frappe_psak_id/psak_id/doctype/psak_id_company_policy/psak_id_company_policy.json:213
 msgid "Which criteria of Article 68 of the Company Law the company meets."
 msgstr "Kriteria Pasal 68 UU Perseroan Terbatas yang dipenuhi perusahaan."
 
@@ -4555,6 +4819,16 @@ msgstr "Alasan terakhir laporan dikembalikan untuk diubah."
 #: frappe_psak_id/psak_id/doctype/psak_id_management_performance_measure/psak_id_management_performance_measure.json:245
 msgid "Workflow State"
 msgstr "Status Workflow"
+
+#: frappe_psak_id/psak_id/fiscal_accounts.py:504
+#, python-brace-format
+msgid "Write OPENING or CLOSING and the code of a financial position line, for example {0}."
+msgstr "Tulis OPENING atau CLOSING dan kode baris posisi keuangan, misalnya {0}."
+
+#: frappe_psak_id/psak_id/fiscal_accounts.py:492
+#, python-brace-format
+msgid "Write the formula as account codes that start with + or -, for example {0}. Found: {1}"
+msgstr "Tulis rumus sebagai kode akun yang diawali + atau -, misalnya {0}. Ditemukan: {1}"
 
 #: frappe_psak_id/psak_id/report/psak_118_profit_or_loss/psak_118_profit_or_loss.js:38
 #: frappe_psak_id/psak_id/report/psak_id_mapping_control/psak_id_mapping_control.js:47
@@ -4708,6 +4982,7 @@ msgstr "{0} tidak memiliki root type. Isi dulu di akun."
 msgid "{0} is a group account. Map the accounts under it instead."
 msgstr "{0} adalah akun grup. Petakan akun-akun di bawahnya."
 
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_account/psak_id_fiscal_account.py:96
 #: frappe_psak_id/psak_id/doctype/psak_id_report_line/psak_id_report_line.py:87
 #: frappe_psak_id/psak_id/doctype/psak_id_report_line/psak_id_report_line.py:156
 #, python-brace-format
@@ -4739,6 +5014,11 @@ msgstr "{0} nonaktif, jadi tidak disajikan di laporan."
 msgid "{0} is in the state {1}. Only {2} can change it, or send it back to be corrected."
 msgstr "{0} berada pada status {1}. Hanya {2} yang dapat mengubahnya atau mengembalikannya untuk diperbaiki."
 
+#: frappe_psak_id/psak_id/doctype/psak_id_company_policy/psak_id_company_policy.py:62
+#, python-brace-format
+msgid "{0} is listed twice as a related party."
+msgstr "{0} terdaftar dua kali sebagai pihak berelasi."
+
 #: frappe_psak_id/psak_id/doctype/psak_id_account_mapping/psak_id_account_mapping.py:121
 #, python-brace-format
 msgid "{0} is mapped to {1} but is not a cash or bank account. The statement of cash flows takes the cash balance from this line."
@@ -4753,6 +5033,11 @@ msgstr "{0} dipetakan ke {1}, yaitu kas yang arusnya disajikan laporan ini. Koso
 #, python-brace-format
 msgid "{0} is not a category of the {1} statement."
 msgstr "{0} bukan kategori laporan {1}."
+
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_account/psak_id_fiscal_account.py:79
+#, python-brace-format
+msgid "{0} is not an account of the Financial Position of sector {1}."
+msgstr "{0} bukan akun Posisi Keuangan di sektor {1}."
 
 #: frappe_psak_id/psak_id/doctype/psak_id_management_performance_measure/psak_id_management_performance_measure.py:86
 #, python-brace-format
@@ -4774,10 +5059,21 @@ msgstr "{0} diwajibkan PSAK 118 dan tidak bisa dinonaktifkan."
 msgid "{0} is required by PSAK 118; its type and formula cannot be changed."
 msgstr "{0} diwajibkan PSAK 118; tipe dan rumusnya tidak bisa diubah."
 
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_account/psak_id_fiscal_account.py:31
+#, python-brace-format
+msgid "{0} is shipped with PSAK ID and cannot be deleted."
+msgstr "{0} adalah bawaan PSAK ID dan tidak bisa dihapus."
+
 #: frappe_psak_id/psak_id/doctype/psak_id_compliance_obligation/psak_id_compliance_obligation.py:28
 #, python-brace-format
 msgid "{0} is shipped with PSAK ID and cannot be deleted. Disable it instead."
 msgstr "{0} adalah bawaan PSAK ID dan tidak dapat dihapus. Nonaktifkan saja."
+
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_account/psak_id_fiscal_account.py:35
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_account/psak_id_fiscal_account.py:119
+#, python-brace-format
+msgid "{0} is used in the formula of {1}. Change those formulas first."
+msgstr "{0} dipakai di rumus {1}. Ubah rumus tersebut lebih dulu."
 
 #: frappe_psak_id/psak_id/doctype/psak_id_report_line/psak_id_report_line.py:184
 #, python-brace-format
