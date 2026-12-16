@@ -6,6 +6,9 @@ from frappe import _
 from frappe.model.document import Document
 from frappe.utils import cint
 
+from frappe_psak_id.psak_id.doctype.psak_id_fiscal_reconciliation.psak_id_fiscal_reconciliation import (
+	validate_not_approved,
+)
 from frappe_psak_id.psak_id.fiscal_accounts import FINANCIAL_POSITION, PROFIT_OR_LOSS
 from frappe_psak_id.psak_id.fiscal_mapping import PARTY_ACCOUNT_TYPES, get_fiscal_sector
 
@@ -15,12 +18,16 @@ _LINE_FIELDS = ("fiscal_account", "related_fiscal_account", "outside_form")
 
 class PSAKIDFiscalMapping(Document):
 	def validate(self):
+		validate_not_approved(self.company, self.tax_year)
 		self._validate_account()
 		self._validate_outside_form()
 		self._validate_fiscal_account()
 		self._validate_related_fiscal_account()
 		self._validate_unique()
 		self._set_suggested()
+
+	def on_trash(self):
+		validate_not_approved(self.company, self.tax_year)
 
 	def _validate_account(self):
 		account = frappe.db.get_value(

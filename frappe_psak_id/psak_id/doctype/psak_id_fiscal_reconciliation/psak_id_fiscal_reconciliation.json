@@ -1,0 +1,452 @@
+{
+ "actions": [],
+ "allow_bulk_edit": 1,
+ "creation": "2026-12-16 21:00:46.726136",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "company",
+  "tax_year",
+  "column_break_sector",
+  "sector",
+  "financial_statement",
+  "revision_no",
+  "currency",
+  "section_result",
+  "commercial_profit",
+  "fiscal_net_income",
+  "column_break_result",
+  "outside_profit",
+  "net_profit",
+  "column_break_difference",
+  "pl_difference",
+  "bs_difference",
+  "computed_on",
+  "section_adjustments",
+  "adjustments",
+  "section_lines",
+  "lines_view",
+  "lines",
+  "section_ledger_change",
+  "ledger_changes",
+  "ledger_change_note",
+  "section_approval",
+  "prepared_by",
+  "prepared_on",
+  "return_reason",
+  "column_break_reviewed",
+  "reviewed_by",
+  "reviewed_on",
+  "column_break_approved",
+  "approved_by",
+  "approved_on",
+  "correction_reason",
+  "amended_from",
+  "section_checks",
+  "blocking_issues",
+  "check_messages",
+  "warnings",
+  "hints",
+  "outside_accounts",
+  "workflow_state"
+ ],
+ "fields": [
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Company",
+   "options": "Company",
+   "reqd": 1,
+   "set_only_once": 1
+  },
+  {
+   "fieldname": "tax_year",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Tax Year",
+   "options": "Fiscal Year",
+   "reqd": 1,
+   "set_only_once": 1
+  },
+  {
+   "fieldname": "column_break_sector",
+   "fieldtype": "Column Break"
+  },
+  {
+   "description": "From the PSAK ID Company Policy.",
+   "fieldname": "sector",
+   "fieldtype": "Select",
+   "label": "Attachment 1 Sector",
+   "no_copy": 1,
+   "options": "\n1A\n1B\n1C\n1D\n1H",
+   "read_only": 1
+  },
+  {
+   "description": "The final annual statement of the year, when there is one.",
+   "fieldname": "financial_statement",
+   "fieldtype": "Link",
+   "label": "Financial Statement",
+   "no_copy": 1,
+   "options": "PSAK ID Financial Statement",
+   "read_only": 1
+  },
+  {
+   "depends_on": "eval:doc.revision_no",
+   "description": "Counts the corrections of an approved reconciliation.",
+   "fieldname": "revision_no",
+   "fieldtype": "Int",
+   "label": "Revision No.",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "currency",
+   "fieldtype": "Link",
+   "hidden": 1,
+   "label": "Currency",
+   "options": "Currency",
+   "read_only": 1
+  },
+  {
+   "depends_on": "eval:!doc.__islocal",
+   "fieldname": "section_result",
+   "fieldtype": "Section Break",
+   "label": "Result"
+  },
+  {
+   "description": "Line 4800, column (3).",
+   "fieldname": "commercial_profit",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Commercial Profit before Tax",
+   "no_copy": 1,
+   "options": "currency",
+   "read_only": 1
+  },
+  {
+   "bold": 1,
+   "description": "Line 4800, column (10). It goes to part D number 4 of the main form.",
+   "fieldname": "fiscal_net_income",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Fiscal Net Income",
+   "no_copy": 1,
+   "options": "currency",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_result",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "outside_profit",
+   "fieldtype": "Currency",
+   "label": "Corporate Income Tax outside Attachment 1",
+   "no_copy": 1,
+   "options": "currency",
+   "read_only": 1
+  },
+  {
+   "fieldname": "net_profit",
+   "fieldtype": "Currency",
+   "label": "Net Profit in ERPNext",
+   "no_copy": 1,
+   "options": "currency",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_difference",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "pl_difference",
+   "fieldtype": "Currency",
+   "label": "Difference to ERPNext Profit and Loss",
+   "no_copy": 1,
+   "options": "currency",
+   "read_only": 1
+  },
+  {
+   "fieldname": "bs_difference",
+   "fieldtype": "Currency",
+   "label": "Difference to ERPNext Balance Sheet",
+   "no_copy": 1,
+   "options": "currency",
+   "read_only": 1
+  },
+  {
+   "fieldname": "computed_on",
+   "fieldtype": "Datetime",
+   "label": "Computed On",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "depends_on": "eval:!doc.__islocal",
+   "fieldname": "section_adjustments",
+   "fieldtype": "Section Break",
+   "label": "Fiscal Adjustments"
+  },
+  {
+   "description": "They change this reconciliation only and never create a journal entry.",
+   "fieldname": "adjustments",
+   "fieldtype": "Table",
+   "label": "Adjustments",
+   "options": "PSAK ID Fiscal Adjustment"
+  },
+  {
+   "depends_on": "eval:!doc.__islocal",
+   "fieldname": "section_lines",
+   "fieldtype": "Section Break",
+   "label": "Attachment 1"
+  },
+  {
+   "fieldname": "lines_view",
+   "fieldtype": "HTML",
+   "label": "Attachment 1 Table"
+  },
+  {
+   "fieldname": "lines",
+   "fieldtype": "Table",
+   "hidden": 1,
+   "label": "Lines",
+   "no_copy": 1,
+   "options": "PSAK ID Fiscal Reconciliation Line",
+   "read_only": 1
+  },
+  {
+   "depends_on": "eval:doc.ledger_changes||doc.ledger_change_note",
+   "fieldname": "section_ledger_change",
+   "fieldtype": "Section Break",
+   "label": "Ledger Changes after the Financial Statement"
+  },
+  {
+   "fieldname": "ledger_changes",
+   "fieldtype": "Small Text",
+   "label": "Changes",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "description": "The return and the financial statements should come from the same books. Explain why the ledger changed after the statement was final.",
+   "fieldname": "ledger_change_note",
+   "fieldtype": "Small Text",
+   "label": "Explanation of the Changes",
+   "no_copy": 1
+  },
+  {
+   "collapsible": 1,
+   "depends_on": "eval:!doc.__islocal",
+   "fieldname": "section_approval",
+   "fieldtype": "Section Break",
+   "label": "Approval"
+  },
+  {
+   "fieldname": "prepared_by",
+   "fieldtype": "Link",
+   "label": "Prepared By",
+   "no_copy": 1,
+   "options": "User",
+   "read_only": 1
+  },
+  {
+   "fieldname": "prepared_on",
+   "fieldtype": "Datetime",
+   "label": "Prepared On",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "description": "Why the reconciliation was last sent back for changes.",
+   "fieldname": "return_reason",
+   "fieldtype": "Small Text",
+   "label": "Return Reason",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_reviewed",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "reviewed_by",
+   "fieldtype": "Link",
+   "label": "Reviewed By",
+   "no_copy": 1,
+   "options": "User",
+   "read_only": 1
+  },
+  {
+   "fieldname": "reviewed_on",
+   "fieldtype": "Datetime",
+   "label": "Reviewed On",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_approved",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "approved_by",
+   "fieldtype": "Link",
+   "label": "Approved By",
+   "no_copy": 1,
+   "options": "User",
+   "read_only": 1
+  },
+  {
+   "fieldname": "approved_on",
+   "fieldtype": "Datetime",
+   "label": "Approved On",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "correction_reason",
+   "fieldtype": "Small Text",
+   "label": "Reason for the Correction",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "no_copy": 1,
+   "options": "PSAK ID Fiscal Reconciliation",
+   "print_hide": 1,
+   "read_only": 1,
+   "search_index": 1
+  },
+  {
+   "fieldname": "section_checks",
+   "fieldtype": "Section Break",
+   "hidden": 1,
+   "label": "Checks"
+  },
+  {
+   "fieldname": "blocking_issues",
+   "fieldtype": "Int",
+   "label": "Blocking Issues",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "check_messages",
+   "fieldtype": "Small Text",
+   "label": "Check Results",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "warnings",
+   "fieldtype": "Small Text",
+   "label": "Warnings",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "hints",
+   "fieldtype": "Small Text",
+   "label": "Hints",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "outside_accounts",
+   "fieldtype": "JSON",
+   "label": "Accounts outside Attachment 1",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "workflow_state",
+   "fieldtype": "Link",
+   "hidden": 1,
+   "label": "Workflow State",
+   "no_copy": 1,
+   "options": "Workflow State",
+   "read_only": 1
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "is_submittable": 1,
+ "link_display_mode": "Search",
+ "links": [],
+ "modified": "2026-12-16 21:00:46.726136",
+ "modified_by": "Administrator",
+ "module": "PSAK ID",
+ "name": "PSAK ID Fiscal Reconciliation",
+ "naming_rule": "By script",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "PSAK ID - Accounting - Staff",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "PSAK ID - Accounting - Head",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "PSAK ID - CFO",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "PSAK ID - Auditor"
+  }
+ ],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "search_fields": "company,tax_year",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "company",
+ "track_changes": 1
+}
