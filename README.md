@@ -26,7 +26,7 @@ PSAK ID adds the PSAK 118 presentation on top of ERPNext's General Ledger. It on
 
 ## Scope
 
-> Release 1 is out as version 1.0.0 and release 2 as version 1.24.3: the statement of financial position, other comprehensive income, the statement of cash flows, the statement of changes in equity and management-defined performance measures. Release 3 has started with the compliance calendar.
+> Release 1 is out as version 1.0.0 and release 2 as version 1.24.3: the statement of financial position, other comprehensive income, the statement of cash flows, the statement of changes in equity and management-defined performance measures. The compliance calendar, the first part of release 3, is out as version 1.28.2.
 
 | Release | Scope |
 |---|---|
