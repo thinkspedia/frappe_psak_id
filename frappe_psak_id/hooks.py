@@ -211,23 +211,10 @@ has_permission = {
 # Scheduled Tasks
 # ---------------
 
-# scheduler_events = {
-# 	"all": [
-# 		"frappe_psak_id.tasks.all"
-# 	],
-# 	"daily": [
-# 		"frappe_psak_id.tasks.daily"
-# 	],
-# 	"hourly": [
-# 		"frappe_psak_id.tasks.hourly"
-# 	],
-# 	"weekly": [
-# 		"frappe_psak_id.tasks.weekly"
-# 	],
-# 	"monthly": [
-# 		"frappe_psak_id.tasks.monthly"
-# 	],
-# }
+scheduler_events = {
+	# WHY: due dates must appear a year ahead and turn overdue without anyone opening the calendar
+	"daily": ["frappe_psak_id.psak_id.compliance_deadlines.update_all_deadlines"],
+}
 
 # Testing
 # -------

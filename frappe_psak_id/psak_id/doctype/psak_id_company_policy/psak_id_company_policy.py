@@ -7,6 +7,7 @@ from frappe.model.document import Document
 from frappe.utils import flt, today
 
 from frappe_psak_id.psak_id.compliance import LIMITED_COMPANY
+from frappe_psak_id.psak_id.compliance_deadlines import update_deadlines
 
 
 class PSAKIDCompanyPolicy(Document):
@@ -16,6 +17,12 @@ class PSAKIDCompanyPolicy(Document):
 		self._validate_financing_choice()
 		self._validate_statutory_tax_rate()
 		self._validate_compliance_profile()
+
+	def on_update(self):
+		update_deadlines(self.company)
+
+	def after_delete(self):
+		update_deadlines(self.company)
 
 	def _validate_adoption_date(self):
 		# Companies under another framework only use the compliance calendar

@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PSAK ID VERSION\n"
 "Report-Msgid-Bugs-To: helpdesk@thinkspedia.com\n"
-"POT-Creation-Date: 2026-12-16 11:26+0000\n"
+"POT-Creation-Date: 2026-12-16 11:29+0000\n"
 "PO-Revision-Date: 2026-11-23 12:08+0000\n"
 "Last-Translator: helpdesk@thinkspedia.com\n"
 "Language: ar\n"
@@ -203,7 +203,7 @@ msgstr ""
 msgid "All Financing Expenses in Operating"
 msgstr ""
 
-#: frappe_psak_id/psak_id/doctype/psak_id_company_policy/psak_id_company_policy.py:40
+#: frappe_psak_id/psak_id/doctype/psak_id_company_policy/psak_id_company_policy.py:47
 msgid "All Financing Expenses in Operating can only be ticked when customer financing is a main business activity of the company. Tick Main Business: Customer Financing first."
 msgstr ""
 
@@ -422,8 +422,10 @@ msgstr ""
 msgid "Audited Company"
 msgstr ""
 
+#. Label of the authority (Data) field in DocType 'PSAK ID Compliance Deadline'
 #. Label of the authority (Select) field in DocType 'PSAK ID Compliance
 #. Obligation'
+#: frappe_psak_id/psak_id/doctype/psak_id_compliance_deadline/psak_id_compliance_deadline.json:48
 #: frappe_psak_id/psak_id/doctype/psak_id_compliance_obligation/psak_id_compliance_obligation.json:79
 msgid "Authority"
 msgstr ""
@@ -457,6 +459,12 @@ msgstr ""
 #: frappe_psak_id/psak_id/doctype/psak_id_management_performance_measure/psak_id_management_performance_measure.json:82
 #: frappe_psak_id/psak_id/doctype/psak_id_statement_mpm_line/psak_id_statement_mpm_line.json:36
 msgid "Base Subtotal"
+msgstr ""
+
+#. Label of the statutory_date (Date) field in DocType 'PSAK ID Compliance
+#. Deadline'
+#: frappe_psak_id/psak_id/doctype/psak_id_compliance_deadline/psak_id_compliance_deadline.json:116
+msgid "Before Holidays"
 msgstr ""
 
 #: frappe_psak_id/psak_id/report/psak_id_mapping_control/psak_id_mapping_control.py:250
@@ -709,7 +717,7 @@ msgstr ""
 msgid "Choose the {0} to check."
 msgstr ""
 
-#: frappe_psak_id/psak_id/doctype/psak_id_company_policy/psak_id_company_policy.py:56
+#: frappe_psak_id/psak_id/doctype/psak_id_company_policy/psak_id_company_policy.py:63
 msgid "Choose what the public accountant does on the interim statements of this public company."
 msgstr ""
 
@@ -729,6 +737,12 @@ msgstr ""
 #: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:774
 #, python-brace-format
 msgid "Close {0} to {1} in ERPNext before approving: a closed Accounting Period covering it, or a Period Closing Voucher for an annual statement. Then no entry can change the approved amounts."
+msgstr ""
+
+#. Label of the closed_automatically (Check) field in DocType 'PSAK ID
+#. Compliance Deadline'
+#: frappe_psak_id/psak_id/doctype/psak_id_compliance_deadline/psak_id_compliance_deadline.json:81
+msgid "Closed by the System"
 msgstr ""
 
 #: frappe_psak_id/psak_id/report/psak_118_cash_flows/psak_118_cash_flows.py:146
@@ -761,11 +775,13 @@ msgstr ""
 
 #. Label of the company (Link) field in DocType 'PSAK ID Account Mapping'
 #. Label of the company (Link) field in DocType 'PSAK ID Company Policy'
+#. Label of the company (Link) field in DocType 'PSAK ID Compliance Deadline'
 #. Label of the company (Link) field in DocType 'PSAK ID Financial Statement'
 #. Label of the company (Link) field in DocType 'PSAK ID Management Performance
 #. Measure'
 #: frappe_psak_id/psak_id/doctype/psak_id_account_mapping/psak_id_account_mapping.json:46
 #: frappe_psak_id/psak_id/doctype/psak_id_company_policy/psak_id_company_policy.json:54
+#: frappe_psak_id/psak_id/doctype/psak_id_compliance_deadline/psak_id_compliance_deadline.json:30
 #: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.json:84
 #: frappe_psak_id/psak_id/doctype/psak_id_management_performance_measure/psak_id_management_performance_measure.json:54
 #: frappe_psak_id/psak_id/doctype/psak_id_mapping_template/psak_id_mapping_template.js:48
@@ -943,6 +959,12 @@ msgstr ""
 msgid "Date"
 msgstr ""
 
+#. Description of the 'Deed Date' (Date) field in DocType 'PSAK ID Compliance
+#. Deadline'
+#: frappe_psak_id/psak_id/doctype/psak_id_compliance_deadline/psak_id_compliance_deadline.json:121
+msgid "Date of the notarial deed that records the approval of the shareholders."
+msgstr ""
+
 #. Description of the 'Last Checked On' (Date) field in DocType 'PSAK ID
 #. Compliance Obligation'
 #: frappe_psak_id/psak_id/doctype/psak_id_compliance_obligation/psak_id_compliance_obligation.json:203
@@ -955,8 +977,10 @@ msgstr ""
 msgid "Decides which reporting obligations the company has."
 msgstr ""
 
+#. Label of the deed_date (Date) field in DocType 'PSAK ID Compliance Deadline'
 #. Option for the 'Due Date Counts From' (Select) field in DocType 'PSAK ID
 #. Compliance Obligation'
+#: frappe_psak_id/psak_id/doctype/psak_id_compliance_deadline/psak_id_compliance_deadline.json:124
 #: frappe_psak_id/psak_id/doctype/psak_id_compliance_obligation/psak_id_compliance_obligation.json:123
 msgid "Deed Date"
 msgstr ""
@@ -1045,7 +1069,10 @@ msgid "Draft"
 msgstr ""
 
 #. Label of the section_break_due (Section Break) field in DocType 'PSAK ID
+#. Compliance Deadline'
+#. Label of the due_date (Date) field in DocType 'PSAK ID Compliance Deadline'
 #. Compliance Obligation'
+#: frappe_psak_id/psak_id/doctype/psak_id_compliance_deadline/psak_id_compliance_deadline.json:87
 #: frappe_psak_id/psak_id/doctype/psak_id_compliance_obligation/psak_id_compliance_obligation.json:106
 msgid "Due Date"
 msgstr ""
@@ -1060,6 +1087,12 @@ msgstr ""
 #. Compliance Obligation'
 #: frappe_psak_id/psak_id/doctype/psak_id_compliance_obligation/psak_id_compliance_obligation.json:168
 msgid "Due Two Working Days After Authorisation"
+msgstr ""
+
+#. Description of the 'Before Holidays' (Date) field in DocType 'PSAK ID
+#. Compliance Deadline'
+#: frappe_psak_id/psak_id/doctype/psak_id_compliance_deadline/psak_id_compliance_deadline.json:113
+msgid "Due date before it moves for a weekend or a holiday."
 msgstr ""
 
 #. Description of the 'Calendar Starts On' (Date) field in DocType 'PSAK ID
@@ -1119,15 +1152,15 @@ msgstr ""
 msgid "English"
 msgstr ""
 
-#: frappe_psak_id/psak_id/doctype/psak_id_compliance_obligation/psak_id_compliance_obligation.py:50
+#: frappe_psak_id/psak_id/doctype/psak_id_compliance_obligation/psak_id_compliance_obligation.py:56
 msgid "Enter how many days after the deed date the report is due."
 msgstr ""
 
-#: frappe_psak_id/psak_id/doctype/psak_id_company_policy/psak_id_company_policy.py:25
+#: frappe_psak_id/psak_id/doctype/psak_id_company_policy/psak_id_company_policy.py:32
 msgid "Enter the first day PSAK 118 applies to this company."
 msgstr ""
 
-#: frappe_psak_id/psak_id/doctype/psak_id_compliance_obligation/psak_id_compliance_obligation.py:52
+#: frappe_psak_id/psak_id/doctype/psak_id_compliance_obligation/psak_id_compliance_obligation.py:58
 msgid "Enter when the report is due before you enable this obligation."
 msgstr ""
 
@@ -1169,6 +1202,13 @@ msgstr ""
 
 #: frappe_psak_id/psak_id/report/psak_118_changes_in_equity/psak_118_changes_in_equity.py:160
 msgid "Equity in the Statement of Financial Position"
+msgstr ""
+
+#. Label of the is_estimated (Check) field in DocType 'PSAK ID Compliance
+#. Deadline'
+#: frappe_psak_id/psak_id/doctype/psak_id_compliance_deadline/psak_id_compliance_deadline.json:105
+#: frappe_psak_id/psak_id/doctype/psak_id_compliance_deadline/psak_id_compliance_deadline_list.js:10
+msgid "Estimated"
 msgstr ""
 
 #. Description of the 'Expense Nature' (Select) field in DocType 'PSAK ID MPM
@@ -1721,6 +1761,18 @@ msgstr ""
 msgid "Last Checked On"
 msgstr ""
 
+#. Description of the 'Period End' (Date) field in DocType 'PSAK ID Compliance
+#. Deadline'
+#: frappe_psak_id/psak_id/doctype/psak_id_compliance_deadline/psak_id_compliance_deadline.json:52
+msgid "Last day of the period the report covers."
+msgstr ""
+
+#. Description of the 'Due Date' (Date) field in DocType 'PSAK ID Compliance
+#. Deadline'
+#: frappe_psak_id/psak_id/doctype/psak_id_compliance_deadline/psak_id_compliance_deadline.json:90
+msgid "Last day to submit the report, after the holiday rule of the obligation."
+msgstr ""
+
 #. Label of a quick_list in the PSAK 118 Workspace
 #: frappe_psak_id/psak_id/workspace/psak_118/psak_118.json:191
 msgid "Latest Financial Statements"
@@ -2104,6 +2156,12 @@ msgstr ""
 msgid "None"
 msgstr ""
 
+#. Option for the 'Status' (Select) field in DocType 'PSAK ID Compliance
+#. Deadline'
+#: frappe_psak_id/psak_id/doctype/psak_id_compliance_deadline/psak_id_compliance_deadline.json:71
+msgid "Not Applicable"
+msgstr ""
+
 #. Label of the stopped_from (Date) field in DocType 'PSAK ID Management
 #. Performance Measure'
 #: frappe_psak_id/psak_id/doctype/psak_id_management_performance_measure/psak_id_management_performance_measure.js:132
@@ -2169,6 +2227,12 @@ msgstr ""
 msgid "OJK"
 msgstr ""
 
+#. Label of the obligation (Link) field in DocType 'PSAK ID Compliance
+#. Deadline'
+#: frappe_psak_id/psak_id/doctype/psak_id_compliance_deadline/psak_id_compliance_deadline.json:39
+msgid "Obligation"
+msgstr ""
+
 #. Label of the old_parent (Link) field in DocType 'PSAK ID Report Line'
 #: frappe_psak_id/psak_id/doctype/psak_id_report_line/psak_id_report_line.json:197
 msgid "Old Parent"
@@ -2198,7 +2262,7 @@ msgstr ""
 msgid "Only a final statement can be reopened."
 msgstr ""
 
-#: frappe_psak_id/psak_id/doctype/psak_id_company_policy/psak_id_company_policy.py:51
+#: frappe_psak_id/psak_id/doctype/psak_id_company_policy/psak_id_company_policy.py:58
 msgid "Only a limited company (PT) can be a public company."
 msgstr ""
 
@@ -2231,6 +2295,12 @@ msgstr ""
 #. Obligation'
 #: frappe_psak_id/psak_id/doctype/psak_id_compliance_obligation/psak_id_compliance_obligation.json:67
 msgid "Only enabled obligations are part of the compliance calendar."
+msgstr ""
+
+#. Option for the 'Status' (Select) field in DocType 'PSAK ID Compliance
+#. Deadline'
+#: frappe_psak_id/psak_id/doctype/psak_id_compliance_deadline/psak_id_compliance_deadline.json:71
+msgid "Open"
 msgstr ""
 
 #: frappe_psak_id/psak_id/report/psak_id_mapping_control/psak_id_mapping_control.js:89
@@ -2404,6 +2474,12 @@ msgstr ""
 msgid "Other changes in equity of a component above the threshold are a warning in Mapping Control and must be explained in a quarterly or yearly package. Leave it empty to warn about every amount."
 msgstr ""
 
+#. Option for the 'Status' (Select) field in DocType 'PSAK ID Compliance
+#. Deadline'
+#: frappe_psak_id/psak_id/doctype/psak_id_compliance_deadline/psak_id_compliance_deadline.json:71
+msgid "Overdue"
+msgstr ""
+
 #: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.js:63
 msgid "PDF"
 msgstr ""
@@ -2481,6 +2557,7 @@ msgstr ""
 #. Name of a role
 #: frappe_psak_id/psak_id/doctype/psak_id_account_mapping/psak_id_account_mapping.json:269
 #: frappe_psak_id/psak_id/doctype/psak_id_company_policy/psak_id_company_policy.json:317
+#: frappe_psak_id/psak_id/doctype/psak_id_compliance_deadline/psak_id_compliance_deadline.json:155
 #: frappe_psak_id/psak_id/doctype/psak_id_compliance_obligation/psak_id_compliance_obligation.json:239
 #: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.json:519
 #: frappe_psak_id/psak_id/doctype/psak_id_management_performance_measure/psak_id_management_performance_measure.json:330
@@ -2492,6 +2569,7 @@ msgstr ""
 #. Name of a role
 #: frappe_psak_id/psak_id/doctype/psak_id_account_mapping/psak_id_account_mapping.json:279
 #: frappe_psak_id/psak_id/doctype/psak_id_company_policy/psak_id_company_policy.json:327
+#: frappe_psak_id/psak_id/doctype/psak_id_compliance_deadline/psak_id_compliance_deadline.json:163
 #: frappe_psak_id/psak_id/doctype/psak_id_compliance_obligation/psak_id_compliance_obligation.json:249
 #: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.json:530
 #: frappe_psak_id/psak_id/doctype/psak_id_management_performance_measure/psak_id_management_performance_measure.json:351
@@ -2503,6 +2581,7 @@ msgstr ""
 #. Name of a role
 #: frappe_psak_id/psak_id/doctype/psak_id_account_mapping/psak_id_account_mapping.json:295
 #: frappe_psak_id/psak_id/doctype/psak_id_company_policy/psak_id_company_policy.json:343
+#: frappe_psak_id/psak_id/doctype/psak_id_compliance_deadline/psak_id_compliance_deadline.json:179
 #: frappe_psak_id/psak_id/doctype/psak_id_compliance_obligation/psak_id_compliance_obligation.json:265
 #: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.json:551
 #: frappe_psak_id/psak_id/doctype/psak_id_management_performance_measure/psak_id_management_performance_measure.json:359
@@ -2514,6 +2593,7 @@ msgstr ""
 #. Name of a role
 #: frappe_psak_id/psak_id/doctype/psak_id_account_mapping/psak_id_account_mapping.json:287
 #: frappe_psak_id/psak_id/doctype/psak_id_company_policy/psak_id_company_policy.json:335
+#: frappe_psak_id/psak_id/doctype/psak_id_compliance_deadline/psak_id_compliance_deadline.json:171
 #: frappe_psak_id/psak_id/doctype/psak_id_compliance_obligation/psak_id_compliance_obligation.json:257
 #: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.json:540
 #: frappe_psak_id/psak_id/doctype/psak_id_management_performance_measure/psak_id_management_performance_measure.json:340
@@ -2530,6 +2610,11 @@ msgstr ""
 #. Name of a DocType
 #: frappe_psak_id/psak_id/doctype/psak_id_company_policy/psak_id_company_policy.json:294
 msgid "PSAK ID Company Policy"
+msgstr ""
+
+#. Name of a DocType
+#: frappe_psak_id/psak_id/doctype/psak_id_compliance_deadline/psak_id_compliance_deadline.json:136
+msgid "PSAK ID Compliance Deadline"
 msgstr ""
 
 #. Name of a DocType
@@ -2641,8 +2726,11 @@ msgstr ""
 msgid "Period"
 msgstr ""
 
+#. Label of the period_end (Date) field in DocType 'PSAK ID Compliance
+#. Deadline'
 #. Option for the 'Due Date Counts From' (Select) field in DocType 'PSAK ID
 #. Compliance Obligation'
+#: frappe_psak_id/psak_id/doctype/psak_id_compliance_deadline/psak_id_compliance_deadline.json:56
 #: frappe_psak_id/psak_id/doctype/psak_id_compliance_obligation/psak_id_compliance_obligation.json:123
 msgid "Period End"
 msgstr ""
@@ -3402,6 +3490,11 @@ msgstr ""
 msgid "Statements of {0} are final until {1}. Choose a later date."
 msgstr ""
 
+#. Label of the status (Select) field in DocType 'PSAK ID Compliance Deadline'
+#: frappe_psak_id/psak_id/doctype/psak_id_compliance_deadline/psak_id_compliance_deadline.json:70
+msgid "Status"
+msgstr ""
+
 #. Option for the 'Tax Treatment' (Select) field in DocType 'PSAK ID MPM
 #. Adjustment'
 #: frappe_psak_id/psak_id/doctype/psak_id_mpm_adjustment/psak_id_mpm_adjustment.json:107
@@ -3455,6 +3548,12 @@ msgstr ""
 msgid "Submit for Review"
 msgstr ""
 
+#. Option for the 'Status' (Select) field in DocType 'PSAK ID Compliance
+#. Deadline'
+#: frappe_psak_id/psak_id/doctype/psak_id_compliance_deadline/psak_id_compliance_deadline.json:71
+msgid "Submitted"
+msgstr ""
+
 #. Option for the 'Line Type' (Select) field in DocType 'PSAK ID Report Line'
 #: frappe_psak_id/psak_id/doctype/psak_id_report_line/psak_id_report_line.json:65
 msgid "Subtotal"
@@ -3469,6 +3568,7 @@ msgstr ""
 #. Name of a role
 #: frappe_psak_id/psak_id/doctype/psak_id_account_mapping/psak_id_account_mapping.json:257
 #: frappe_psak_id/psak_id/doctype/psak_id_company_policy/psak_id_company_policy.json:306
+#: frappe_psak_id/psak_id/doctype/psak_id_compliance_deadline/psak_id_compliance_deadline.json:147
 #: frappe_psak_id/psak_id/doctype/psak_id_compliance_obligation/psak_id_compliance_obligation.json:228
 #: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.json:508
 #: frappe_psak_id/psak_id/doctype/psak_id_management_performance_measure/psak_id_management_performance_measure.json:318
@@ -3530,6 +3630,12 @@ msgstr ""
 msgid "Terms separated by spaces, each starting with + or -: a line code (+PL-OP-REV) or a whole category (+CAT:Operating)."
 msgstr ""
 
+#. Description of the 'Closed by the System' (Check) field in DocType 'PSAK ID
+#. Compliance Deadline'
+#: frappe_psak_id/psak_id/doctype/psak_id_compliance_deadline/psak_id_compliance_deadline.json:78
+msgid "The Company Policy, the obligation or the fiscal year no longer asks for this report. The deadline opens again when they do."
+msgstr ""
+
 #: frappe_psak_id/psak_id/report/psak_118_cash_flows/psak_118_cash_flows.js:173
 msgid "The General Ledger also shows entries of these accounts that are on other lines, such as their increases when this line holds their decreases."
 msgstr ""
@@ -3551,12 +3657,12 @@ msgstr ""
 msgid "The OCI line must be a line of {0}; {1} is not."
 msgstr ""
 
-#: frappe_psak_id/psak_id/doctype/psak_id_company_policy/psak_id_company_policy.py:33
+#: frappe_psak_id/psak_id/doctype/psak_id_company_policy/psak_id_company_policy.py:40
 #, python-format
 msgid "The Other Items threshold cannot be more than 100% of revenue."
 msgstr ""
 
-#: frappe_psak_id/psak_id/doctype/psak_id_company_policy/psak_id_company_policy.py:31
+#: frappe_psak_id/psak_id/doctype/psak_id_company_policy/psak_id_company_policy.py:38
 msgid "The Other Items threshold cannot be negative."
 msgstr ""
 
@@ -3620,6 +3726,12 @@ msgstr ""
 msgid "The definition cannot be used"
 msgstr ""
 
+#. Description of the 'Estimated' (Check) field in DocType 'PSAK ID Compliance
+#. Deadline'
+#: frappe_psak_id/psak_id/doctype/psak_id_compliance_deadline/psak_id_compliance_deadline.json:102
+msgid "The due date counts from the deed date, which is not known yet. An estimated due date never becomes overdue."
+msgstr ""
+
 #. Description of the 'Months After the Period End' (Int) field in DocType
 #. 'PSAK ID Compliance Obligation'
 #: frappe_psak_id/psak_id/doctype/psak_id_compliance_obligation/psak_id_compliance_obligation.json:136
@@ -3629,6 +3741,10 @@ msgstr ""
 #: frappe_psak_id/psak_id/doctype/psak_id_account_mapping/psak_id_account_mapping.py:143
 #, python-brace-format
 msgid "The equity component must be an equity line of the {0}; {1} is not."
+msgstr ""
+
+#: frappe_psak_id/psak_id/doctype/psak_id_compliance_deadline/psak_id_compliance_deadline.js:9
+msgid "The holiday list of the company does not cover this due date, so only weekends were taken into account. Check public holidays, or choose a holiday list for that year in the Company Policy."
 msgstr ""
 
 #. Description of the 'Statutory Tax Rate' (Percent) field in DocType 'PSAK ID
@@ -3761,7 +3877,7 @@ msgstr ""
 msgid "The statements of {0} are final up to {1}, and this mapping is in force then. Set Valid From after {1} to change the mapping from that date, or reopen the final statement."
 msgstr ""
 
-#: frappe_psak_id/psak_id/doctype/psak_id_company_policy/psak_id_company_policy.py:47
+#: frappe_psak_id/psak_id/doctype/psak_id_company_policy/psak_id_company_policy.py:54
 msgid "The statutory tax rate must be between 0% and 100%."
 msgstr ""
 
@@ -4245,7 +4361,7 @@ msgstr ""
 msgid "{0} balance sheet accounts with a balance are not mapped to a PSAK 118 line ({1}). They are left out of the statement, so it does not match ERPNext's Balance Sheet yet. Map them in PSAK ID Account Mapping."
 msgstr ""
 
-#: frappe_psak_id/psak_id/doctype/psak_id_compliance_obligation/psak_id_compliance_obligation.py:44
+#: frappe_psak_id/psak_id/doctype/psak_id_compliance_obligation/psak_id_compliance_obligation.py:50
 #, python-brace-format
 msgid "{0} cannot be negative."
 msgstr ""
@@ -4346,7 +4462,7 @@ msgstr ""
 msgid "{0} is required by PSAK 118; its type and formula cannot be changed."
 msgstr ""
 
-#: frappe_psak_id/psak_id/doctype/psak_id_compliance_obligation/psak_id_compliance_obligation.py:22
+#: frappe_psak_id/psak_id/doctype/psak_id_compliance_obligation/psak_id_compliance_obligation.py:28
 #, python-brace-format
 msgid "{0} is shipped with PSAK ID and cannot be deleted. Disable it instead."
 msgstr ""

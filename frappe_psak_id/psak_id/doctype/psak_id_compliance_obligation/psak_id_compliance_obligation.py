@@ -7,6 +7,7 @@ from frappe.model.document import Document
 from frappe.utils import cint
 
 from frappe_psak_id.psak_id.compliance import ANNUAL, DEED_DATE, PERIOD_END
+from frappe_psak_id.psak_id.compliance_deadlines import update_all_deadlines
 
 
 class PSAKIDComplianceObligation(Document):
@@ -15,6 +16,11 @@ class PSAKIDComplianceObligation(Document):
 		self._clear_fields_that_do_not_apply()
 		self._validate_numbers()
 		self._validate_due_date_is_set()
+
+	def on_update(self):
+		# The installer adds several at once; the daily run picks them up
+		if not self.flags.psak_id_standard:
+			update_all_deadlines()
 
 	def on_trash(self):
 		if self.is_standard:
