@@ -1,0 +1,154 @@
+{
+ "actions": [],
+ "allow_bulk_edit": 1,
+ "allow_rename": 1,
+ "creation": "2026-12-16 12:59:37.017742",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "label_id",
+  "label_en",
+  "direction",
+  "column_break_source",
+  "source_type",
+  "report_line",
+  "account",
+  "expense_nature",
+  "section_break_tax",
+  "tax_treatment",
+  "tax_rate",
+  "no_tax_reason",
+  "column_break_explanation",
+  "explanation"
+ ],
+ "fields": [
+  {
+   "description": "As printed in the reconciliation, for example Penyusutan.",
+   "fieldname": "label_id",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Label (Indonesian)",
+   "reqd": 1
+  },
+  {
+   "description": "As printed in the English statement, for example Depreciation.",
+   "fieldname": "label_en",
+   "fieldtype": "Data",
+   "label": "Label (English)",
+   "reqd": 1
+  },
+  {
+   "default": "Exclude",
+   "description": "Exclude takes an amount out of the base subtotal. Include brings in an amount the base subtotal leaves out.",
+   "fieldname": "direction",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Direction",
+   "options": "Exclude\nInclude",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_source",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "Report Line",
+   "description": "Where the amount comes from.",
+   "fieldname": "source_type",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Source Type",
+   "options": "Report Line\nAccount\nExpense Nature",
+   "reqd": 1
+  },
+  {
+   "depends_on": "eval:doc.source_type=='Report Line'",
+   "description": "A line of the statement of profit or loss, not a subtotal.",
+   "fieldname": "report_line",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Report Line",
+   "mandatory_depends_on": "eval:doc.source_type=='Report Line'",
+   "options": "PSAK ID Report Line"
+  },
+  {
+   "depends_on": "eval:doc.source_type=='Account'",
+   "description": "An income or expense account of the company (not a group).",
+   "fieldname": "account",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Account",
+   "mandatory_depends_on": "eval:doc.source_type=='Account'",
+   "options": "Account"
+  },
+  {
+   "depends_on": "eval:doc.source_type=='Expense Nature'",
+   "description": "Every expense mapped with this nature.",
+   "fieldname": "expense_nature",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Expense Nature",
+   "mandatory_depends_on": "eval:doc.source_type=='Expense Nature'",
+   "options": "\nRaw Materials and Goods\nEmployee Benefits\nDepreciation\nAmortisation\nImpairment Losses (Reversals)\nInventory Write-downs (Reversals)\nOther"
+  },
+  {
+   "fieldname": "section_break_tax",
+   "fieldtype": "Section Break",
+   "label": "Income Tax Effect"
+  },
+  {
+   "default": "Statutory Rate",
+   "description": "Follow how the transaction itself is taxed.",
+   "fieldname": "tax_treatment",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Tax Treatment",
+   "options": "Statutory Rate\nCustom Rate\nNo Tax Effect",
+   "reqd": 1
+  },
+  {
+   "depends_on": "eval:doc.tax_treatment=='Custom Rate'",
+   "description": "For example for a transaction taxed abroad or under a tax facility.",
+   "fieldname": "tax_rate",
+   "fieldtype": "Percent",
+   "label": "Tax Rate",
+   "mandatory_depends_on": "eval:doc.tax_treatment=='Custom Rate'"
+  },
+  {
+   "depends_on": "eval:doc.tax_treatment=='No Tax Effect'",
+   "description": "Disclosed with the reconciliation. When income under final tax is excluded, also exclude its final tax expense as a separate adjustment.",
+   "fieldname": "no_tax_reason",
+   "fieldtype": "Select",
+   "label": "Reason for No Tax Effect",
+   "mandatory_depends_on": "eval:doc.tax_treatment=='No Tax Effect'",
+   "options": "\nFinal Tax\nPermanent Difference\nUnrecognised Deferred Tax"
+  },
+  {
+   "fieldname": "column_break_explanation",
+   "fieldtype": "Column Break"
+  },
+  {
+   "description": "What the adjustment consists of, when it is not clear from its label.",
+   "fieldname": "explanation",
+   "fieldtype": "Small Text",
+   "label": "Explanation"
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "istable": 1,
+ "link_display_mode": "Search",
+ "links": [],
+ "modified": "2026-12-16 12:59:37.017742",
+ "modified_by": "Administrator",
+ "module": "PSAK ID",
+ "name": "PSAK ID MPM Adjustment",
+ "owner": "Administrator",
+ "permissions": [],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": []
+}

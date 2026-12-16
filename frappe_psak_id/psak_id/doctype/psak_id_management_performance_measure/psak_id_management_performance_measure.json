@@ -1,0 +1,371 @@
+{
+ "actions": [],
+ "allow_bulk_edit": 1,
+ "allow_rename": 1,
+ "creation": "2026-12-16 12:59:37.375118",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "company",
+  "label_id",
+  "label_en",
+  "column_break_base",
+  "base_subtotal",
+  "valid_from",
+  "section_break_publication",
+  "public_communication",
+  "column_break_packages",
+  "show_in_quarterly",
+  "show_in_annual",
+  "show_in_monthly",
+  "section_break_explanation",
+  "purpose",
+  "column_break_calculation",
+  "calculation",
+  "section_break_adjustments",
+  "adjustments",
+  "section_break_change",
+  "change_note_required",
+  "change_reason",
+  "column_break_change",
+  "change_explanation",
+  "section_break_approval",
+  "approved_by",
+  "approved_on",
+  "return_reason",
+  "column_break_approval",
+  "amended_from",
+  "workflow_state",
+  "section_break_stop",
+  "stopped_from",
+  "stopped_by",
+  "stopped_on",
+  "column_break_stop",
+  "stop_reason",
+  "stop_explanation"
+ ],
+ "fields": [
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Company",
+   "options": "Company",
+   "reqd": 1
+  },
+  {
+   "description": "For example EBITDA Disesuaikan.",
+   "fieldname": "label_id",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Label (Indonesian)",
+   "reqd": 1
+  },
+  {
+   "description": "For example Adjusted EBITDA.",
+   "fieldname": "label_en",
+   "fieldtype": "Data",
+   "label": "Label (English)",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_base",
+   "fieldtype": "Column Break"
+  },
+  {
+   "description": "The subtotal of the statement of profit or loss most directly comparable with this measure.",
+   "fieldname": "base_subtotal",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Base Subtotal",
+   "options": "PSAK ID Report Line",
+   "reqd": 1
+  },
+  {
+   "description": "Statements ending on or after this date use this definition.",
+   "fieldname": "valid_from",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Valid From",
+   "reqd": 1
+  },
+  {
+   "fieldname": "section_break_publication",
+   "fieldtype": "Section Break",
+   "label": "Public Communication"
+  },
+  {
+   "description": "The public communications that use this measure, such as the annual report, press releases or investor presentations. A measure used only inside the company is not disclosed.",
+   "fieldname": "public_communication",
+   "fieldtype": "Small Text",
+   "label": "Used In",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_packages",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "1",
+   "fieldname": "show_in_quarterly",
+   "fieldtype": "Check",
+   "label": "Show in Quarterly Statements"
+  },
+  {
+   "default": "1",
+   "fieldname": "show_in_annual",
+   "fieldtype": "Check",
+   "label": "Show in Annual Statements"
+  },
+  {
+   "default": "0",
+   "fieldname": "show_in_monthly",
+   "fieldtype": "Check",
+   "label": "Show in Monthly Statements"
+  },
+  {
+   "fieldname": "section_break_explanation",
+   "fieldtype": "Section Break",
+   "label": "Explanation"
+  },
+  {
+   "description": "Why management believes the measure gives useful information about financial performance. Printed in the note.",
+   "fieldname": "purpose",
+   "fieldtype": "Text",
+   "label": "Why It Is Useful",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_calculation",
+   "fieldtype": "Column Break"
+  },
+  {
+   "description": "Printed in the note.",
+   "fieldname": "calculation",
+   "fieldtype": "Text",
+   "label": "How It Is Calculated",
+   "reqd": 1
+  },
+  {
+   "fieldname": "section_break_adjustments",
+   "fieldtype": "Section Break",
+   "label": "Reconciliation"
+  },
+  {
+   "fieldname": "adjustments",
+   "fieldtype": "Table",
+   "label": "Adjustments",
+   "options": "PSAK ID MPM Adjustment",
+   "reqd": 1
+  },
+  {
+   "depends_on": "eval:doc.change_note_required",
+   "description": "Printed in the statements of the year of the change. Both are needed before the definition is sent to the CFO.",
+   "fieldname": "section_break_change",
+   "fieldtype": "Section Break",
+   "label": "Change to This Measure"
+  },
+  {
+   "default": "0",
+   "fieldname": "change_note_required",
+   "fieldtype": "Check",
+   "hidden": 1,
+   "label": "Change Note Required",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "description": "Why the measure was added or changed.",
+   "fieldname": "change_reason",
+   "fieldtype": "Small Text",
+   "label": "Reason for the Change",
+   "no_copy": 1
+  },
+  {
+   "fieldname": "column_break_change",
+   "fieldtype": "Column Break"
+  },
+  {
+   "description": "Also say so here when comparative amounts could not be restated.",
+   "fieldname": "change_explanation",
+   "fieldtype": "Small Text",
+   "label": "What Changed and Its Effects",
+   "no_copy": 1
+  },
+  {
+   "collapsible": 1,
+   "fieldname": "section_break_approval",
+   "fieldtype": "Section Break",
+   "label": "Approval"
+  },
+  {
+   "fieldname": "approved_by",
+   "fieldtype": "Link",
+   "label": "Approved By",
+   "no_copy": 1,
+   "options": "User",
+   "read_only": 1
+  },
+  {
+   "fieldname": "approved_on",
+   "fieldtype": "Datetime",
+   "label": "Approved On",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "description": "Why the definition was last sent back for changes.",
+   "fieldname": "return_reason",
+   "fieldtype": "Small Text",
+   "label": "Return Reason",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_approval",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "label": "Amended From",
+   "no_copy": 1,
+   "options": "PSAK ID Management Performance Measure",
+   "print_hide": 1,
+   "read_only": 1,
+   "search_index": 1
+  },
+  {
+   "allow_on_submit": 1,
+   "fieldname": "workflow_state",
+   "fieldtype": "Link",
+   "hidden": 1,
+   "label": "Workflow State",
+   "no_copy": 1,
+   "options": "Workflow State",
+   "read_only": 1
+  },
+  {
+   "depends_on": "eval:doc.stopped_from",
+   "fieldname": "section_break_stop",
+   "fieldtype": "Section Break",
+   "label": "No Longer Used"
+  },
+  {
+   "description": "Statements ending on or after this date no longer present the measure.",
+   "fieldname": "stopped_from",
+   "fieldtype": "Date",
+   "label": "Not Used From",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "stopped_by",
+   "fieldtype": "Link",
+   "label": "Stopped By",
+   "no_copy": 1,
+   "options": "User",
+   "read_only": 1
+  },
+  {
+   "fieldname": "stopped_on",
+   "fieldtype": "Datetime",
+   "label": "Stopped On",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_stop",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "stop_reason",
+   "fieldtype": "Small Text",
+   "label": "Reason for Stopping",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "stop_explanation",
+   "fieldtype": "Small Text",
+   "label": "Effects of Stopping",
+   "no_copy": 1,
+   "read_only": 1
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "is_submittable": 1,
+ "link_display_mode": "Search",
+ "links": [],
+ "modified": "2026-12-16 13:01:34.684155",
+ "modified_by": "Administrator",
+ "module": "PSAK ID",
+ "name": "PSAK ID Management Performance Measure",
+ "naming_rule": "By script",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "PSAK ID - Accounting - Head",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "PSAK ID - CFO",
+   "share": 1,
+   "submit": 1,
+   "write": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "PSAK ID - Accounting - Staff"
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "PSAK ID - Auditor"
+  }
+ ],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "search_fields": "label_en,company",
+ "show_title_field_in_link": 1,
+ "sort_field": "valid_from",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "label_id",
+ "track_changes": 1
+}
