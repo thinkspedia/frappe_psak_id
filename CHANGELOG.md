@@ -4,6 +4,10 @@ All notable changes to PSAK ID are listed here. The project follows [Semantic Ve
 
 ## [Unreleased]
 
+### Fixed
+
+- PSAK ID Financial Statement: a management-defined performance measure that is stopped before any final statement presented it is no longer listed among the measures added, changed or no longer used. Readers never saw it, so there is no change to explain. A measure presented in a final statement, including one reopened since, is still listed. Final statements keep what they present.
+
 ## [1.24.3] - 2026-12-16
 
 ### Added
