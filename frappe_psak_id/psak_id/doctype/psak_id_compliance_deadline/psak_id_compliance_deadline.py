@@ -27,6 +27,8 @@ from frappe_psak_id.psak_id.compliance_deadlines import (
 
 DOCTYPE = "PSAK ID Compliance Deadline"
 HEAD = "PSAK ID - Accounting - Head"
+TAX_RETURN = "DJP-SPT"
+RECONCILIATION = "PSAK ID Fiscal Reconciliation"
 
 
 class PSAKIDComplianceDeadline(Document):
@@ -49,6 +51,8 @@ class PSAKIDComplianceDeadline(Document):
 			self.set_onload("obligation_title", obligation.title_id)
 		self.set_onload("counts_from_deed", obligation.due_basis == DEED_DATE)
 		self.set_onload("max_extension_months", cint(obligation.max_extension_months))
+		if self.obligation == TAX_RETURN:
+			self.set_onload("fiscal_reconciliation", _fiscal_reconciliation(self.company, self.period_end))
 
 	def validate(self):
 		if self.flags.deadline_action:
@@ -246,3 +250,38 @@ def _validate_evidence(file_url: str) -> None:
 		frappe.throw(_("Upload the evidence again: the file was not found."))
 	if not file_url.startswith("/private/"):
 		frappe.throw(_("Upload the evidence as a private file."))
+
+
+def _fiscal_reconciliation(company: str, period_end) -> dict | None:
+	"""The tax year of an annual return, and the reconciliation behind it that the user can read.
+	Nothing while ERPNext has no fiscal year for the period."""
+	owners = {}
+	for row in frappe.get_all(
+		"Fiscal Year Company",
+		filters={"parenttype": "Fiscal Year"},
+		fields=["parent", "company"],
+	):
+		owners.setdefault(row.parent, set()).add(row.company)
+	years = [
+		year
+		for year in frappe.get_all(
+			"Fiscal Year",
+			filters={"year_end_date": period_end, "disabled": 0},
+			order_by="year_start_date",
+			pluck="name",
+		)
+		if company in owners.get(year, (company,))
+	]
+	if not years:
+		return None
+	# get_list applies the user's permissions
+	existing = frappe.has_permission(RECONCILIATION, "read") and frappe.get_list(
+		RECONCILIATION,
+		filters={"company": company, "tax_year": ["in", years], "docstatus": ["<", 2]},
+		fields=["name", "tax_year"],
+		limit=1,
+	)
+	if existing:
+		return existing[0]
+	# A fiscal year of the company itself comes before a shared one, as in the calendar
+	return {"name": None, "tax_year": next((year for year in years if year in owners), years[0])}
