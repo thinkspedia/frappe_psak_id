@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PSAK ID VERSION\n"
 "Report-Msgid-Bugs-To: helpdesk@thinkspedia.com\n"
-"POT-Creation-Date: 2026-12-16 16:21+0000\n"
-"PO-Revision-Date: 2026-12-16 16:21+0000\n"
+"POT-Creation-Date: 2026-12-16 17:22+0000\n"
+"PO-Revision-Date: 2026-12-16 17:22+0000\n"
 "Last-Translator: helpdesk@thinkspedia.com\n"
 "Language-Team: helpdesk@thinkspedia.com\n"
 "MIME-Version: 1.0\n"
@@ -958,7 +958,7 @@ msgstr ""
 msgid "Choose a subtotal that PSAK 118 specifies as the base, such as gross profit, operating profit or loss, or profit or loss. {0} is not one of them."
 msgstr ""
 
-#: frappe_psak_id/psak_id/fiscal_mapping.py:87
+#: frappe_psak_id/psak_id/fiscal_mapping.py:93
 msgid "Choose another tax year to copy from."
 msgstr ""
 
@@ -966,7 +966,7 @@ msgstr ""
 msgid "Choose at least one kind of statement that presents this measure."
 msgstr ""
 
-#: frappe_psak_id/psak_id/fiscal_mapping.py:38
+#: frappe_psak_id/psak_id/fiscal_mapping.py:44
 #, python-brace-format
 msgid "Choose the Attachment 1 Sector in the PSAK ID Company Policy of {0} first."
 msgstr ""
