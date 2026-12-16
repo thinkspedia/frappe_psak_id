@@ -95,3 +95,19 @@ class TestPSAKIDComplianceObligation(IntegrationTestCase):
 			{"due_basis": "Period End", "frequency": "Half-Yearly", "months_by_assurance": 1}
 		).save()
 		self.assertEqual((annual.months_by_assurance, annual.months_after), (1, 0))
+
+	def test_only_the_accounting_head_maintains_obligations(self):
+		rights = {
+			row.role: (row.read, row.write, row.create, row.delete)
+			for row in frappe.get_meta(DOCTYPE).permissions
+			if row.role.startswith("PSAK ID")
+		}
+		self.assertEqual(
+			rights,
+			{
+				"PSAK ID - Accounting - Head": (1, 1, 1, 0),
+				"PSAK ID - Accounting - Staff": (1, 0, 0, 0),
+				"PSAK ID - CFO": (1, 0, 0, 0),
+				"PSAK ID - Auditor": (1, 0, 0, 0),
+			},
+		)
