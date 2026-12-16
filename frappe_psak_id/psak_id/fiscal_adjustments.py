@@ -29,7 +29,15 @@ _EXPENSE_HINTS = (
 	(r"\b(beban|biaya) penyusutan\b|^penyusutan\b|\bdepreciation\b", ("FPO-09", "FNE-02")),
 	(r"\bamorti[sz]a", ("FPO-10", "FNE-03")),
 )
-_FINAL_INCOME = r"\bjasa giro\b|\bdeposito\b|\bbunga (bank|tabungan)\b|\b(bank|deposit) interest\b"
+# Interest on deposits and rent of land and buildings are usually under final tax; a name often leaves
+# out which interest or rent it is, so those are worth a check too. Rent of movable assets is not.
+_FINAL_INCOME = (
+	r"\bjasa giro\b|\bdeposito\b"
+	r"|\bbunga (bank|tabungan)\b|\b(pendapatan|penghasilan) bunga\b"
+	r"|\b(bank|deposit) interest\b|\binterest (income|received)\b"
+	r"|^(?!.*\b(kendaraan|mobil|motor|truk|alat|peralatan|mesin|vehicles?|cars?|trucks?|equipment|tools?"
+	r"|machines?|machinery)\b).*\b((pendapatan|penghasilan) sewa|rent(al)? income|income from rent(al)?)\b"
+)
 
 
 def adjustment_codes() -> dict:
@@ -164,7 +172,7 @@ def adjustment_hints(company: str, rows: list, lines: list, to_date) -> list[str
 		for row in line.accounts:
 			name = names[row.account].lower()
 			if line.nature == "Income":
-				is_final = row.account in final_tax_accounts or re.search(_FINAL_INCOME, name)
+				is_final = row.account in final_tax_accounts or may_be_final_income(name)
 				if is_final and not used & {
 					(line.fiscal_account, FINAL_TAX),
 					(line.fiscal_account, NOT_TAXABLE),
@@ -188,6 +196,11 @@ def adjustment_hints(company: str, rows: list, lines: list, to_date) -> list[str
 					)
 				break
 	return hints
+
+
+def may_be_final_income(account_name: str) -> bool:
+	"""Whether the name of an income account is one that is often under final tax."""
+	return bool(re.search(_FINAL_INCOME, account_name.lower()))
 
 
 def _final_tax_accounts(company: str, to_date) -> set:

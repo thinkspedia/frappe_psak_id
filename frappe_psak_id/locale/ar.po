@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PSAK ID VERSION\n"
 "Report-Msgid-Bugs-To: helpdesk@thinkspedia.com\n"
-"POT-Creation-Date: 2026-12-16 17:22+0000\n"
+"POT-Creation-Date: 2026-12-16 17:25+0000\n"
 "PO-Revision-Date: 2026-11-23 12:08+0000\n"
 "Last-Translator: helpdesk@thinkspedia.com\n"
 "Language: ar\n"
@@ -329,22 +329,22 @@ msgstr ""
 msgid "Adjustment Line"
 msgstr ""
 
-#: frappe_psak_id/psak_id/fiscal_adjustments.py:111
+#: frappe_psak_id/psak_id/fiscal_adjustments.py:119
 #, python-brace-format
 msgid "Adjustment row {0}: choose whether the difference is permanent or temporary."
 msgstr ""
 
-#: frappe_psak_id/psak_id/fiscal_adjustments.py:105
+#: frappe_psak_id/psak_id/fiscal_adjustments.py:113
 #, python-brace-format
 msgid "Adjustment row {0}: enter a positive amount. The type gives the direction."
 msgstr ""
 
-#: frappe_psak_id/psak_id/fiscal_adjustments.py:102
+#: frappe_psak_id/psak_id/fiscal_adjustments.py:110
 #, python-brace-format
 msgid "Adjustment row {0}: enter the amount."
 msgstr ""
 
-#: frappe_psak_id/psak_id/fiscal_adjustments.py:116
+#: frappe_psak_id/psak_id/fiscal_adjustments.py:124
 #, python-brace-format
 msgid "Adjustment row {0}: explain the adjustment."
 msgstr ""
@@ -362,7 +362,7 @@ msgstr ""
 msgid "Adjustments are copied only into a draft."
 msgstr ""
 
-#: frappe_psak_id/psak_id/fiscal_adjustments.py:44
+#: frappe_psak_id/psak_id/fiscal_adjustments.py:52
 msgid "Administrative penalties"
 msgstr ""
 
@@ -1146,19 +1146,19 @@ msgstr ""
 msgid "Commercial Profit before Tax"
 msgstr ""
 
-#: frappe_psak_id/psak_id/fiscal_adjustments.py:46
+#: frappe_psak_id/psak_id/fiscal_adjustments.py:54
 msgid "Commercial amortisation above fiscal amortisation"
 msgstr ""
 
-#: frappe_psak_id/psak_id/fiscal_adjustments.py:51
+#: frappe_psak_id/psak_id/fiscal_adjustments.py:59
 msgid "Commercial amortisation below fiscal amortisation"
 msgstr ""
 
-#: frappe_psak_id/psak_id/fiscal_adjustments.py:45
+#: frappe_psak_id/psak_id/fiscal_adjustments.py:53
 msgid "Commercial depreciation above fiscal depreciation"
 msgstr ""
 
-#: frappe_psak_id/psak_id/fiscal_adjustments.py:50
+#: frappe_psak_id/psak_id/fiscal_adjustments.py:58
 msgid "Commercial depreciation below fiscal depreciation"
 msgstr ""
 
@@ -1428,11 +1428,11 @@ msgstr ""
 msgid "Cost center {0} does not belong to {1}."
 msgstr ""
 
-#: frappe_psak_id/psak_id/fiscal_adjustments.py:38
+#: frappe_psak_id/psak_id/fiscal_adjustments.py:46
 msgid "Costs for the personal benefit of shareholders, partners or members"
 msgstr ""
 
-#: frappe_psak_id/psak_id/fiscal_adjustments.py:47
+#: frappe_psak_id/psak_id/fiscal_adjustments.py:55
 msgid "Costs of income under final tax or not taxable"
 msgstr ""
 
@@ -1636,7 +1636,7 @@ msgstr ""
 msgid "Discontinued Operations"
 msgstr ""
 
-#: frappe_psak_id/psak_id/fiscal_adjustments.py:41
+#: frappe_psak_id/psak_id/fiscal_adjustments.py:49
 msgid "Donated assets, aid and donations"
 msgstr ""
 
@@ -2398,7 +2398,7 @@ msgstr ""
 msgid "Heading"
 msgstr ""
 
-#: frappe_psak_id/psak_id/fiscal_adjustments.py:39
+#: frappe_psak_id/psak_id/fiscal_adjustments.py:47
 msgid "Health, accident, life, endowment and scholarship insurance premiums"
 msgstr ""
 
@@ -2502,16 +2502,16 @@ msgstr ""
 msgid "Income Tax Effect"
 msgstr ""
 
-#: frappe_psak_id/psak_id/fiscal_adjustments.py:141
+#: frappe_psak_id/psak_id/fiscal_adjustments.py:149
 #, python-brace-format
 msgid "Income is taken out as not taxable or under final tax, but no cost of earning it is adjusted with {0}."
 msgstr ""
 
-#: frappe_psak_id/psak_id/fiscal_adjustments.py:42
+#: frappe_psak_id/psak_id/fiscal_adjustments.py:50
 msgid "Income tax"
 msgstr ""
 
-#: frappe_psak_id/psak_id/fiscal_adjustments.py:49
+#: frappe_psak_id/psak_id/fiscal_adjustments.py:57
 msgid "Income under final tax or not taxable that is part of turnover"
 msgstr ""
 
@@ -3550,11 +3550,11 @@ msgstr ""
 msgid "Other changes in equity of a component above the threshold are a warning in Mapping Control and must be explained in a quarterly or yearly package. Leave it empty to warn about every amount."
 msgstr ""
 
-#: frappe_psak_id/psak_id/fiscal_adjustments.py:52
+#: frappe_psak_id/psak_id/fiscal_adjustments.py:60
 msgid "Other negative adjustments"
 msgstr ""
 
-#: frappe_psak_id/psak_id/fiscal_adjustments.py:48
+#: frappe_psak_id/psak_id/fiscal_adjustments.py:56
 msgid "Other positive adjustments"
 msgstr ""
 
@@ -3867,7 +3867,7 @@ msgstr ""
 msgid "Party Type"
 msgstr ""
 
-#: frappe_psak_id/psak_id/fiscal_adjustments.py:40
+#: frappe_psak_id/psak_id/fiscal_adjustments.py:48
 msgid "Payments above fair value to parties with a special relationship"
 msgstr ""
 
@@ -4448,7 +4448,7 @@ msgstr ""
 msgid "Row {0}: accounts of {1} are the cash the statement presents; leave the cash flow lines empty."
 msgstr ""
 
-#: frappe_psak_id/psak_id/fiscal_adjustments.py:86
+#: frappe_psak_id/psak_id/fiscal_adjustments.py:94
 #, python-brace-format
 msgid "Row {0}: choose a code that starts with {1} for this type of adjustment."
 msgstr ""
@@ -4525,7 +4525,7 @@ msgstr ""
 msgid "Row {0}: {1} is already part of {2}. Including it would count it twice."
 msgstr ""
 
-#: frappe_psak_id/psak_id/fiscal_adjustments.py:71
+#: frappe_psak_id/psak_id/fiscal_adjustments.py:79
 #, python-brace-format
 msgid "Row {0}: {1} is not a line of sector {2}."
 msgstr ""
@@ -4550,7 +4550,7 @@ msgstr ""
 msgid "Row {0}: {1} must be an income or expense account of {2}, and not a group."
 msgstr ""
 
-#: frappe_psak_id/psak_id/fiscal_adjustments.py:75
+#: frappe_psak_id/psak_id/fiscal_adjustments.py:83
 #, python-brace-format
 msgid "Row {0}: {1} takes no adjustment. Choose an income or expense line."
 msgstr ""
@@ -4592,7 +4592,7 @@ msgstr ""
 msgid "SAK Syariah"
 msgstr ""
 
-#: frappe_psak_id/psak_id/fiscal_adjustments.py:43
+#: frappe_psak_id/psak_id/fiscal_adjustments.py:51
 msgid "Salaries paid to the owner or their dependants"
 msgstr ""
 
@@ -6227,17 +6227,17 @@ msgstr ""
 msgid "{0} vouchers entered or cancelled after {1} was final: {2}"
 msgstr ""
 
-#: frappe_psak_id/psak_id/fiscal_adjustments.py:125
+#: frappe_psak_id/psak_id/fiscal_adjustments.py:133
 #, python-brace-format
 msgid "{0} {1}: {2} is taken out as not taxable or under final tax (FNE-01 included), but the commercial amount is {3}."
 msgstr ""
 
-#: frappe_psak_id/psak_id/fiscal_adjustments.py:173
+#: frappe_psak_id/psak_id/fiscal_adjustments.py:181
 #, python-brace-format
 msgid "{0}, on line {1}: check whether it is under final tax."
 msgstr ""
 
-#: frappe_psak_id/psak_id/fiscal_adjustments.py:183
+#: frappe_psak_id/psak_id/fiscal_adjustments.py:191
 #, python-brace-format
 msgid "{0}, on line {1}: check {2}."
 msgstr ""

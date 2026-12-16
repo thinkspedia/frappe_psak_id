@@ -13,6 +13,7 @@ from frappe_psak_id.psak_id.doctype.psak_id_fiscal_reconciliation.psak_id_fiscal
 	refresh_reconciliation,
 	set_return_reason,
 )
+from frappe_psak_id.psak_id.fiscal_adjustments import may_be_final_income
 from frappe_psak_id.psak_id.fiscal_mapping import DOCTYPE as MAPPING
 from frappe_psak_id.tests.test_fiscal import COMPANY, FiscalTestCase
 from frappe_psak_id.tests.utils import make_fiscal_year
@@ -190,6 +191,30 @@ class TestPSAKIDFiscalReconciliation(FiscalTestCase):
 		doc.append("adjustments", adjustment("1D-5314", "Negative", 4, "FNE-02"))
 		doc.save()
 		self.assertFalse(doc.hints)
+
+	def test_names_of_income_often_under_final_tax(self):
+		for name in (
+			"Jasa Giro",
+			"Pendapatan Bunga Deposito",
+			"Pendapatan Bunga",
+			"Interest Income",
+			"Bank Interest",
+			"Pendapatan Sewa Gedung",
+			"Penghasilan Sewa",
+			"Rental Income",
+			"Office Rent Income",
+		):
+			self.assertTrue(may_be_final_income(name), name)
+		for name in (
+			"Pendapatan Jasa",
+			"Pendapatan Sewa Kendaraan",
+			"Pendapatan Sewa Alat Berat",
+			"Equipment Rental Income",
+			"Car Rental Income",
+			"Current Income",
+			"Disinterest Income",
+		):
+			self.assertFalse(may_be_final_income(name), name)
 
 	def test_approval_locks_the_content_and_the_mapping(self):
 		doc = self._approve(self._make())
