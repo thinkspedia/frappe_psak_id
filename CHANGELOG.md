@@ -23,6 +23,7 @@ All notable changes to PSAK ID are listed here. The project follows [Semantic Ve
 ### Fixed
 
 - PSAK ID Compliance Obligation: only an Accounting Head can add or change obligations, and no PSAK ID role can delete one. Accounting Staff, CFO and Auditor can read them.
+- PSAK ID Compliance Deadline and PSAK ID Compliance Obligation: Indonesian users see the Indonesian title of an obligation in the lists and on the deadline, and the authority in their language. Both were in English.
 
 ## [1.24.4] - 2026-12-16
 

@@ -59,8 +59,9 @@
   {
    "fetch_from": "obligation.authority",
    "fieldname": "authority",
-   "fieldtype": "Data",
+   "fieldtype": "Select",
    "label": "Authority",
+   "options": "\nTax Office (DJP)\nOJK\nIDX\nMinistry of Law\nGeneral Meeting of Shareholders\nOther",
    "read_only": 1
   },
   {
@@ -246,7 +247,7 @@
  "index_web_pages_for_search": 1,
  "link_display_mode": "Search",
  "links": [],
- "modified": "2026-12-16 17:40:21.918928",
+ "modified": "2026-12-16 18:22:20.749495",
  "modified_by": "Administrator",
  "module": "PSAK ID",
  "name": "PSAK ID Compliance Deadline",

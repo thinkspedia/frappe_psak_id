@@ -5,9 +5,17 @@ const DEADLINE_METHODS =
 	"frappe_psak_id.psak_id.doctype.psak_id_compliance_deadline.psak_id_compliance_deadline";
 
 frappe.ui.form.on("PSAK ID Compliance Deadline", {
+	// The side panel reads the title only once, and Frappe does not wait for onload to draw it
+	before_load: translate_obligation,
+
 	refresh(frm) {
-		const { holidays_unknown, counts_from_deed, max_extension_months } =
+		const { holidays_unknown, counts_from_deed, max_extension_months, obligation_title } =
 			frm.doc.__onload || {};
+		if (obligation_title) {
+			translate_obligation(frm);
+			frm.refresh_field("obligation");
+			frm.page.set_title(obligation_title);
+		}
 		// Every change goes through a button below
 		frm.disable_save();
 		frm.set_intro("");
@@ -40,6 +48,16 @@ frappe.ui.form.on("PSAK ID Compliance Deadline", {
 		}
 	},
 });
+
+function translate_obligation(frm) {
+	const { obligation_title } = frm.doc.__onload || {};
+	if (!obligation_title) return;
+	frappe.utils.add_link_title(
+		"PSAK ID Compliance Obligation",
+		frm.doc.obligation,
+		obligation_title
+	);
+}
 
 function ask(frm, method, title, fields, action) {
 	const dialog = new frappe.ui.Dialog({
