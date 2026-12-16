@@ -1,6 +1,8 @@
 # Copyright (c) 2026, Thinkspedia and Contributors
 # See license.txt
 
+from unittest.mock import patch
+
 import frappe
 
 from frappe_psak_id.psak_id.fiscal_mapping import (
@@ -177,6 +179,34 @@ class TestPSAKIDFiscalMapping(IntegrationTestCase):
 
 		data = execute({"company": COMPANY, "tax_year": self.year})[1]
 		self.assertEqual({row["account"] for row in data}, {self.cash, self.rent})
+
+	def test_balances_read_the_ledger_once(self):
+		make_journal_entry(COMPANY, "2027-03-31", self.rent, 500, self.cash)
+		with patch.object(frappe.db, "sql", wraps=frappe.db.sql) as sql:
+			self.assertEqual(len(get_balances(COMPANY, self.year)), 2)
+		queries = [str(call.args[0]) for call in sql.call_args_list]
+		reads = [query for query in queries if "tabGL Entry" in query and "SUM(" in query]
+		self.assertEqual(len(reads), 1)
+
+	def test_balances_leave_out_other_finance_books(self):
+		book = (
+			frappe.get_doc({"doctype": "Finance Book", "finance_book_name": "_Test Fiscal Book"})
+			.insert()
+			.name
+		)
+		make_journal_entry(COMPANY, "2027-03-31", self.rent, 500, self.cash)
+		entry = make_journal_entry(COMPANY, "2027-04-30", self.rent, 70, self.cash)
+		frappe.db.set_value("GL Entry", {"voucher_no": entry.name}, "finance_book", book)
+
+		def rent():
+			return {row.account: row.amount for row in get_balances(COMPANY, self.year)}[self.rent]
+
+		self.assertEqual(rent(), 500)
+		# The default book of the company counts, as in ERPNext's reports
+		frappe.db.set_value("Company", COMPANY, "default_finance_book", book)
+		frappe.clear_document_cache("Company", COMPANY)
+		self.addCleanup(frappe.clear_document_cache, "Company", COMPANY)
+		self.assertEqual(rent(), 570)
 
 	def test_only_the_head_can_map(self):
 		suggest_mappings(COMPANY, self.year)

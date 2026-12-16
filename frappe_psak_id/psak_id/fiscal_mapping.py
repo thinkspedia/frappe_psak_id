@@ -6,9 +6,11 @@ before, and only counts once an Accounting Head has confirmed it.
 
 import frappe
 from frappe import _
-from frappe.utils import add_days, flt
+from frappe.query_builder import Case
+from frappe.query_builder.functions import Sum
+from frappe.utils import flt
 
-from frappe_psak_id.psak_id.financial_position import get_account_balances
+from frappe_psak_id.psak_id.financial_position import finance_books
 from frappe_psak_id.psak_id.fiscal_suggestions import (
 	OUTSIDE_FORM,
 	RELATED_CODES,
@@ -16,7 +18,11 @@ from frappe_psak_id.psak_id.fiscal_suggestions import (
 	has_numbered_direct_cost,
 	suggest,
 )
-from frappe_psak_id.psak_id.statement import check_read_access, get_gl_groups
+from frappe_psak_id.psak_id.statement import (
+	PERIOD_CLOSING_VOUCHER,
+	PROFIT_OR_LOSS_ROOT_TYPES,
+	check_read_access,
+)
 
 DOCTYPE = "PSAK ID Fiscal Mapping"
 FISCAL_ACCOUNT = "PSAK ID Fiscal Account"
@@ -175,43 +181,65 @@ def get_balances(company: str, tax_year: str) -> list:
 	"""Accounts with an amount in the tax year: the profit or loss of the year, or a balance at its
 	start or end. ``amount`` is positive for a normal balance of the account's root type."""
 	start, end = frappe.get_cached_value("Fiscal Year", tax_year, ["year_start_date", "year_end_date"])
-	balances = {}
-	for row in get_gl_groups(company, [(start, end)], None, None, True, []):
-		if flt(row.amount, 2):
-			balances[row.account] = frappe._dict(
-				account=row.account, credit=flt(row.amount), opening_credit=0.0
-			)
-	for row in get_account_balances(company, end, closing_from=start):
-		balances[row.account] = frappe._dict(
-			account=row.account, credit=-flt(row.balance), opening_credit=0.0
-		)
-	# Opening inventory is on the form too, so an account that is empty at year end still counts
-	for row in get_account_balances(company, add_days(start, -1)):
-		balance = balances.setdefault(row.account, frappe._dict(account=row.account, credit=0.0))
-		balance.opening_credit = -flt(row.balance)
-
 	accounts = {
 		row.name: row
 		for row in frappe.get_all(
 			"Account",
-			filters={"company": company, "is_group": 0},
+			filters={"company": company},
 			fields=["name", "root_type", "parent_account"],
 		)
 	}
 	result = []
-	for name in sorted(balances):
-		row, account = balances[name], accounts[name]
+	for row in _get_totals(company, start, end):
+		account = accounts.get(row.account)
+		if not account:
+			continue
+		is_profit_or_loss = account.root_type in PROFIT_OR_LOSS_ROOT_TYPES
+		# Opening inventory is on the form too, so an account that is empty at year end still counts
+		opening = 0.0 if is_profit_or_loss else flt(row.opening)
+		credit = flt(row.movement) + opening
+		if not (flt(opening, 2) or flt(credit, 2)):
+			continue
 		sign = -1 if account.root_type in ("Asset", "Expense") else 1
 		result.append(
 			frappe._dict(
-				account=name,
+				account=row.account,
 				root_type=account.root_type,
 				account_group=account.parent_account,
-				amount=flt(sign * row.credit, 2),
-				opening=flt(sign * row.opening_credit, 2),
+				amount=flt(sign * credit, 2),
+				opening=flt(sign * opening, 2),
 			)
 		)
-	return result
+	return sorted(result, key=lambda row: row.account)
+
+
+def _get_totals(company: str, start, end) -> list:
+	"""Credit minus debit of every account before the tax year and in it. The Period Closing Vouchers
+	of the year are left out, those of earlier years moved their profit into equity.
+
+	One pass over the ledger, since each pass takes seconds with many entries.
+	"""
+	gle = frappe.qb.DocType("GL Entry")
+	amount = gle.credit - gle.debit
+	in_year = (gle.posting_date >= start) & (gle.voucher_type != PERIOD_CLOSING_VOUCHER)
+	query = (
+		frappe.qb.from_(gle)
+		.select(
+			gle.account,
+			Sum(Case().when(gle.posting_date < start, amount).else_(0)).as_("opening"),
+			Sum(Case().when(in_year, amount).else_(0)).as_("movement"),
+		)
+		.where(gle.company == company)
+		.where(gle.posting_date <= end)
+		.where(gle.is_cancelled == 0)
+		.where(gle.finance_book.isin(finance_books(company, None)) | gle.finance_book.isnull())
+		.groupby(gle.account)
+	)
+	if frappe.db.db_type == "mariadb" and frappe.db.has_index("tabGL Entry", "company"):
+		# Grouping by account tempts MariaDB to fetch every row through the index on account, which is
+		# many times slower than reading the rows of the company, or the whole table, in order
+		query = query.use_index("company")
+	return query.run(as_dict=True)
 
 
 def _check_create_access(company: str):
