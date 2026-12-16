@@ -210,7 +210,9 @@ function show_checks(frm) {
 		message += part(__("Sent back:"), frm.doc.return_reason);
 		message += part(__("Reason for the Correction"), frm.doc.correction_reason);
 	}
-	frm.dashboard.set_headline_alert(message, color);
+	// Frappe adds to the messages above the form, and draws a new document twice after its first save
+	frm.layout.message.find(".check-results").closest(".form-message").remove();
+	frm.dashboard.set_headline_alert(`<div class="check-results">${message}</div>`, color);
 }
 
 function show_lines(frm) {

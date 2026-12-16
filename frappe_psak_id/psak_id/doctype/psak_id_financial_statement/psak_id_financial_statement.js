@@ -172,7 +172,9 @@ function show_check_results(frm) {
 			escape(frm.doc.return_reason),
 		])}</div>`;
 	}
-	frm.dashboard.set_headline_alert(message, color);
+	// Frappe adds to the messages above the form, and draws a new document twice after its first save
+	frm.layout.message.find(".check-results").closest(".form-message").remove();
+	frm.dashboard.set_headline_alert(`<div class="check-results">${message}</div>`, color);
 }
 
 function recompute(frm) {
