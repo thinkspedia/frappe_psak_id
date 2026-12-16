@@ -12,7 +12,7 @@ Present ERPNext's ledger in the PSAK 118 format, without changing ERPNext's core
 ![Frappe](https://img.shields.io/badge/Frappe-v15%20%7C%20v16-0089FF)
 ![ERPNext](https://img.shields.io/badge/ERPNext-v15%20%7C%20v16-0089FF)
 ![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB)
-![Status](https://img.shields.io/badge/release-1-green)
+![Status](https://img.shields.io/badge/release-2-green)
 
 </div>
 
@@ -26,7 +26,7 @@ PSAK ID adds the PSAK 118 presentation on top of ERPNext's General Ledger. It on
 
 ## Scope
 
-> Release 1 is out as version 1.0.0. Release 2 is complete in development: the statement of financial position, other comprehensive income, the statement of cash flows, the statement of changes in equity and management-defined performance measures. Release 3 is planned.
+> Release 1 is out as version 1.0.0 and release 2 as version 1.24.3: the statement of financial position, other comprehensive income, the statement of cash flows, the statement of changes in equity and management-defined performance measures. Release 3 is planned.
 
 | Release | Scope |
 |---|---|

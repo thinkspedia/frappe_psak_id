@@ -4,6 +4,8 @@ All notable changes to PSAK ID are listed here. The project follows [Semantic Ve
 
 ## [Unreleased]
 
+## [1.24.3] - 2026-12-16
+
 ### Added
 
 - PSAK ID Management Performance Measure: the definition of a management-defined performance measure, such as an adjusted EBITDA, with its labels, the PSAK 118 subtotal it is reconciled to, the adjustments, why it is useful, how it is calculated and the public communications that use it. An adjustment excludes an amount from the base subtotal or includes one it leaves out, taken from a report line, an account or an expense nature, and names its income tax treatment: the statutory rate, a custom rate, or no tax effect with the reason. An Accounting Head prepares the definition and the CFO approves it or returns it with a reason. A definition whose result is a subtotal PSAK 118 already specifies, such as operating profit before depreciation, amortisation and impairment, is refused. Each measure chooses the statements that present it: quarterly and annual by default, monthly when ticked. Revise replaces an approved measure from a later date and keeps the earlier version; Stop Using ends it. A revision, a measure added after the first PSAK 118 year and the end of a measure need the reason and an explanation, and no date may fall inside a final statement.
