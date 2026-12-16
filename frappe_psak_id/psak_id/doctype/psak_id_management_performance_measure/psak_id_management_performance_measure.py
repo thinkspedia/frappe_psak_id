@@ -20,6 +20,7 @@ from frappe.utils import add_years, flt, formatdate, getdate, now
 from frappe_psak_id.psak_id.mapping import final_until
 from frappe_psak_id.psak_id.mpm import (
 	EXCLUDE,
+	SOURCE_FIELDS,
 	STANDARD_SUBTOTALS,
 	SubtotalLines,
 	specified_subtotal,
@@ -31,7 +32,6 @@ APPROVAL_CFO = "Approval CFO"
 CANCELLED = "Cancelled"
 
 CHANGE_ROLES = ("PSAK ID - Accounting - Head", "PSAK ID - CFO")
-SOURCE_FIELDS = {"Report Line": "report_line", "Account": "account", "Expense Nature": "expense_nature"}
 
 
 class PSAKIDManagementPerformanceMeasure(Document):

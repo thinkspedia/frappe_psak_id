@@ -155,7 +155,7 @@ def compute_periods(
 
 
 def _statement(result, groups, lines, ordered_lines, mappings, categories, policy):
-	line_amounts, line_groups, unmapped, conflicts, natures = {}, {}, {}, {}, {}
+	line_amounts, line_groups, unmapped, conflicts, natures, parts = {}, {}, {}, {}, {}, {}
 	ledger_profit_or_loss = 0.0
 	for group in groups:
 		ledger_profit_or_loss += flt(group.amount)
@@ -172,6 +172,8 @@ def _statement(result, groups, lines, ordered_lines, mappings, categories, polic
 		group.line = line.name
 		line_amounts[line.name] = flt(line_amounts.get(line.name)) + flt(group.amount)
 		line_groups.setdefault(line.name, []).append(group)
+		key = (line.name, group.account, mapping.expense_nature)
+		parts[key] = flt(parts.get(key)) + flt(group.amount)
 		if mapping.expense_nature:
 			key = (line.name, mapping.expense_nature)
 			natures[key] = flt(natures.get(key)) + flt(group.amount)
@@ -209,6 +211,12 @@ def _statement(result, groups, lines, ordered_lines, mappings, categories, polic
 		natures=[
 			frappe._dict(report_line=line, expense_nature=nature, amount=amount)
 			for (line, nature), amount in natures.items()
+			if flt(amount, 2)
+		],
+		# What each line consists of, for the adjustments of management-defined performance measures
+		parts=[
+			frappe._dict(report_line=line, account=account, expense_nature=nature, amount=amount)
+			for (line, account, nature), amount in parts.items()
 			if flt(amount, 2)
 		],
 		conflicts=[

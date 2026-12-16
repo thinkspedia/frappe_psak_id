@@ -33,7 +33,9 @@
   "equity_other_threshold",
   "section_audit",
   "audit_required",
-  "audit_criteria"
+  "audit_criteria",
+  "section_income_tax",
+  "statutory_tax_rate"
  ],
  "fields": [
   {
@@ -213,13 +215,25 @@
    "label": "Threshold (Amount)",
    "non_negative": 1,
    "options": "currency"
+  },
+  {
+   "fieldname": "section_income_tax",
+   "fieldtype": "Section Break",
+   "label": "Income Tax"
+  },
+  {
+   "default": "22",
+   "description": "The income tax effect of adjustments to management-defined performance measures uses this rate, unless an adjustment sets its own. Change it when the company is taxed at another rate, such as a qualifying public company.",
+   "fieldname": "statutory_tax_rate",
+   "fieldtype": "Percent",
+   "label": "Statutory Tax Rate"
   }
  ],
  "grid_page_length": 50,
  "index_web_pages_for_search": 1,
  "link_display_mode": "Search",
  "links": [],
- "modified": "2026-11-27 18:32:37.279778",
+ "modified": "2026-12-16 13:22:58.617931",
  "modified_by": "Administrator",
  "module": "PSAK ID",
  "name": "PSAK ID Company Policy",
