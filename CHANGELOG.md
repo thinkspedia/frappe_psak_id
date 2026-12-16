@@ -4,6 +4,8 @@ All notable changes to PSAK ID are listed here. The project follows [Semantic Ve
 
 ## [Unreleased]
 
+## [1.28.2] - 2026-12-16
+
 ### Added
 
 - PSAK ID Compliance Obligation: the reports a company must submit to the tax office, OJK, IDX, its shareholders and the Ministry of Law, each with who it applies to, how its due date is set, what happens on a holiday, when to remind, and the regulation with the day it was last checked. Seven obligations are installed and enabled; reporting through PBPK is installed disabled, since its due date has not been regulated. An Accounting Head can change or add obligations; a standard one can be disabled, not deleted.
