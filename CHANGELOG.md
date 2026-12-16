@@ -14,6 +14,10 @@ All notable changes to PSAK ID are listed here. The project follows [Semantic Ve
 - PSAK ID Company Policy: the adoption date is required only for companies reporting under SAK Indonesia and is empty for the others, which can use the compliance calendar. PSAK 118 statements remain limited to SAK Indonesia.
 - Workspace: the Unmapped Accounts card counts only companies reporting under SAK Indonesia.
 
+### Fixed
+
+- PSAK ID Compliance Obligation: only an Accounting Head can add or change obligations, and no PSAK ID role can delete one. Accounting Staff, CFO and Auditor can read them.
+
 ## [1.24.4] - 2026-12-16
 
 ### Fixed

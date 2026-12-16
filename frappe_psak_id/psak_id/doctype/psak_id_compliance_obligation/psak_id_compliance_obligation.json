@@ -210,7 +210,7 @@
  "index_web_pages_for_search": 1,
  "link_display_mode": "Search",
  "links": [],
- "modified": "2026-12-16 16:39:19.040392",
+ "modified": "2026-12-16 16:55:25.682126",
  "modified_by": "Administrator",
  "module": "PSAK ID",
  "name": "PSAK ID Compliance Obligation",
@@ -231,7 +231,6 @@
   },
   {
    "create": 1,
-   "delete": 1,
    "email": 1,
    "export": 1,
    "print": 1,
@@ -242,40 +241,28 @@
    "write": 1
   },
   {
-   "create": 1,
-   "delete": 1,
    "email": 1,
    "export": 1,
    "print": 1,
    "read": 1,
    "report": 1,
-   "role": "PSAK ID - Accounting - Staff",
-   "share": 1,
-   "write": 1
+   "role": "PSAK ID - Accounting - Staff"
   },
   {
-   "create": 1,
-   "delete": 1,
    "email": 1,
    "export": 1,
    "print": 1,
    "read": 1,
    "report": 1,
-   "role": "PSAK ID - CFO",
-   "share": 1,
-   "write": 1
+   "role": "PSAK ID - CFO"
   },
   {
-   "create": 1,
-   "delete": 1,
    "email": 1,
    "export": 1,
    "print": 1,
    "read": 1,
    "report": 1,
-   "role": "PSAK ID - Auditor",
-   "share": 1,
-   "write": 1
+   "role": "PSAK ID - Auditor"
   }
  ],
  "row_format": "Dynamic",
