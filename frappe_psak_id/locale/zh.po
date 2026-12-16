@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PSAK ID VERSION\n"
 "Report-Msgid-Bugs-To: helpdesk@thinkspedia.com\n"
-"POT-Creation-Date: 2026-12-16 14:02+0000\n"
+"POT-Creation-Date: 2026-12-16 14:46+0000\n"
 "PO-Revision-Date: 2026-11-23 12:08+0000\n"
 "Last-Translator: helpdesk@thinkspedia.com\n"
 "Language: zh\n"
@@ -159,21 +159,30 @@ msgstr ""
 #. Label of the account (Link) field in DocType 'PSAK ID Account Mapping'
 #. Option for the 'Line Type' (Select) field in DocType 'PSAK ID Fiscal
 #. Account'
+#. Label of the account (Link) field in DocType 'PSAK ID Fiscal Mapping'
 #. Option for the 'Source Type' (Select) field in DocType 'PSAK ID MPM
 #. Adjustment'
 #. Label of the account (Link) field in DocType 'PSAK ID MPM Adjustment'
 #. Label of the account (Link) field in DocType 'PSAK ID Non-cash Transaction'
 #: frappe_psak_id/psak_id/doctype/psak_id_account_mapping/psak_id_account_mapping.json:57
 #: frappe_psak_id/psak_id/doctype/psak_id_fiscal_account/psak_id_fiscal_account.json:94
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_mapping/psak_id_fiscal_mapping.json:49
 #: frappe_psak_id/psak_id/doctype/psak_id_mpm_adjustment/psak_id_mpm_adjustment.json:62
 #: frappe_psak_id/psak_id/doctype/psak_id_mpm_adjustment/psak_id_mpm_adjustment.json:81
 #: frappe_psak_id/psak_id/doctype/psak_id_non_cash_transaction/psak_id_non_cash_transaction.json:48
+#: frappe_psak_id/psak_id/report/psak_id_fiscal_mapping_control/psak_id_fiscal_mapping_control.py:48
 msgid "Account"
 msgstr ""
 
 #. Label of the account_code (Data) field in DocType 'PSAK ID Fiscal Account'
 #: frappe_psak_id/psak_id/doctype/psak_id_fiscal_account/psak_id_fiscal_account.json:41
 msgid "Account Code"
+msgstr ""
+
+#. Label of the account_group (Link) field in DocType 'PSAK ID Fiscal Mapping'
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_mapping/psak_id_fiscal_mapping.json:63
+#: frappe_psak_id/psak_id/report/psak_id_fiscal_mapping_control/psak_id_fiscal_mapping_control.py:55
+msgid "Account Group"
 msgstr ""
 
 #. Label of a Sidebar Item
@@ -194,10 +203,17 @@ msgstr ""
 msgid "Account Pattern"
 msgstr ""
 
+#. Label of the account_type (Data) field in DocType 'PSAK ID Fiscal Mapping'
 #. Option for the 'Match On' (Select) field in DocType 'PSAK ID Mapping
 #. Template Row'
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_mapping/psak_id_fiscal_mapping.json:78
 #: frappe_psak_id/psak_id/doctype/psak_id_mapping_template_row/psak_id_mapping_template_row.json:37
 msgid "Account Type"
+msgstr ""
+
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_mapping/psak_id_fiscal_mapping.py:30
+#, python-brace-format
+msgid "Account {0} does not belong to company {1}."
 msgstr ""
 
 #: frappe_psak_id/psak_id/doctype/psak_id_account_mapping/psak_id_account_mapping.py:76
@@ -236,6 +252,7 @@ msgstr ""
 msgid "Add Fallback Mapping"
 msgstr ""
 
+#: frappe_psak_id/psak_id/report/psak_id_fiscal_mapping_control/psak_id_fiscal_mapping_control.js:45
 #: frappe_psak_id/psak_id/report/psak_id_mapping_control/psak_id_mapping_control.js:81
 #: frappe_psak_id/psak_id/report/psak_id_mapping_control/psak_id_mapping_control.js:82
 msgid "Add Mapping"
@@ -352,6 +369,7 @@ msgstr ""
 #: frappe_psak_id/psak_id/doctype/psak_id_statement_equity_line/psak_id_statement_equity_line.json:62
 #: frappe_psak_id/psak_id/doctype/psak_id_statement_mpm_line/psak_id_statement_mpm_line.json:72
 #: frappe_psak_id/psak_id/doctype/psak_id_transition_reconciliation_line/psak_id_transition_reconciliation_line.json:61
+#: frappe_psak_id/psak_id/report/psak_id_fiscal_mapping_control/psak_id_fiscal_mapping_control.py:62
 #: frappe_psak_id/psak_id/report/psak_id_mapping_control/psak_id_mapping_control.py:97
 msgid "Amount"
 msgstr ""
@@ -489,6 +507,12 @@ msgstr ""
 msgid "At {0}"
 msgstr ""
 
+#. Label of the section_attachment (Section Break) field in DocType 'PSAK ID
+#. Fiscal Mapping'
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_mapping/psak_id_fiscal_mapping.json:84
+msgid "Attachment 1"
+msgstr ""
+
 #. Label of the fiscal_sector (Select) field in DocType 'PSAK ID Company
 #. Policy'
 #: frappe_psak_id/psak_id/doctype/psak_id_company_policy/psak_id_company_policy.json:300
@@ -559,6 +583,12 @@ msgstr ""
 #. ID Mapping Template Row'
 #: frappe_psak_id/psak_id/doctype/psak_id_mapping_template_row/psak_id_mapping_template_row.json:92
 msgid "Balance sheet rows: the line of decreases of the account, when they are presented apart."
+msgstr ""
+
+#. Description of the 'Fiscal Account for Related Parties' (Link) field in
+#. DocType 'PSAK ID Fiscal Mapping'
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_mapping/psak_id_fiscal_mapping.json:99
+msgid "Balances of related parties go to this line. Leave it empty when every party of the account belongs on the same line."
 msgstr ""
 
 #. Label of the base_subtotal (Link) field in DocType 'PSAK ID Management
@@ -774,8 +804,17 @@ msgstr ""
 msgid "Choose a subtotal that PSAK 118 specifies as the base, such as gross profit, operating profit or loss, or profit or loss. {0} is not one of them."
 msgstr ""
 
+#: frappe_psak_id/psak_id/fiscal_mapping.py:87
+msgid "Choose another tax year to copy from."
+msgstr ""
+
 #: frappe_psak_id/psak_id/doctype/psak_id_management_performance_measure/psak_id_management_performance_measure.py:92
 msgid "Choose at least one kind of statement that presents this measure."
+msgstr ""
+
+#: frappe_psak_id/psak_id/fiscal_mapping.py:38
+#, python-brace-format
+msgid "Choose the Attachment 1 Sector in the PSAK ID Company Policy of {0} first."
 msgstr ""
 
 #: frappe_psak_id/psak_id/doctype/psak_id_account_mapping/psak_id_account_mapping.py:171
@@ -790,12 +829,21 @@ msgstr ""
 msgid "Choose the accounting dimension of the condition."
 msgstr ""
 
+#: frappe_psak_id/psak_id/report/psak_id_fiscal_mapping_control/psak_id_fiscal_mapping_control.py:22
+msgid "Choose the company and the tax year."
+msgstr ""
+
 #: frappe_psak_id/psak_id/mapping.py:88
 msgid "Choose the date the mappings are valid from."
 msgstr ""
 
 #: frappe_psak_id/psak_id/doctype/psak_id_account_mapping/psak_id_account_mapping.py:217
 msgid "Choose the expense nature. Operating expenses are also disclosed by nature (depreciation, employee benefits, ...)."
+msgstr ""
+
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_mapping/psak_id_fiscal_mapping.py:53
+#, python-brace-format
+msgid "Choose the line of Attachment 1 for {0}."
 msgstr ""
 
 #: frappe_psak_id/psak_id/doctype/psak_id_fiscal_account/psak_id_fiscal_account.py:58
@@ -894,12 +942,15 @@ msgstr ""
 #. Label of the company (Link) field in DocType 'PSAK ID Company Policy'
 #. Label of the company (Link) field in DocType 'PSAK ID Compliance Deadline'
 #. Label of the company (Link) field in DocType 'PSAK ID Financial Statement'
+#. Label of the company (Link) field in DocType 'PSAK ID Fiscal Mapping'
 #. Label of the company (Link) field in DocType 'PSAK ID Management Performance
 #. Measure'
 #: frappe_psak_id/psak_id/doctype/psak_id_account_mapping/psak_id_account_mapping.json:46
 #: frappe_psak_id/psak_id/doctype/psak_id_company_policy/psak_id_company_policy.json:58
 #: frappe_psak_id/psak_id/doctype/psak_id_compliance_deadline/psak_id_compliance_deadline.json:45
 #: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.json:84
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_mapping/psak_id_fiscal_mapping.json:29
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_mapping/psak_id_fiscal_mapping_list.js:42
 #: frappe_psak_id/psak_id/doctype/psak_id_management_performance_measure/psak_id_management_performance_measure.json:54
 #: frappe_psak_id/psak_id/doctype/psak_id_mapping_template/psak_id_mapping_template.js:48
 #: frappe_psak_id/psak_id/report/psak_118_cash_flows/psak_118_cash_flows.js:10
@@ -910,6 +961,7 @@ msgstr ""
 #: frappe_psak_id/psak_id/report/psak_118_financial_position/psak_118_financial_position.py:54
 #: frappe_psak_id/psak_id/report/psak_118_profit_or_loss/psak_118_profit_or_loss.js:10
 #: frappe_psak_id/psak_id/report/psak_118_profit_or_loss/psak_118_profit_or_loss.py:69
+#: frappe_psak_id/psak_id/report/psak_id_fiscal_mapping_control/psak_id_fiscal_mapping_control.js:8
 #: frappe_psak_id/psak_id/report/psak_id_mapping_control/psak_id_mapping_control.js:11
 #: frappe_psak_id/psak_id/report/psak_id_mapping_control/psak_id_mapping_control.py:76
 msgid "Company"
@@ -1056,8 +1108,35 @@ msgstr ""
 msgid "Condition Value"
 msgstr ""
 
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_mapping/psak_id_fiscal_mapping.js:24
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_mapping/psak_id_fiscal_mapping_list.js:30
+msgid "Confirm"
+msgstr ""
+
+#: frappe_psak_id/psak_id/report/psak_id_fiscal_mapping_control/psak_id_fiscal_mapping_control.py:99
+msgid "Confirm the suggested line or choose another one."
+msgstr ""
+
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_mapping/psak_id_fiscal_mapping_list.js:21
+msgid "Confirmed"
+msgstr ""
+
 #: frappe_psak_id/psak_id/report/psak_id_mapping_control/psak_id_mapping_control.py:137
 msgid "Conflicting mappings"
+msgstr ""
+
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_mapping/psak_id_fiscal_mapping_list.js:104
+msgid "Copy"
+msgstr ""
+
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_mapping/psak_id_fiscal_mapping_list.js:27
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_mapping/psak_id_fiscal_mapping_list.js:104
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_mapping/psak_id_fiscal_mapping_list.js:112
+msgid "Copy from Another Year"
+msgstr ""
+
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_mapping/psak_id_fiscal_mapping_list.js:99
+msgid "Copy from Tax Year"
 msgstr ""
 
 #. Label of the section_fiscal (Section Break) field in DocType 'PSAK ID
@@ -1427,6 +1506,10 @@ msgstr ""
 msgid "Estimated"
 msgstr ""
 
+#: frappe_psak_id/psak_id/report/psak_id_fiscal_mapping_control/psak_id_fiscal_mapping_control.py:40
+msgid "Every account with a balance has a confirmed line of Attachment 1."
+msgstr ""
+
 #. Description of the 'Expense Nature' (Select) field in DocType 'PSAK ID MPM
 #. Adjustment'
 #: frappe_psak_id/psak_id/doctype/psak_id_mpm_adjustment/psak_id_mpm_adjustment.json:87
@@ -1639,6 +1722,19 @@ msgstr ""
 msgid "First day PSAK 118 applies. Statements in that year show the prior year restated for comparison."
 msgstr ""
 
+#. Label of the fiscal_account (Link) field in DocType 'PSAK ID Fiscal Mapping'
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_mapping/psak_id_fiscal_mapping.json:93
+#: frappe_psak_id/psak_id/report/psak_id_fiscal_mapping_control/psak_id_fiscal_mapping_control.py:70
+msgid "Fiscal Account"
+msgstr ""
+
+#. Label of the related_fiscal_account (Link) field in DocType 'PSAK ID Fiscal
+#. Mapping'
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_mapping/psak_id_fiscal_mapping.json:102
+msgid "Fiscal Account for Related Parties"
+msgstr ""
+
+#: frappe_psak_id/psak_id/report/psak_id_fiscal_mapping_control/psak_id_fiscal_mapping_control.py:78
 #: frappe_psak_id/psak_id/report/psak_id_mapping_control/psak_id_mapping_control.py:103
 msgid "Fix"
 msgstr ""
@@ -1982,6 +2078,10 @@ msgstr ""
 msgid "Is Group"
 msgstr ""
 
+#: frappe_psak_id/psak_id/report/psak_id_fiscal_mapping_control/psak_id_fiscal_mapping_control.py:67
+msgid "Issue"
+msgstr ""
+
 #: frappe_psak_id/psak_id/report/psak_id_mapping_control/psak_id_mapping_control.py:182
 #, python-brace-format
 msgid "Its Equity Component {0} is not an enabled equity line of the statement of financial position, so it is left out of the statement of changes in equity. Set another Equity Component in its mapping."
@@ -1989,6 +2089,10 @@ msgstr ""
 
 #: frappe_psak_id/psak_id/report/psak_id_mapping_control/psak_id_mapping_control.py:164
 msgid "Its cash effect in the period is left out of the statement of cash flows. Set the Cash Flow Line of its mapping."
+msgstr ""
+
+#: frappe_psak_id/psak_id/report/psak_id_fiscal_mapping_control/psak_id_fiscal_mapping_control.py:96
+msgid "Its line belongs to the form of another sector. Choose a line of the company's sector."
 msgstr ""
 
 #. Label of the label_en (Data) field in DocType 'PSAK ID Expense Nature Line'
@@ -2271,6 +2375,10 @@ msgstr ""
 msgid "Map accounts to an operating, investing or financing line of the {0}; {1} is not one."
 msgstr ""
 
+#: frappe_psak_id/psak_id/report/psak_id_fiscal_mapping_control/psak_id_fiscal_mapping_control.py:94
+msgid "Map it to a line of Attachment 1."
+msgstr ""
+
 #: frappe_psak_id/psak_id/report/psak_id_mapping_control/psak_id_mapping_control.py:134
 msgid "Mapped to a disabled line"
 msgstr ""
@@ -2457,6 +2565,10 @@ msgstr ""
 msgid "No matching condition"
 msgstr ""
 
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_mapping/psak_id_fiscal_mapping_list.js:87
+msgid "No suggestion for these accounts. Map them by hand:"
+msgstr ""
+
 #. Label of the section_non_cash (Section Break) field in DocType 'PSAK ID
 #. Financial Statement'
 #. Label of the non_cash_transactions (Table) field in DocType 'PSAK ID
@@ -2496,8 +2608,17 @@ msgstr ""
 msgid "Not Used From"
 msgstr ""
 
+#: frappe_psak_id/psak_id/report/psak_id_fiscal_mapping_control/psak_id_fiscal_mapping_control.py:87
+msgid "Not confirmed"
+msgstr ""
+
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_mapping/psak_id_fiscal_mapping_list.js:117
+msgid "Not copied, because they are mapped to the form of another sector:"
+msgstr ""
+
 #: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:574
 #: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:575
+#: frappe_psak_id/psak_id/report/psak_id_fiscal_mapping_control/psak_id_fiscal_mapping_control.py:87
 msgid "Not mapped"
 msgstr ""
 
@@ -2636,10 +2757,25 @@ msgstr ""
 msgid "Only assets and liabilities are split into {0} in the subtotal formula. Found: {1}"
 msgstr ""
 
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_mapping/psak_id_fiscal_mapping.py:42
+#, python-brace-format
+msgid "Only corporate income tax can be left outside Attachment 1, and {0} is neither an expense nor an equity account."
+msgstr ""
+
 #. Description of the 'Enabled' (Check) field in DocType 'PSAK ID Compliance
 #. Obligation'
 #: frappe_psak_id/psak_id/doctype/psak_id_compliance_obligation/psak_id_compliance_obligation.json:68
 msgid "Only enabled obligations are part of the compliance calendar."
+msgstr ""
+
+#. Description of the 'Outside Attachment 1' (Check) field in DocType 'PSAK ID
+#. Fiscal Mapping'
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_mapping/psak_id_fiscal_mapping.json:112
+msgid "Only for corporate income tax: Attachment 1 stops at profit before tax and has no line for it."
+msgstr ""
+
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_mapping/psak_id_fiscal_mapping.py:68
+msgid "Only receivable and payable accounts can be split by related party."
 msgstr ""
 
 #. Option for the 'Status' (Select) field in DocType 'PSAK ID Compliance
@@ -2682,6 +2818,7 @@ msgstr ""
 msgid "Open Mapping Control"
 msgstr ""
 
+#: frappe_psak_id/psak_id/report/psak_id_fiscal_mapping_control/psak_id_fiscal_mapping_control.js:25
 #: frappe_psak_id/psak_id/report/psak_id_mapping_control/psak_id_mapping_control.js:84
 #: frappe_psak_id/psak_id/report/psak_id_mapping_control/psak_id_mapping_control.js:85
 #: frappe_psak_id/psak_id/report/psak_id_mapping_control/psak_id_mapping_control.js:86
@@ -2821,6 +2958,16 @@ msgstr ""
 msgid "Other changes in equity of a component above the threshold are a warning in Mapping Control and must be explained in a quarterly or yearly package. Leave it empty to warn about every amount."
 msgstr ""
 
+#: frappe_psak_id/psak_id/report/psak_id_fiscal_mapping_control/psak_id_fiscal_mapping_control.py:87
+msgid "Other sector"
+msgstr ""
+
+#. Label of the outside_form (Check) field in DocType 'PSAK ID Fiscal Mapping'
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_mapping/psak_id_fiscal_mapping.json:115
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_mapping/psak_id_fiscal_mapping_list.js:20
+msgid "Outside Attachment 1"
+msgstr ""
+
 #. Option for the 'Status' (Select) field in DocType 'PSAK ID Compliance
 #. Deadline'
 #. Option for the 'Last Reminder' (Select) field in DocType 'PSAK ID Compliance
@@ -2915,6 +3062,7 @@ msgstr ""
 #: frappe_psak_id/psak_id/doctype/psak_id_compliance_obligation/psak_id_compliance_obligation.json:248
 #: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.json:519
 #: frappe_psak_id/psak_id/doctype/psak_id_fiscal_account/psak_id_fiscal_account.json:157
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_mapping/psak_id_fiscal_mapping.json:159
 #: frappe_psak_id/psak_id/doctype/psak_id_management_performance_measure/psak_id_management_performance_measure.json:330
 #: frappe_psak_id/psak_id/doctype/psak_id_mapping_template/psak_id_mapping_template.json:92
 #: frappe_psak_id/psak_id/doctype/psak_id_report_line/psak_id_report_line.json:258
@@ -2928,6 +3076,7 @@ msgstr ""
 #: frappe_psak_id/psak_id/doctype/psak_id_compliance_obligation/psak_id_compliance_obligation.json:258
 #: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.json:530
 #: frappe_psak_id/psak_id/doctype/psak_id_fiscal_account/psak_id_fiscal_account.json:167
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_mapping/psak_id_fiscal_mapping.json:169
 #: frappe_psak_id/psak_id/doctype/psak_id_management_performance_measure/psak_id_management_performance_measure.json:351
 #: frappe_psak_id/psak_id/doctype/psak_id_mapping_template/psak_id_mapping_template.json:102
 #: frappe_psak_id/psak_id/doctype/psak_id_report_line/psak_id_report_line.json:268
@@ -2941,6 +3090,7 @@ msgstr ""
 #: frappe_psak_id/psak_id/doctype/psak_id_compliance_obligation/psak_id_compliance_obligation.json:274
 #: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.json:551
 #: frappe_psak_id/psak_id/doctype/psak_id_fiscal_account/psak_id_fiscal_account.json:183
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_mapping/psak_id_fiscal_mapping.json:185
 #: frappe_psak_id/psak_id/doctype/psak_id_management_performance_measure/psak_id_management_performance_measure.json:359
 #: frappe_psak_id/psak_id/doctype/psak_id_mapping_template/psak_id_mapping_template.json:118
 #: frappe_psak_id/psak_id/doctype/psak_id_report_line/psak_id_report_line.json:284
@@ -2954,6 +3104,7 @@ msgstr ""
 #: frappe_psak_id/psak_id/doctype/psak_id_compliance_obligation/psak_id_compliance_obligation.json:266
 #: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.json:540
 #: frappe_psak_id/psak_id/doctype/psak_id_fiscal_account/psak_id_fiscal_account.json:175
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_mapping/psak_id_fiscal_mapping.json:177
 #: frappe_psak_id/psak_id/doctype/psak_id_management_performance_measure/psak_id_management_performance_measure.json:340
 #: frappe_psak_id/psak_id/doctype/psak_id_mapping_template/psak_id_mapping_template.json:110
 #: frappe_psak_id/psak_id/doctype/psak_id_report_line/psak_id_report_line.json:276
@@ -2998,6 +3149,16 @@ msgstr ""
 #. Name of a DocType
 #: frappe_psak_id/psak_id/doctype/psak_id_fiscal_account/psak_id_fiscal_account.json:134
 msgid "PSAK ID Fiscal Account"
+msgstr ""
+
+#. Name of a DocType
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_mapping/psak_id_fiscal_mapping.json:135
+msgid "PSAK ID Fiscal Mapping"
+msgstr ""
+
+#. Name of a report
+#: frappe_psak_id/psak_id/report/psak_id_fiscal_mapping_control/psak_id_fiscal_mapping_control.json:22
+msgid "PSAK ID Fiscal Mapping Control"
 msgstr ""
 
 #. Name of a DocType
@@ -3566,7 +3727,9 @@ msgid "Right"
 msgstr ""
 
 #. Label of the root_type (Data) field in DocType 'PSAK ID Account Mapping'
+#. Label of the root_type (Data) field in DocType 'PSAK ID Fiscal Mapping'
 #: frappe_psak_id/psak_id/doctype/psak_id_account_mapping/psak_id_account_mapping.json:65
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_mapping/psak_id_fiscal_mapping.json:71
 msgid "Root Type"
 msgstr ""
 
@@ -4046,6 +4209,36 @@ msgstr ""
 msgid "Subtotal: account codes of the same sector, each starting with + or -, for example +4002 +4003. Derived: OPENING or CLOSING and the code of a financial position line, for example OPENING:1401."
 msgstr ""
 
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_mapping/psak_id_fiscal_mapping_list.js:71
+msgid "Suggest"
+msgstr ""
+
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_mapping/psak_id_fiscal_mapping_list.js:26
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_mapping/psak_id_fiscal_mapping_list.js:71
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_mapping/psak_id_fiscal_mapping_list.js:80
+msgid "Suggest Mappings"
+msgstr ""
+
+#. Label of the suggested (Check) field in DocType 'PSAK ID Fiscal Mapping'
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_mapping/psak_id_fiscal_mapping.json:123
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_mapping/psak_id_fiscal_mapping_list.js:19
+msgid "Suggested"
+msgstr ""
+
+#: frappe_psak_id/psak_id/report/psak_id_fiscal_mapping_control/psak_id_fiscal_mapping_control.py:98
+msgid "Suggested as corporate income tax, outside Attachment 1. Confirm it or choose a line."
+msgstr ""
+
+#. Description of the 'Suggested' (Check) field in DocType 'PSAK ID Fiscal
+#. Mapping'
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_mapping/psak_id_fiscal_mapping.json:119
+msgid "Suggested by PSAK ID and waiting for confirmation. Changing the line also confirms it."
+msgstr ""
+
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_mapping/psak_id_fiscal_mapping_list.js:76
+msgid "Suggesting mappings..."
+msgstr ""
+
 #. Option for the 'Party Type' (Select) field in DocType 'PSAK ID Related
 #. Party'
 #: frappe_psak_id/psak_id/doctype/psak_id_related_party/psak_id_related_party.json:20
@@ -4059,6 +4252,7 @@ msgstr ""
 #: frappe_psak_id/psak_id/doctype/psak_id_compliance_obligation/psak_id_compliance_obligation.json:237
 #: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.json:508
 #: frappe_psak_id/psak_id/doctype/psak_id_fiscal_account/psak_id_fiscal_account.json:146
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_mapping/psak_id_fiscal_mapping.json:147
 #: frappe_psak_id/psak_id/doctype/psak_id_management_performance_measure/psak_id_management_performance_measure.json:318
 #: frappe_psak_id/psak_id/doctype/psak_id_mapping_template/psak_id_mapping_template.json:80
 #: frappe_psak_id/psak_id/doctype/psak_id_report_line/psak_id_report_line.json:246
@@ -4091,6 +4285,13 @@ msgstr ""
 #. Adjustment'
 #: frappe_psak_id/psak_id/doctype/psak_id_mpm_adjustment/psak_id_mpm_adjustment.json:106
 msgid "Tax Treatment"
+msgstr ""
+
+#. Label of the tax_year (Link) field in DocType 'PSAK ID Fiscal Mapping'
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_mapping/psak_id_fiscal_mapping.json:39
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_mapping/psak_id_fiscal_mapping_list.js:50
+#: frappe_psak_id/psak_id/report/psak_id_fiscal_mapping_control/psak_id_fiscal_mapping_control.js:16
+msgid "Tax Year"
 msgstr ""
 
 #: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.js:99
@@ -4284,6 +4485,16 @@ msgstr ""
 msgid "The ledger or a performance measure changed after the statement was reviewed ({0}). Send it back to Draft, where it is recomputed on the next review."
 msgstr ""
 
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_mapping/psak_id_fiscal_mapping.py:73
+msgid "The line for related parties must have the same nature as the fiscal account."
+msgstr ""
+
+#. Description of the 'Fiscal Account' (Link) field in DocType 'PSAK ID Fiscal
+#. Mapping'
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_mapping/psak_id_fiscal_mapping.json:88
+msgid "The line of Attachment 1 (Lampiran 1) this account is reported on."
+msgstr ""
+
 #. Description of the 'Valid From' (Date) field in DocType 'PSAK ID Account
 #. Mapping'
 #: frappe_psak_id/psak_id/doctype/psak_id_account_mapping/psak_id_account_mapping.json:91
@@ -4454,6 +4665,10 @@ msgstr ""
 #: frappe_psak_id/psak_id/mpm.py:147
 #, python-brace-format
 msgid "This definition results in {0}, a subtotal PSAK 118 specifies. Such a subtotal is not a management-defined performance measure and needs no reconciliation."
+msgstr ""
+
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_mapping/psak_id_fiscal_mapping.js:23
+msgid "This is a suggestion. Confirm it, or choose another line."
 msgstr ""
 
 #: frappe_psak_id/psak_id/doctype/psak_id_compliance_deadline/psak_id_compliance_deadline.py:90
@@ -4715,6 +4930,7 @@ msgstr ""
 msgid "What Changed and Its Effects"
 msgstr ""
 
+#: frappe_psak_id/psak_id/report/psak_id_fiscal_mapping_control/psak_id_fiscal_mapping_control.py:75
 #: frappe_psak_id/psak_id/report/psak_id_mapping_control/psak_id_mapping_control.py:102
 msgid "What To Do"
 msgstr ""
@@ -4982,11 +5198,21 @@ msgstr ""
 msgid "{0} is a group account. Map the accounts under it instead."
 msgstr ""
 
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_mapping/psak_id_fiscal_mapping.py:32
+#, python-brace-format
+msgid "{0} is a group. Map the accounts below it."
+msgstr ""
+
 #: frappe_psak_id/psak_id/doctype/psak_id_fiscal_account/psak_id_fiscal_account.py:96
 #: frappe_psak_id/psak_id/doctype/psak_id_report_line/psak_id_report_line.py:87
 #: frappe_psak_id/psak_id/doctype/psak_id_report_line/psak_id_report_line.py:156
 #, python-brace-format
 msgid "{0} is a heading and has no amount to add."
+msgstr ""
+
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_mapping/psak_id_fiscal_mapping.py:59
+#, python-brace-format
+msgid "{0} is a {1} account and cannot be reported on {2}, a {3} line."
 msgstr ""
 
 #: frappe_psak_id/psak_id/doctype/psak_id_account_mapping/psak_id_account_mapping.py:116
@@ -4999,9 +5225,19 @@ msgstr ""
 msgid "{0} is a {1} account. Map it to a financial position line of category {1}."
 msgstr ""
 
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_mapping/psak_id_fiscal_mapping.py:93
+#, python-brace-format
+msgid "{0} is already mapped for tax year {1}, in {2}."
+msgstr ""
+
 #: frappe_psak_id/psak_id/doctype/psak_id_account_mapping/psak_id_account_mapping.py:94
 #, python-brace-format
 msgid "{0} is an income or expense account. Map it to a profit or loss line."
+msgstr ""
+
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_mapping/psak_id_fiscal_mapping.py:85
+#, python-brace-format
+msgid "{0} is calculated or a heading, so no account can be mapped to it."
 msgstr ""
 
 #: frappe_psak_id/psak_id/mpm.py:125
@@ -5032,6 +5268,11 @@ msgstr ""
 #: frappe_psak_id/psak_id/doctype/psak_id_report_line/psak_id_report_line.py:136
 #, python-brace-format
 msgid "{0} is not a category of the {1} statement."
+msgstr ""
+
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_mapping/psak_id_fiscal_mapping.py:82
+#, python-brace-format
+msgid "{0} is not a line of sector {1}, the sector of {2}."
 msgstr ""
 
 #: frappe_psak_id/psak_id/doctype/psak_id_fiscal_account/psak_id_fiscal_account.py:79
@@ -5085,9 +5326,24 @@ msgstr ""
 msgid "{0} mappings completed with a cash flow line."
 msgstr ""
 
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_mapping/psak_id_fiscal_mapping_list.js:138
+#, python-brace-format
+msgid "{0} mappings confirmed."
+msgstr ""
+
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_mapping/psak_id_fiscal_mapping_list.js:115
+#, python-brace-format
+msgid "{0} mappings copied."
+msgstr ""
+
 #: frappe_psak_id/psak_id/doctype/psak_id_mapping_template/psak_id_mapping_template.js:119
 #, python-brace-format
 msgid "{0} mappings created, {1} accounts skipped (already mapped), {2} not matched."
+msgstr ""
+
+#: frappe_psak_id/psak_id/doctype/psak_id_fiscal_mapping/psak_id_fiscal_mapping_list.js:83
+#, python-brace-format
+msgid "{0} mappings suggested. Check them, then confirm them."
 msgstr ""
 
 #: frappe_psak_id/psak_id/doctype/psak_id_compliance_deadline/psak_id_compliance_deadline.py:231
