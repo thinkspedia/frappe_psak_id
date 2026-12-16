@@ -6,6 +6,8 @@ All notable changes to PSAK ID are listed here. The project follows [Semantic Ve
 
 ### Added
 
+- PSAK ID Fiscal Mapping: the line of Attachment 1 for every account of a company, per tax year. **Suggest Mappings** proposes a line from the account name, its groups, its type and the expense nature of its PSAK 118 mapping; a suggestion only counts after an Accounting Head confirms it, and accounts with an unclear name are left for the Head to decide. Mappings can be copied from another year. Corporate income tax can be left outside Attachment 1, and receivables and payables can name a second line for related parties.
+- PSAK ID Fiscal Mapping Control: the accounts with a balance in the tax year that are not mapped, not confirmed, or mapped to the form of another sector.
 - PSAK ID Fiscal Account: the lines of Attachment 1 (Lampiran 1) of the annual corporate income tax return, the first step of the fiscal reconciliation. The forms of the general (1A), manufacturing (1B), trading (1C), services (1D) and property (1H) sectors are installed with the codes, names, order and subtotals of PER-11/PJ/2025. An Accounting Head can correct a line when the form in Coretax differs; a standard line cannot be deleted.
 - PSAK ID Company Policy: the Corporate Income Tax Return section, with the sector of Attachment 1 and the parties that have a special relationship with the company under tax law.
 

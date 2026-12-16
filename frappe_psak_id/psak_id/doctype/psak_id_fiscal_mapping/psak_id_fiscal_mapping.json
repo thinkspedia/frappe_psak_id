@@ -1,0 +1,196 @@
+{
+ "actions": [],
+ "allow_bulk_edit": 1,
+ "autoname": "PSAK-FM-.#####",
+ "creation": "2026-12-16 20:08:57.073850",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "company",
+  "tax_year",
+  "account",
+  "column_break_account",
+  "account_group",
+  "root_type",
+  "account_type",
+  "section_attachment",
+  "fiscal_account",
+  "related_fiscal_account",
+  "column_break_attachment",
+  "outside_form",
+  "suggested"
+ ],
+ "fields": [
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "Company",
+   "options": "Company",
+   "reqd": 1,
+   "set_only_once": 1
+  },
+  {
+   "fieldname": "tax_year",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Tax Year",
+   "options": "Fiscal Year",
+   "reqd": 1,
+   "set_only_once": 1
+  },
+  {
+   "fieldname": "account",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Account",
+   "options": "Account",
+   "reqd": 1,
+   "set_only_once": 1
+  },
+  {
+   "fieldname": "column_break_account",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fetch_from": "account.parent_account",
+   "fieldname": "account_group",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Account Group",
+   "options": "Account",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "account.root_type",
+   "fieldname": "root_type",
+   "fieldtype": "Data",
+   "label": "Root Type",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "account.account_type",
+   "fieldname": "account_type",
+   "fieldtype": "Data",
+   "label": "Account Type",
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_attachment",
+   "fieldtype": "Section Break",
+   "label": "Attachment 1"
+  },
+  {
+   "depends_on": "eval:!doc.outside_form",
+   "description": "The line of Attachment 1 (Lampiran 1) this account is reported on.",
+   "fieldname": "fiscal_account",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Fiscal Account",
+   "mandatory_depends_on": "eval:!doc.outside_form",
+   "options": "PSAK ID Fiscal Account"
+  },
+  {
+   "depends_on": "eval:!doc.outside_form && ['Receivable','Payable'].includes(doc.account_type)",
+   "description": "Balances of related parties go to this line. Leave it empty when every party of the account belongs on the same line.",
+   "fieldname": "related_fiscal_account",
+   "fieldtype": "Link",
+   "label": "Fiscal Account for Related Parties",
+   "options": "PSAK ID Fiscal Account"
+  },
+  {
+   "fieldname": "column_break_attachment",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "0",
+   "depends_on": "eval:['Expense','Equity'].includes(doc.root_type)",
+   "description": "Only for corporate income tax: Attachment 1 stops at profit before tax and has no line for it.",
+   "fieldname": "outside_form",
+   "fieldtype": "Check",
+   "label": "Outside Attachment 1"
+  },
+  {
+   "default": "0",
+   "description": "Suggested by PSAK ID and waiting for confirmation. Changing the line also confirms it.",
+   "fieldname": "suggested",
+   "fieldtype": "Check",
+   "in_standard_filter": 1,
+   "label": "Suggested",
+   "no_copy": 1,
+   "read_only": 1
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "link_display_mode": "Search",
+ "links": [],
+ "modified": "2026-12-16 20:08:57.073850",
+ "modified_by": "Administrator",
+ "module": "PSAK ID",
+ "name": "PSAK ID Fiscal Mapping",
+ "naming_rule": "Expression",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "PSAK ID - Accounting - Head",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "PSAK ID - Accounting - Staff"
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "PSAK ID - CFO"
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "PSAK ID - Auditor"
+  }
+ ],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "search_fields": "account,fiscal_account",
+ "sort_field": "account",
+ "sort_order": "ASC",
+ "states": [],
+ "title_field": "account",
+ "track_changes": 1
+}
