@@ -125,7 +125,7 @@
    "hidden": 0,
    "is_query_report": 0,
    "label": "Settings",
-   "link_count": 2,
+   "link_count": 3,
    "link_type": "DocType",
    "onboard": 0,
    "type": "Card Break"
@@ -143,6 +143,16 @@
   {
    "hidden": 0,
    "is_query_report": 0,
+   "label": "Performance Measures",
+   "link_count": 0,
+   "link_to": "PSAK ID Management Performance Measure",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
    "label": "Change History",
    "link_count": 0,
    "link_to": "Version",
@@ -151,7 +161,7 @@
    "type": "Link"
   }
  ],
- "modified": "2026-12-15 10:12:05.810671",
+ "modified": "2026-12-16 14:37:57.411620",
  "modified_by": "Administrator",
  "module": "PSAK ID",
  "name": "PSAK 118",

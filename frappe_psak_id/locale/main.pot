@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PSAK ID VERSION\n"
 "Report-Msgid-Bugs-To: helpdesk@thinkspedia.com\n"
-"POT-Creation-Date: 2026-12-16 08:58+0000\n"
-"PO-Revision-Date: 2026-12-16 08:58+0000\n"
+"POT-Creation-Date: 2026-12-16 09:09+0000\n"
+"PO-Revision-Date: 2026-12-16 09:09+0000\n"
 "Last-Translator: helpdesk@thinkspedia.com\n"
 "Language-Team: helpdesk@thinkspedia.com\n"
 "MIME-Version: 1.0\n"
@@ -302,6 +302,21 @@ msgstr ""
 msgid "Approval"
 msgstr ""
 
+#. State of the workflow PSAK ID Financial Statement
+#: frappe_psak_id/fixtures/workflow.json:50
+msgid "Approval CFO"
+msgstr ""
+
+#. Action of the workflow PSAK ID Financial Statement
+#: frappe_psak_id/fixtures/workflow.json:166
+msgid "Approve"
+msgstr ""
+
+#. State of the workflow PSAK ID Management Performance Measure
+#: frappe_psak_id/fixtures/workflow.json:240
+msgid "Approved"
+msgstr ""
+
 #. Label of the approved_by (Link) field in DocType 'PSAK ID Financial
 #. Statement'
 #. Label of the approved_by (Link) field in DocType 'PSAK ID Management
@@ -364,12 +379,12 @@ msgid "Audit Required"
 msgstr ""
 
 #. Label of a number card in the PSAK 118 Workspace
-#: frappe_psak_id/psak_id/workspace/psak_118/psak_118.json:164
+#: frappe_psak_id/psak_id/workspace/psak_118/psak_118.json:174
 msgid "Awaiting CFO Approval"
 msgstr ""
 
 #. Label of a number card in the PSAK 118 Workspace
-#: frappe_psak_id/psak_id/workspace/psak_118/psak_118.json:160
+#: frappe_psak_id/psak_id/workspace/psak_118/psak_118.json:170
 msgid "Awaiting Review"
 msgstr ""
 
@@ -422,6 +437,11 @@ msgstr ""
 #. Company Policy'
 #: frappe_psak_id/psak_id/doctype/psak_id_company_policy/psak_id_company_policy.json:135
 msgid "By Nature"
+msgstr ""
+
+#. State of the workflow PSAK ID Financial Statement
+#: frappe_psak_id/fixtures/workflow.json:92
+msgid "Cancelled"
 msgstr ""
 
 #. Label of the cash_difference (Currency) field in DocType 'PSAK ID Financial
@@ -499,8 +519,8 @@ msgstr ""
 
 #. Label of a Sidebar Item
 #. Label of a Link in the PSAK 118 Workspace
-#: frappe_psak_id/psak_id/sidebar/psak_118/psak_118.json:271
-#: frappe_psak_id/psak_id/workspace/psak_118/psak_118.json:146
+#: frappe_psak_id/psak_id/sidebar/psak_118/psak_118.json:289
+#: frappe_psak_id/psak_id/workspace/psak_118/psak_118.json:156
 msgid "Change History"
 msgstr ""
 
@@ -899,13 +919,18 @@ msgstr ""
 msgid "Download"
 msgstr ""
 
+#. State of the workflow PSAK ID Financial Statement
+#: frappe_psak_id/fixtures/workflow.json:22
+msgid "Draft"
+msgstr ""
+
 #. Label of a shortcut in the PSAK 118 Workspace
-#: frappe_psak_id/psak_id/workspace/psak_118/psak_118.json:213
+#: frappe_psak_id/psak_id/workspace/psak_118/psak_118.json:223
 msgid "ERPNext Balance Sheet"
 msgstr ""
 
 #. Label of a shortcut in the PSAK 118 Workspace
-#: frappe_psak_id/psak_id/workspace/psak_118/psak_118.json:205
+#: frappe_psak_id/psak_id/workspace/psak_118/psak_118.json:215
 msgid "ERPNext Profit and Loss"
 msgstr ""
 
@@ -1053,6 +1078,11 @@ msgstr ""
 msgid "Explanation"
 msgstr ""
 
+#. State of the workflow PSAK ID Financial Statement
+#: frappe_psak_id/fixtures/workflow.json:64
+msgid "Final"
+msgstr ""
+
 #. Label of the is_final_tax (Check) field in DocType 'PSAK ID Account Mapping'
 #. Label of the is_final_tax (Check) field in DocType 'PSAK ID Mapping Template
 #. Row'
@@ -1065,7 +1095,7 @@ msgid "Final Tax"
 msgstr ""
 
 #. Label of a number card in the PSAK 118 Workspace
-#: frappe_psak_id/psak_id/workspace/psak_118/psak_118.json:172
+#: frappe_psak_id/psak_id/workspace/psak_118/psak_118.json:182
 msgid "Final This Year"
 msgstr ""
 
@@ -1450,7 +1480,7 @@ msgid "Labels"
 msgstr ""
 
 #. Label of a quick_list in the PSAK 118 Workspace
-#: frappe_psak_id/psak_id/workspace/psak_118/psak_118.json:181
+#: frappe_psak_id/psak_id/workspace/psak_118/psak_118.json:191
 msgid "Latest Financial Statements"
 msgstr ""
 
@@ -1695,7 +1725,7 @@ msgid "Net Profit in ERPNext Profit and Loss"
 msgstr ""
 
 #. Label of a shortcut in the PSAK 118 Workspace
-#: frappe_psak_id/psak_id/workspace/psak_118/psak_118.json:190
+#: frappe_psak_id/psak_id/workspace/psak_118/psak_118.json:200
 msgid "New Financial Statement"
 msgstr ""
 
@@ -2035,7 +2065,7 @@ msgstr ""
 
 #. Title of a Sidebar
 #. Name of a Workspace
-#: frappe_psak_id/psak_id/sidebar/psak_118/psak_118.json:287
+#: frappe_psak_id/psak_id/sidebar/psak_118/psak_118.json:305
 #: frappe_psak_id/psak_id/workspace/psak_118/psak_118.json:13
 msgid "PSAK 118"
 msgstr ""
@@ -2244,6 +2274,13 @@ msgstr ""
 #. Statement'
 #: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.json:461
 msgid "Performance Measure Warnings"
+msgstr ""
+
+#. Label of a Sidebar Item
+#. Label of a Link in the PSAK 118 Workspace
+#: frappe_psak_id/psak_id/sidebar/psak_118/psak_118.json:270
+#: frappe_psak_id/psak_id/workspace/psak_118/psak_118.json:146
+msgid "Performance Measures"
 msgstr ""
 
 #: frappe_psak_id/psak_id/report/psak_id_mapping_control/psak_id_mapping_control.py:92
@@ -2469,6 +2506,11 @@ msgstr ""
 msgid "Reopen {0}"
 msgstr ""
 
+#. State of the workflow PSAK ID Financial Statement
+#: frappe_psak_id/fixtures/workflow.json:78
+msgid "Reopened"
+msgstr ""
+
 #. Label of the reopened_by (Link) field in DocType 'PSAK ID Financial
 #. Statement'
 #: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.json:305
@@ -2591,9 +2633,16 @@ msgstr ""
 msgid "Return Reason"
 msgstr ""
 
+#. Action of the workflow PSAK ID Financial Statement
+#: frappe_psak_id/fixtures/workflow.json:144
 #: frappe_psak_id/psak_id/doctype/psak_id_management_performance_measure/psak_id_management_performance_measure.js:50
 #: frappe_psak_id/psak_id/doctype/psak_id_management_performance_measure/psak_id_management_performance_measure.js:60
 msgid "Return to Draft"
+msgstr ""
+
+#. Action of the workflow PSAK ID Financial Statement
+#: frappe_psak_id/fixtures/workflow.json:177
+msgid "Return to Review"
 msgstr ""
 
 #. Label of the reviewed_by (Link) field in DocType 'PSAK ID Financial
@@ -2782,6 +2831,11 @@ msgstr ""
 #: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.json:126
 #: frappe_psak_id/psak_id/report/psak_118_profit_or_loss/psak_118_profit_or_loss.js:49
 msgid "Same Period Last Year"
+msgstr ""
+
+#. Action of the workflow PSAK ID Financial Statement
+#: frappe_psak_id/fixtures/workflow.json:155
+msgid "Send to CFO"
 msgstr ""
 
 #: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:739
@@ -2975,6 +3029,11 @@ msgstr ""
 
 #: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.js:66
 msgid "Structured Data (Excel)"
+msgstr ""
+
+#. Action of the workflow PSAK ID Financial Statement
+#: frappe_psak_id/fixtures/workflow.json:100
+msgid "Submit for Review"
 msgstr ""
 
 #. Option for the 'Line Type' (Select) field in DocType 'PSAK ID Report Line'
@@ -3409,6 +3468,11 @@ msgstr ""
 msgid "Transition Reconciliation"
 msgstr ""
 
+#. State of the workflow PSAK ID Financial Statement
+#: frappe_psak_id/fixtures/workflow.json:36
+msgid "Under Review"
+msgstr ""
+
 #. Label of the unit (Select) field in DocType 'PSAK ID Financial Statement'
 #: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.json:133
 #: frappe_psak_id/psak_id/report/psak_118_cash_flows/psak_118_cash_flows.js:46
@@ -3433,7 +3497,7 @@ msgstr ""
 #. Statement'
 #. Label of a number card in the PSAK 118 Workspace
 #: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.json:178
-#: frappe_psak_id/psak_id/workspace/psak_118/psak_118.json:168
+#: frappe_psak_id/psak_id/workspace/psak_118/psak_118.json:178
 msgid "Unmapped Accounts"
 msgstr ""
 
