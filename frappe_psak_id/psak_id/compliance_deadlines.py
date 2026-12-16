@@ -20,6 +20,7 @@ from frappe_psak_id.psak_id.compliance import (
 	PUBLIC_COMPANY,
 	SOLE_SHAREHOLDER_COMPANY,
 )
+from frappe_psak_id.psak_id.compliance_reminders import notify_early_authorisation, send_reminders
 
 DOCTYPE = "PSAK ID Compliance Deadline"
 OPEN = "Open"
@@ -32,6 +33,12 @@ WORKING_DAYS_AFTER_AUTHORISATION = 2
 # Without an accountant's report the shortest period applies, also when the policy does not say
 MONTHS_BY_ASSURANCE = {"Unaudited": 1, "Limited Review": 2, "Audited": 3}
 INTERIM_MONTHS = {HALF_YEARLY: (6,), FIRST_AND_THIRD_QUARTER: (3, 9)}
+
+
+def update_calendar() -> None:
+	"""Daily job: reminders follow the due dates of today, so they come second."""
+	update_all_deadlines()
+	send_reminders()
 
 
 def update_all_deadlines() -> None:
@@ -309,10 +316,14 @@ def _save(row, values: dict, **key) -> None:
 	doc = frappe.get_doc(DOCTYPE, row.name) if row else frappe.get_doc({"doctype": DOCTYPE, **key})
 	if row and not _differs(doc, values):
 		return
+	authorised_on = values.get("authorised_on")
+	is_brought_forward = row and authorised_on and getdate(doc.authorised_on or "1900-01-01") != authorised_on
 	doc.update(values)
 	# Nobody edits due dates by hand; the controller refuses a change without this mark
 	doc.flags.deadline_action = True
 	doc.save(ignore_permissions=True)
+	if is_brought_forward:
+		notify_early_authorisation(doc)
 
 
 def _differs(doc, values: dict) -> bool:

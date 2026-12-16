@@ -212,8 +212,9 @@ has_permission = {
 # ---------------
 
 scheduler_events = {
-	# WHY: due dates must appear a year ahead and turn overdue without anyone opening the calendar
-	"daily": ["frappe_psak_id.psak_id.compliance_deadlines.update_all_deadlines"],
+	# WHY: due dates must appear a year ahead, turn overdue and be reminded without anyone opening
+	# the calendar
+	"daily": ["frappe_psak_id.psak_id.compliance_deadlines.update_calendar"],
 }
 
 # Testing

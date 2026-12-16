@@ -32,7 +32,9 @@
   "submitted_on",
   "receipt_no",
   "column_break_submission",
-  "evidence"
+  "evidence",
+  "last_reminder",
+  "reminded_due_date"
  ],
  "fields": [
   {
@@ -218,6 +220,25 @@
    "fieldtype": "Attach",
    "label": "Evidence",
    "read_only": 1
+  },
+  {
+   "fieldname": "last_reminder",
+   "fieldtype": "Select",
+   "hidden": 1,
+   "label": "Last Reminder",
+   "no_copy": 1,
+   "options": "\nFirst\nFinal\nOverdue",
+   "print_hide": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "reminded_due_date",
+   "fieldtype": "Date",
+   "hidden": 1,
+   "label": "Reminded Due Date",
+   "no_copy": 1,
+   "print_hide": 1,
+   "read_only": 1
   }
  ],
  "grid_page_length": 50,
@@ -225,7 +246,7 @@
  "index_web_pages_for_search": 1,
  "link_display_mode": "Search",
  "links": [],
- "modified": "2026-12-16 17:22:57.687134",
+ "modified": "2026-12-16 17:40:21.918928",
  "modified_by": "Administrator",
  "module": "PSAK ID",
  "name": "PSAK ID Compliance Deadline",
