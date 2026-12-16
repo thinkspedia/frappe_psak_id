@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PSAK ID VERSION\n"
 "Report-Msgid-Bugs-To: helpdesk@thinkspedia.com\n"
-"POT-Creation-Date: 2026-12-16 17:22+0000\n"
+"POT-Creation-Date: 2026-12-16 17:25+0000\n"
 "PO-Revision-Date: 2026-11-23 12:08+0000\n"
 "Last-Translator: helpdesk@thinkspedia.com\n"
 "Language: id\n"
@@ -329,22 +329,22 @@ msgstr "Kode Penyesuaian Fiskal"
 msgid "Adjustment Line"
 msgstr "Pos Penyesuaian"
 
-#: frappe_psak_id/psak_id/fiscal_adjustments.py:111
+#: frappe_psak_id/psak_id/fiscal_adjustments.py:119
 #, python-brace-format
 msgid "Adjustment row {0}: choose whether the difference is permanent or temporary."
 msgstr "Penyesuaian baris {0}: pilih beda tetap atau beda temporer."
 
-#: frappe_psak_id/psak_id/fiscal_adjustments.py:105
+#: frappe_psak_id/psak_id/fiscal_adjustments.py:113
 #, python-brace-format
 msgid "Adjustment row {0}: enter a positive amount. The type gives the direction."
 msgstr "Penyesuaian baris {0}: isi jumlah positif. Arahnya ditentukan oleh jenisnya."
 
-#: frappe_psak_id/psak_id/fiscal_adjustments.py:102
+#: frappe_psak_id/psak_id/fiscal_adjustments.py:110
 #, python-brace-format
 msgid "Adjustment row {0}: enter the amount."
 msgstr "Penyesuaian baris {0}: isi jumlahnya."
 
-#: frappe_psak_id/psak_id/fiscal_adjustments.py:116
+#: frappe_psak_id/psak_id/fiscal_adjustments.py:124
 #, python-brace-format
 msgid "Adjustment row {0}: explain the adjustment."
 msgstr "Penyesuaian baris {0}: isi penjelasannya."
@@ -362,7 +362,7 @@ msgstr "Penyesuaian"
 msgid "Adjustments are copied only into a draft."
 msgstr "Penyesuaian hanya bisa disalin ke draf."
 
-#: frappe_psak_id/psak_id/fiscal_adjustments.py:44
+#: frappe_psak_id/psak_id/fiscal_adjustments.py:52
 msgid "Administrative penalties"
 msgstr "Sanksi administrasi"
 
@@ -1146,19 +1146,19 @@ msgstr "Nilai Komersial"
 msgid "Commercial Profit before Tax"
 msgstr "Laba Komersial sebelum Pajak"
 
-#: frappe_psak_id/psak_id/fiscal_adjustments.py:46
+#: frappe_psak_id/psak_id/fiscal_adjustments.py:54
 msgid "Commercial amortisation above fiscal amortisation"
 msgstr "Amortisasi komersial di atas amortisasi fiskal"
 
-#: frappe_psak_id/psak_id/fiscal_adjustments.py:51
+#: frappe_psak_id/psak_id/fiscal_adjustments.py:59
 msgid "Commercial amortisation below fiscal amortisation"
 msgstr "Amortisasi komersial di bawah amortisasi fiskal"
 
-#: frappe_psak_id/psak_id/fiscal_adjustments.py:45
+#: frappe_psak_id/psak_id/fiscal_adjustments.py:53
 msgid "Commercial depreciation above fiscal depreciation"
 msgstr "Penyusutan komersial di atas penyusutan fiskal"
 
-#: frappe_psak_id/psak_id/fiscal_adjustments.py:50
+#: frappe_psak_id/psak_id/fiscal_adjustments.py:58
 msgid "Commercial depreciation below fiscal depreciation"
 msgstr "Penyusutan komersial di bawah penyusutan fiskal"
 
@@ -1428,11 +1428,11 @@ msgstr "Pusat Biaya"
 msgid "Cost center {0} does not belong to {1}."
 msgstr "Pusat biaya {0} bukan milik {1}."
 
-#: frappe_psak_id/psak_id/fiscal_adjustments.py:38
+#: frappe_psak_id/psak_id/fiscal_adjustments.py:46
 msgid "Costs for the personal benefit of shareholders, partners or members"
 msgstr "Biaya untuk kepentingan pribadi pemegang saham, sekutu, atau anggota"
 
-#: frappe_psak_id/psak_id/fiscal_adjustments.py:47
+#: frappe_psak_id/psak_id/fiscal_adjustments.py:55
 msgid "Costs of income under final tax or not taxable"
 msgstr "Biaya terkait penghasilan final dan bukan objek pajak"
 
@@ -1636,7 +1636,7 @@ msgstr "Diungkapkan bersama rekonsiliasi. Bila penghasilan yang dikenai pajak fi
 msgid "Discontinued Operations"
 msgstr "Operasi yang Dihentikan"
 
-#: frappe_psak_id/psak_id/fiscal_adjustments.py:41
+#: frappe_psak_id/psak_id/fiscal_adjustments.py:49
 msgid "Donated assets, aid and donations"
 msgstr "Harta yang dihibahkan, bantuan, atau sumbangan"
 
@@ -2398,7 +2398,7 @@ msgstr "Bersaldo tetapi tidak punya pemetaan yang berlaku pada akhir periode. Pe
 msgid "Heading"
 msgstr "Judul"
 
-#: frappe_psak_id/psak_id/fiscal_adjustments.py:39
+#: frappe_psak_id/psak_id/fiscal_adjustments.py:47
 msgid "Health, accident, life, endowment and scholarship insurance premiums"
 msgstr "Premi asuransi kesehatan, kecelakaan, jiwa, dwiguna, dan beasiswa"
 
@@ -2502,16 +2502,16 @@ msgstr "Pajak Penghasilan"
 msgid "Income Tax Effect"
 msgstr "Efek Pajak Penghasilan"
 
-#: frappe_psak_id/psak_id/fiscal_adjustments.py:141
+#: frappe_psak_id/psak_id/fiscal_adjustments.py:149
 #, python-brace-format
 msgid "Income is taken out as not taxable or under final tax, but no cost of earning it is adjusted with {0}."
 msgstr "Ada penghasilan final atau bukan objek pajak, tetapi belum ada biaya terkait yang dikoreksi dengan {0}."
 
-#: frappe_psak_id/psak_id/fiscal_adjustments.py:42
+#: frappe_psak_id/psak_id/fiscal_adjustments.py:50
 msgid "Income tax"
 msgstr "Pajak Penghasilan"
 
-#: frappe_psak_id/psak_id/fiscal_adjustments.py:49
+#: frappe_psak_id/psak_id/fiscal_adjustments.py:57
 msgid "Income under final tax or not taxable that is part of turnover"
 msgstr "Penghasilan final dan bukan objek pajak yang termasuk peredaran usaha"
 
@@ -3550,11 +3550,11 @@ msgstr "Perubahan ekuitas lainnya di atas ambang perusahaan. Jelaskan di Penjela
 msgid "Other changes in equity of a component above the threshold are a warning in Mapping Control and must be explained in a quarterly or yearly package. Leave it empty to warn about every amount."
 msgstr "Perubahan ekuitas lainnya suatu komponen di atas ambang menjadi peringatan di Mapping Control dan wajib dijelaskan di paket kuartalan atau tahunan. Kosongkan agar setiap jumlah diperingatkan."
 
-#: frappe_psak_id/psak_id/fiscal_adjustments.py:52
+#: frappe_psak_id/psak_id/fiscal_adjustments.py:60
 msgid "Other negative adjustments"
 msgstr "Penyesuaian negatif lainnya"
 
-#: frappe_psak_id/psak_id/fiscal_adjustments.py:48
+#: frappe_psak_id/psak_id/fiscal_adjustments.py:56
 msgid "Other positive adjustments"
 msgstr "Penyesuaian positif lainnya"
 
@@ -3867,7 +3867,7 @@ msgstr "Pihak"
 msgid "Party Type"
 msgstr "Tipe Pihak"
 
-#: frappe_psak_id/psak_id/fiscal_adjustments.py:40
+#: frappe_psak_id/psak_id/fiscal_adjustments.py:48
 msgid "Payments above fair value to parties with a special relationship"
 msgstr "Pembayaran melebihi kewajaran kepada pihak yang memiliki hubungan istimewa"
 
@@ -4448,7 +4448,7 @@ msgstr "Baris {0}: pos posisi keuangan memerlukan Berlaku Untuk diisi Aset, Liab
 msgid "Row {0}: accounts of {1} are the cash the statement presents; leave the cash flow lines empty."
 msgstr "Baris {0}: akun pada {1} adalah kas yang disajikan laporan; kosongkan pos Arus Kas."
 
-#: frappe_psak_id/psak_id/fiscal_adjustments.py:86
+#: frappe_psak_id/psak_id/fiscal_adjustments.py:94
 #, python-brace-format
 msgid "Row {0}: choose a code that starts with {1} for this type of adjustment."
 msgstr "Baris {0}: pilih kode yang diawali {1} untuk jenis penyesuaian ini."
@@ -4525,7 +4525,7 @@ msgstr "Baris {0}: {1} sudah disesuaikan di baris lain."
 msgid "Row {0}: {1} is already part of {2}. Including it would count it twice."
 msgstr "Baris {0}: {1} sudah menjadi bagian {2}. Memasukkannya akan menghitungnya dua kali."
 
-#: frappe_psak_id/psak_id/fiscal_adjustments.py:71
+#: frappe_psak_id/psak_id/fiscal_adjustments.py:79
 #, python-brace-format
 msgid "Row {0}: {1} is not a line of sector {2}."
 msgstr "Baris {0}: {1} bukan baris sektor {2}."
@@ -4550,7 +4550,7 @@ msgstr "Baris {0}: {1} harus berupa pos laporan laba rugi yang aktif, bukan subt
 msgid "Row {0}: {1} must be an income or expense account of {2}, and not a group."
 msgstr "Baris {0}: {1} harus berupa akun pendapatan atau beban milik {2}, dan bukan grup."
 
-#: frappe_psak_id/psak_id/fiscal_adjustments.py:75
+#: frappe_psak_id/psak_id/fiscal_adjustments.py:83
 #, python-brace-format
 msgid "Row {0}: {1} takes no adjustment. Choose an income or expense line."
 msgstr "Baris {0}: {1} tidak bisa disesuaikan. Pilih baris penghasilan atau beban."
@@ -4592,7 +4592,7 @@ msgstr "SAK Indonesia"
 msgid "SAK Syariah"
 msgstr "SAK Syariah"
 
-#: frappe_psak_id/psak_id/fiscal_adjustments.py:43
+#: frappe_psak_id/psak_id/fiscal_adjustments.py:51
 msgid "Salaries paid to the owner or their dependants"
 msgstr "Gaji kepada pemilik atau tanggungannya"
 
@@ -6227,17 +6227,17 @@ msgstr "{0} voucher merupakan transaksi nonkas aktivitas investasi atau pendanaa
 msgid "{0} vouchers entered or cancelled after {1} was final: {2}"
 msgstr "{0} voucher dicatat atau dibatalkan setelah {1} final: {2}"
 
-#: frappe_psak_id/psak_id/fiscal_adjustments.py:125
+#: frappe_psak_id/psak_id/fiscal_adjustments.py:133
 #, python-brace-format
 msgid "{0} {1}: {2} is taken out as not taxable or under final tax (FNE-01 included), but the commercial amount is {3}."
 msgstr "{0} {1}: {2} dikeluarkan sebagai bukan objek pajak atau PPh final (termasuk FNE-01), padahal nilai komersialnya {3}."
 
-#: frappe_psak_id/psak_id/fiscal_adjustments.py:173
+#: frappe_psak_id/psak_id/fiscal_adjustments.py:181
 #, python-brace-format
 msgid "{0}, on line {1}: check whether it is under final tax."
 msgstr "{0}, di baris {1}: periksa apakah dikenakan PPh final."
 
-#: frappe_psak_id/psak_id/fiscal_adjustments.py:183
+#: frappe_psak_id/psak_id/fiscal_adjustments.py:191
 #, python-brace-format
 msgid "{0}, on line {1}: check {2}."
 msgstr "{0}, di baris {1}: periksa {2}."
