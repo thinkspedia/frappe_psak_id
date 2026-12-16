@@ -42,7 +42,11 @@
   "holiday_list",
   "compliance_start_date",
   "section_income_tax",
-  "statutory_tax_rate"
+  "statutory_tax_rate",
+  "section_fiscal",
+  "fiscal_sector",
+  "column_break_fiscal",
+  "related_parties"
  ],
  "fields": [
   {
@@ -282,13 +286,37 @@
    "fieldname": "compliance_start_date",
    "fieldtype": "Date",
    "label": "Calendar Starts On"
+  },
+  {
+   "description": "Used by the fiscal reconciliation, Attachment 1 (Lampiran 1) of the annual return.",
+   "fieldname": "section_fiscal",
+   "fieldtype": "Section Break",
+   "label": "Corporate Income Tax Return"
+  },
+  {
+   "description": "1A General, 1B Manufacturing, 1C Trading, 1D Services, 1H Property. Choose the sector the company uses in its return.",
+   "fieldname": "fiscal_sector",
+   "fieldtype": "Select",
+   "label": "Attachment 1 Sector",
+   "options": "\n1A\n1B\n1C\n1D\n1H"
+  },
+  {
+   "fieldname": "column_break_fiscal",
+   "fieldtype": "Column Break"
+  },
+  {
+   "description": "Parties with a special relationship under tax law. Internal customers and suppliers of ERPNext are included without listing them here.",
+   "fieldname": "related_parties",
+   "fieldtype": "Table",
+   "label": "Related Parties",
+   "options": "PSAK ID Related Party"
   }
  ],
  "grid_page_length": 50,
  "index_web_pages_for_search": 1,
  "link_display_mode": "Search",
  "links": [],
- "modified": "2026-12-16 16:39:19.498768",
+ "modified": "2026-12-16 19:31:01.845307",
  "modified_by": "Administrator",
  "module": "PSAK ID",
  "name": "PSAK ID Company Policy",

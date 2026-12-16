@@ -1,0 +1,195 @@
+{
+ "actions": [],
+ "allow_bulk_edit": 1,
+ "autoname": "format:{sector}-{account_code}",
+ "creation": "2026-12-16 19:31:01.256081",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "sector",
+  "account_code",
+  "label_id",
+  "column_break_type",
+  "section",
+  "sequence",
+  "is_standard",
+  "section_rules",
+  "line_type",
+  "nature",
+  "is_contra",
+  "column_break_rules",
+  "formula"
+ ],
+ "fields": [
+  {
+   "description": "1A General, 1B Manufacturing, 1C Trading, 1D Services, 1H Property.",
+   "fieldname": "sector",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Sector",
+   "options": "1A\n1B\n1C\n1D\n1H",
+   "reqd": 1,
+   "set_only_once": 1
+  },
+  {
+   "description": "Code printed on the form, for example 5311. Headings have no code on the form and use H01, H02 and so on.",
+   "fieldname": "account_code",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Account Code",
+   "reqd": 1,
+   "set_only_once": 1
+  },
+  {
+   "description": "Name printed on the form, in Indonesian.",
+   "fieldname": "label_id",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Account Name",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_type",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "section",
+   "fieldtype": "Select",
+   "in_standard_filter": 1,
+   "label": "Statement",
+   "options": "Profit or Loss\nFinancial Position",
+   "reqd": 1
+  },
+  {
+   "description": "Lines are listed in ascending sequence, as on the form.",
+   "fieldname": "sequence",
+   "fieldtype": "Int",
+   "label": "Sequence",
+   "reqd": 1
+  },
+  {
+   "default": "0",
+   "description": "Shipped with PSAK ID. It can be changed, not deleted.",
+   "fieldname": "is_standard",
+   "fieldtype": "Check",
+   "label": "Standard",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_rules",
+   "fieldtype": "Section Break",
+   "label": "Amount"
+  },
+  {
+   "default": "Account",
+   "description": "Account: accounts of the company are mapped to it. Derived: taken from the balance of another line. Subtotal: calculated from the formula. Heading: a title without amount.",
+   "fieldname": "line_type",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Line Type",
+   "options": "Heading\nAccount\nDerived\nSubtotal",
+   "reqd": 1
+  },
+  {
+   "depends_on": "eval:['Account','Derived'].includes(doc.line_type)",
+   "fieldname": "nature",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Nature",
+   "mandatory_depends_on": "eval:['Account','Derived'].includes(doc.line_type)",
+   "options": "\nIncome\nExpense\nAsset\nLiability\nEquity"
+  },
+  {
+   "default": "0",
+   "depends_on": "eval:['Account','Derived'].includes(doc.line_type)",
+   "description": "Entered as a positive amount and deducted, for example sales returns or accumulated depreciation.",
+   "fieldname": "is_contra",
+   "fieldtype": "Check",
+   "label": "Deduction"
+  },
+  {
+   "fieldname": "column_break_rules",
+   "fieldtype": "Column Break"
+  },
+  {
+   "depends_on": "eval:['Derived','Subtotal'].includes(doc.line_type)",
+   "description": "Subtotal: account codes of the same sector, each starting with + or -, for example +4002 +4003. Derived: OPENING or CLOSING and the code of a financial position line, for example OPENING:1401.",
+   "fieldname": "formula",
+   "fieldtype": "Small Text",
+   "label": "Formula",
+   "mandatory_depends_on": "eval:['Derived','Subtotal'].includes(doc.line_type)"
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "link_display_mode": "Search",
+ "links": [],
+ "modified": "2026-12-16 19:31:01.256081",
+ "modified_by": "Administrator",
+ "module": "PSAK ID",
+ "name": "PSAK ID Fiscal Account",
+ "naming_rule": "Expression (old style)",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "PSAK ID - Accounting - Head",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "PSAK ID - Accounting - Staff"
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "PSAK ID - CFO"
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "PSAK ID - Auditor"
+  }
+ ],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "search_fields": "account_code,label_id",
+ "show_title_field_in_link": 1,
+ "sort_field": "sequence",
+ "sort_order": "ASC",
+ "states": [],
+ "title_field": "label_id",
+ "track_changes": 1
+}

@@ -4,6 +4,11 @@ All notable changes to PSAK ID are listed here. The project follows [Semantic Ve
 
 ## [Unreleased]
 
+### Added
+
+- PSAK ID Fiscal Account: the lines of Attachment 1 (Lampiran 1) of the annual corporate income tax return, the first step of the fiscal reconciliation. The forms of the general (1A), manufacturing (1B), trading (1C), services (1D) and property (1H) sectors are installed with the codes, names, order and subtotals of PER-11/PJ/2025. An Accounting Head can correct a line when the form in Coretax differs; a standard line cannot be deleted.
+- PSAK ID Company Policy: the Corporate Income Tax Return section, with the sector of Attachment 1 and the parties that have a special relationship with the company under tax law.
+
 ## [1.28.2] - 2026-12-16
 
 ### Added

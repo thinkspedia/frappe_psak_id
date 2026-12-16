@@ -17,6 +17,7 @@ class PSAKIDCompanyPolicy(Document):
 		self._validate_financing_choice()
 		self._validate_statutory_tax_rate()
 		self._validate_compliance_profile()
+		self._validate_related_parties()
 
 	def on_update(self):
 		update_deadlines(self.company)
@@ -52,6 +53,14 @@ class PSAKIDCompanyPolicy(Document):
 	def _validate_statutory_tax_rate(self):
 		if not 0 <= flt(self.statutory_tax_rate) <= 100:
 			frappe.throw(_("The statutory tax rate must be between 0% and 100%."))
+
+	def _validate_related_parties(self):
+		seen = set()
+		for row in self.related_parties:
+			party = (row.party_type, row.party)
+			if party in seen:
+				frappe.throw(_("{0} is listed twice as a related party.").format(row.party))
+			seen.add(party)
 
 	def _validate_compliance_profile(self):
 		if self.is_public_company and self.legal_form != LIMITED_COMPANY:
