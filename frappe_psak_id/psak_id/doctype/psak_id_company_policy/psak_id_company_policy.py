@@ -4,14 +4,25 @@
 import frappe
 from frappe import _
 from frappe.model.document import Document
-from frappe.utils import flt
+from frappe.utils import flt, today
+
+from frappe_psak_id.psak_id.compliance import LIMITED_COMPANY
 
 
 class PSAKIDCompanyPolicy(Document):
 	def validate(self):
+		self._validate_adoption_date()
 		self._validate_other_items_threshold()
 		self._validate_financing_choice()
 		self._validate_statutory_tax_rate()
+		self._validate_compliance_profile()
+
+	def _validate_adoption_date(self):
+		# Companies under another framework only use the compliance calendar
+		if self.reporting_framework != "SAK Indonesia":
+			self.adoption_date = None
+		elif not self.adoption_date:
+			frappe.throw(_("Enter the first day PSAK 118 applies to this company."), frappe.MandatoryError)
 
 	def _validate_other_items_threshold(self):
 		percent = flt(self.other_items_threshold_percent)
@@ -34,3 +45,17 @@ class PSAKIDCompanyPolicy(Document):
 	def _validate_statutory_tax_rate(self):
 		if not 0 <= flt(self.statutory_tax_rate) <= 100:
 			frappe.throw(_("The statutory tax rate must be between 0% and 100%."))
+
+	def _validate_compliance_profile(self):
+		if self.is_public_company and self.legal_form != LIMITED_COMPANY:
+			frappe.throw(_("Only a limited company (PT) can be a public company."))
+		if not self.is_public_company:
+			self.interim_assurance = None
+		elif not self.interim_assurance:
+			frappe.throw(
+				_("Choose what the public accountant does on the interim statements of this public company."),
+				frappe.MandatoryError,
+			)
+		if self.legal_form and not self.compliance_start_date:
+			# A company that starts today must not open its calendar on a list of missed due dates
+			self.compliance_start_date = today()
