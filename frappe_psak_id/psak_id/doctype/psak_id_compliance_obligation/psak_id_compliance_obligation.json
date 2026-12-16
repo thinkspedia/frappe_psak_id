@@ -1,0 +1,290 @@
+{
+ "actions": [],
+ "allow_bulk_edit": 1,
+ "allow_rename": 1,
+ "autoname": "field:obligation_code",
+ "creation": "2026-12-16 16:34:50.539446",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "obligation_code",
+  "title_id",
+  "title_en",
+  "column_break_authority",
+  "enabled",
+  "authority",
+  "applies_to",
+  "is_standard",
+  "section_break_due",
+  "frequency",
+  "due_basis",
+  "months_by_assurance",
+  "months_after",
+  "days_after",
+  "column_break_rules",
+  "holiday_rule",
+  "early_authorisation",
+  "reminder_days",
+  "section_break_legal",
+  "legal_basis",
+  "column_break_legal",
+  "source_url",
+  "verified_on"
+ ],
+ "fields": [
+  {
+   "description": "Short code, for example DJP-SPT.",
+   "fieldname": "obligation_code",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Code",
+   "reqd": 1,
+   "set_only_once": 1,
+   "unique": 1
+  },
+  {
+   "description": "For example SPT Tahunan PPh Badan.",
+   "fieldname": "title_id",
+   "fieldtype": "Data",
+   "label": "Title (Indonesian)",
+   "reqd": 1
+  },
+  {
+   "description": "For example Annual Corporate Income Tax Return.",
+   "fieldname": "title_en",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Title (English)",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_authority",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "1",
+   "description": "Only enabled obligations are part of the compliance calendar.",
+   "fieldname": "enabled",
+   "fieldtype": "Check",
+   "in_standard_filter": 1,
+   "label": "Enabled"
+  },
+  {
+   "description": "Who receives the report.",
+   "fieldname": "authority",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Authority",
+   "options": "Tax Office (DJP)\nOJK\nIDX\nMinistry of Law\nGeneral Meeting of Shareholders\nOther",
+   "reqd": 1
+  },
+  {
+   "default": "All",
+   "description": "Compared with the Compliance Calendar section of the Company Policy.",
+   "fieldname": "applies_to",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Applies To",
+   "options": "All\nLimited Company\nSole-Shareholder Company\nPublic Company\nAudited Company",
+   "reqd": 1
+  },
+  {
+   "default": "0",
+   "description": "Shipped with PSAK ID. It can be changed or disabled, not deleted.",
+   "fieldname": "is_standard",
+   "fieldtype": "Check",
+   "label": "Standard",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_break_due",
+   "fieldtype": "Section Break",
+   "label": "Due Date"
+  },
+  {
+   "default": "Annual",
+   "description": "Half-Yearly covers the first six months of the fiscal year only; the full year is an annual obligation.",
+   "fieldname": "frequency",
+   "fieldtype": "Select",
+   "label": "Frequency",
+   "options": "Annual\nHalf-Yearly\nFirst and Third Quarter",
+   "reqd": 1
+  },
+  {
+   "default": "Period End",
+   "description": "Deed Date is the date of the notarial deed that records the approval of the shareholders.",
+   "fieldname": "due_basis",
+   "fieldtype": "Select",
+   "label": "Due Date Counts From",
+   "options": "Period End\nDeed Date",
+   "reqd": 1
+  },
+  {
+   "default": "0",
+   "depends_on": "eval:doc.due_basis=='Period End' && doc.frequency!='Annual'",
+   "description": "One month for unaudited interim statements, two months after a limited review, three months after an audit.",
+   "fieldname": "months_by_assurance",
+   "fieldtype": "Check",
+   "label": "Months Follow the Auditor's Work"
+  },
+  {
+   "depends_on": "eval:!(doc.months_by_assurance && doc.due_basis=='Period End' && doc.frequency!='Annual')",
+   "description": "The due date is the last day of that month. For Deed Date: the last month in which the deed can be signed, used to estimate the due date until the deed date is known.",
+   "fieldname": "months_after",
+   "fieldtype": "Int",
+   "label": "Months After the Period End",
+   "non_negative": 1
+  },
+  {
+   "description": "Calendar days added after that, for example 30 days after the deed date.",
+   "fieldname": "days_after",
+   "fieldtype": "Int",
+   "label": "Extra Days",
+   "non_negative": 1
+  },
+  {
+   "fieldname": "column_break_rules",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "No Shift",
+   "description": "Choose Next Working Day only when the regulation says so.",
+   "fieldname": "holiday_rule",
+   "fieldtype": "Select",
+   "label": "When Due on a Holiday",
+   "options": "No Shift\nNext Working Day",
+   "reqd": 1
+  },
+  {
+   "default": "0",
+   "depends_on": "eval:doc.due_basis=='Period End'",
+   "description": "For reports that must be submitted within two working days once management authorises the statements, when that is earlier than the due date.",
+   "fieldname": "early_authorisation",
+   "fieldtype": "Check",
+   "label": "Due Two Working Days After Authorisation"
+  },
+  {
+   "default": "14",
+   "description": "How many days before the due date the first reminder is sent.",
+   "fieldname": "reminder_days",
+   "fieldtype": "Int",
+   "label": "Reminder Days",
+   "non_negative": 1
+  },
+  {
+   "description": "The calendar is a reminder, not legal or tax advice. Check the due date against the regulation in force.",
+   "fieldname": "section_break_legal",
+   "fieldtype": "Section Break",
+   "label": "Legal Basis"
+  },
+  {
+   "description": "The regulation and article that set the obligation and its due date.",
+   "fieldname": "legal_basis",
+   "fieldtype": "Small Text",
+   "label": "Regulation",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_legal",
+   "fieldtype": "Column Break"
+  },
+  {
+   "description": "Link to the text of the regulation.",
+   "fieldname": "source_url",
+   "fieldtype": "Data",
+   "label": "Source",
+   "options": "URL"
+  },
+  {
+   "description": "Day the due date was last checked against the text of the regulation. Empty means it was never checked.",
+   "fieldname": "verified_on",
+   "fieldtype": "Date",
+   "label": "Last Checked On"
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "link_display_mode": "Search",
+ "links": [],
+ "modified": "2026-12-16 16:39:19.040392",
+ "modified_by": "Administrator",
+ "module": "PSAK ID",
+ "name": "PSAK ID Compliance Obligation",
+ "naming_rule": "By fieldname",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "PSAK ID - Accounting - Head",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "PSAK ID - Accounting - Staff",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "PSAK ID - CFO",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "PSAK ID - Auditor",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "search_fields": "title_id,title_en,authority",
+ "show_title_field_in_link": 1,
+ "sort_field": "obligation_code",
+ "sort_order": "ASC",
+ "states": [],
+ "title_field": "title_en",
+ "track_changes": 1
+}

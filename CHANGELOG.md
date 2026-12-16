@@ -4,6 +4,16 @@ All notable changes to PSAK ID are listed here. The project follows [Semantic Ve
 
 ## [Unreleased]
 
+### Added
+
+- PSAK ID Compliance Obligation: the reports a company must submit to the tax office, OJK, IDX, its shareholders and the Ministry of Law, each with who it applies to, how its due date is set, what happens on a holiday, when to remind, and the regulation with the day it was last checked. Seven obligations are installed and enabled; reporting through PBPK is installed disabled, since its due date has not been regulated. An Accounting Head can change or add obligations; a standard one can be disabled, not deleted. Due dates per company follow in a later version.
+- PSAK ID Company Policy: the Compliance Calendar section, with the legal form, whether the company is public, what the public accountant does on its interim statements, the holiday list and the day the calendar starts. A company without a legal form stays out of the calendar.
+
+### Changed
+
+- PSAK ID Company Policy: the adoption date is required only for companies reporting under SAK Indonesia and is empty for the others, which can use the compliance calendar. PSAK 118 statements remain limited to SAK Indonesia.
+- Workspace: the Unmapped Accounts card counts only companies reporting under SAK Indonesia.
+
 ## [1.24.4] - 2026-12-16
 
 ### Fixed

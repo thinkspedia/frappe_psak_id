@@ -76,6 +76,15 @@ class TestWorkspace(IntegrationTestCase):
 		make_mapping(COMPANY, get_account(COMPANY, "Service"), "PL-OP-REV", valid_from="2099-01-01")
 		self.assertEqual(unmapped_accounts(), before - 1)
 
+	def test_unmapped_accounts_leaves_out_companies_under_another_framework(self):
+		make_company(COMPANY, "_TPW")
+		make_policy(COMPANY, "2026-01-01")
+		frappe.db.delete("PSAK ID Account Mapping", {"company": COMPANY})
+		before = unmapped_accounts()
+
+		frappe.db.set_value("PSAK ID Company Policy", COMPANY, "reporting_framework", "SAK EP")
+		self.assertLess(unmapped_accounts(), before)
+
 	def test_apps_screen_only_for_psak_users(self):
 		self.assertTrue(has_app_permission())
 		frappe.set_user("Guest")

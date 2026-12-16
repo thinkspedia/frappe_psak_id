@@ -2,13 +2,14 @@
 # See license.txt
 
 import frappe
+from frappe.utils import today
 
 from frappe_psak_id.tests.utils import IntegrationTestCase, make_company
 
 # The tests create their own company. ERPNext's Company and Letter Head test records are skipped:
 # they fail on a site where ERPNext's setup wizard never ran. Frappe v16 reads the first name,
 # v15 the second.
-IGNORE_TEST_RECORD_DEPENDENCIES = ["Company", "Letter Head"]
+IGNORE_TEST_RECORD_DEPENDENCIES = ["Company", "Letter Head", "Holiday List"]
 test_ignore = IGNORE_TEST_RECORD_DEPENDENCIES
 
 PSAK_ID_ROLES = (
@@ -72,3 +73,40 @@ class TestPSAKIDCompanyPolicy(IntegrationTestCase):
 
 		policy = self._policy(main_business_financing=1, financing_all_operating=1).insert()
 		self.assertEqual(policy.financing_all_operating, 1)
+
+	def test_adoption_date_is_only_for_sak_indonesia(self):
+		with self.assertRaises(frappe.MandatoryError):
+			self._policy(adoption_date="").insert()
+
+		policy = self._policy(reporting_framework="SAK EP").insert()
+		self.assertIsNone(policy.adoption_date)
+		policy.reload()
+		policy.save()
+
+	def test_company_without_a_legal_form_has_no_compliance_calendar(self):
+		policy = self._policy().insert()
+		self.assertFalse(policy.legal_form)
+		self.assertIsNone(policy.compliance_start_date)
+
+		policy.legal_form = "Limited Company"
+		policy.save()
+		self.assertEqual(str(policy.compliance_start_date), today())
+
+	def test_calendar_start_date_is_kept(self):
+		policy = self._policy(legal_form="Limited Partnership", compliance_start_date="2027-01-01").insert()
+		self.assertEqual(str(policy.compliance_start_date), "2027-01-01")
+
+	def test_public_company_is_a_limited_company_and_states_its_interim_assurance(self):
+		with self.assertRaises(frappe.ValidationError):
+			self._policy(
+				legal_form="Sole-Shareholder Company", is_public_company=1, interim_assurance="Audited"
+			).insert()
+		with self.assertRaises(frappe.MandatoryError):
+			self._policy(legal_form="Limited Company", is_public_company=1).insert()
+
+		policy = self._policy(
+			legal_form="Limited Company", is_public_company=1, interim_assurance="Limited Review"
+		).insert()
+		policy.is_public_company = 0
+		policy.save()
+		self.assertIsNone(policy.interim_assurance)

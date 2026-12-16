@@ -34,6 +34,13 @@
   "section_audit",
   "audit_required",
   "audit_criteria",
+  "section_compliance",
+  "legal_form",
+  "is_public_company",
+  "interim_assurance",
+  "column_break_compliance",
+  "holiday_list",
+  "compliance_start_date",
   "section_income_tax",
   "statutory_tax_rate"
  ],
@@ -51,7 +58,7 @@
   },
   {
    "default": "SAK Indonesia",
-   "description": "PSAK 118 statements are available only for companies reporting under SAK Indonesia.",
+   "description": "PSAK 118 statements are available only for companies reporting under SAK Indonesia. The compliance calendar is available for every framework.",
    "fieldname": "reporting_framework",
    "fieldtype": "Select",
    "in_list_view": 1,
@@ -65,12 +72,13 @@
   },
   {
    "default": "2027-01-01",
+   "depends_on": "eval:doc.reporting_framework=='SAK Indonesia'",
    "description": "First day PSAK 118 applies. Statements in that year show the prior year restated for comparison.",
    "fieldname": "adoption_date",
    "fieldtype": "Date",
    "in_list_view": 1,
    "label": "Adoption Date",
-   "reqd": 1
+   "mandatory_depends_on": "eval:doc.reporting_framework=='SAK Indonesia'"
   },
   {
    "fetch_from": "company.default_currency",
@@ -191,7 +199,7 @@
   },
   {
    "default": "0",
-   "description": "For information. Used by the compliance calendar in a later release.",
+   "description": "Adds the compliance obligations that apply to audited companies.",
    "fieldname": "audit_required",
    "fieldtype": "Check",
    "label": "Audit Required"
@@ -227,13 +235,60 @@
    "fieldname": "statutory_tax_rate",
    "fieldtype": "Percent",
    "label": "Statutory Tax Rate"
+  },
+  {
+   "description": "Decides which reporting obligations the company has.",
+   "fieldname": "section_compliance",
+   "fieldtype": "Section Break",
+   "label": "Compliance Calendar"
+  },
+  {
+   "description": "Limited Company is a PT, Sole-Shareholder Company a PT Perorangan, Limited Partnership a CV. Leave empty to keep the company out of the compliance calendar.",
+   "fieldname": "legal_form",
+   "fieldtype": "Select",
+   "label": "Legal Form",
+   "options": "\nLimited Company\nSole-Shareholder Company\nLimited Partnership\nOther"
+  },
+  {
+   "default": "0",
+   "depends_on": "eval:doc.legal_form=='Limited Company'",
+   "description": "The company is an issuer or a public company supervised by OJK.",
+   "fieldname": "is_public_company",
+   "fieldtype": "Check",
+   "label": "Public Company"
+  },
+  {
+   "depends_on": "eval:doc.is_public_company",
+   "description": "What the public accountant does on the interim statements. It sets how long the company has to submit them.",
+   "fieldname": "interim_assurance",
+   "fieldtype": "Select",
+   "label": "Interim Statements Are",
+   "mandatory_depends_on": "eval:doc.is_public_company",
+   "options": "\nUnaudited\nLimited Review\nAudited"
+  },
+  {
+   "fieldname": "column_break_compliance",
+   "fieldtype": "Column Break"
+  },
+  {
+   "description": "Holidays that move a due date to the next working day. Empty uses the default holiday list of the company.",
+   "fieldname": "holiday_list",
+   "fieldtype": "Link",
+   "label": "Holiday List",
+   "options": "Holiday List"
+  },
+  {
+   "description": "Due dates before this day are left out. Filled in with today when left empty.",
+   "fieldname": "compliance_start_date",
+   "fieldtype": "Date",
+   "label": "Calendar Starts On"
   }
  ],
  "grid_page_length": 50,
  "index_web_pages_for_search": 1,
  "link_display_mode": "Search",
  "links": [],
- "modified": "2026-12-16 13:22:58.617931",
+ "modified": "2026-12-16 16:39:19.498768",
  "modified_by": "Administrator",
  "module": "PSAK ID",
  "name": "PSAK ID Company Policy",

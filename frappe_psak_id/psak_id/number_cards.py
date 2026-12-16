@@ -13,10 +13,13 @@ from frappe.utils import today
 
 @frappe.whitelist()
 def unmapped_accounts(filters: str | dict | None = None) -> int:
-	"""Income and expense accounts of the PSAK ID companies the user can see that have no mapping
-	in force today (FR-05 lists the ones with a balance)."""
+	"""Income and expense accounts of the PSAK 118 companies the user can see that have no mapping
+	in force today (FR-05 lists the ones with a balance). Companies under another framework only
+	use the compliance calendar, so their accounts need no mapping."""
 	frappe.has_permission("PSAK ID Account Mapping", "read", throw=True)
-	companies = frappe.get_list("PSAK ID Company Policy", pluck="name")
+	companies = frappe.get_list(
+		"PSAK ID Company Policy", filters={"reporting_framework": "SAK Indonesia"}, pluck="name"
+	)
 	if not companies:
 		return 0
 
