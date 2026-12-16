@@ -6,7 +6,8 @@
 The Print Format ``PSAK 118 Financial Statement`` renders the template
 ``templates/print_formats/psak_118_financial_statement.html`` from this context: each statement of
 the package on its own pages, the statement of financial position first, then profit or loss and
-other comprehensive income, then changes in equity, then cash flows, then the notes. The PDF is bilingual by design, Indonesian with
+other comprehensive income, then changes in equity, then cash flows, then the notes, with every
+management-defined performance measure in one note (PSAK 118 paragraph 122). The PDF is bilingual by design, Indonesian with
 English below, whatever the reader's interface language: the wording follows PSAK, so it is fixed
 here instead of translated. Amounts are scaled to the statement's unit and rounded for display
 only (BR-22).
@@ -23,6 +24,10 @@ from pypdf import PdfReader, PdfWriter
 from frappe_psak_id.psak_id.cash_flow import CLOSING_LINE as CLOSING_CASH_LINE
 from frappe_psak_id.psak_id.changes_in_equity import CLOSING_LINE as CLOSING_EQUITY_LINE
 from frappe_psak_id.psak_id.doctype.psak_id_financial_statement.psak_id_financial_statement import (
+	MPM_ADJUSTMENT,
+	MPM_ADJUSTMENT_LINE,
+	MPM_BASE,
+	MPM_MEASURE,
 	cash_flow_dates,
 	statement_lines,
 	strip_text,
@@ -31,6 +36,17 @@ from frappe_psak_id.psak_id.financial_position import (
 	TOTAL_ASSETS_LINE,
 	TOTAL_LIABILITIES_AND_EQUITY_LINE,
 	prior_year_end,
+)
+from frappe_psak_id.psak_id.mpm import (
+	ADDED,
+	AFTER_TAX_SUBTOTALS,
+	CHANGED,
+	CUSTOM_RATE,
+	STATUTORY_RATE,
+	STOPPED,
+)
+from frappe_psak_id.psak_id.mpm import (
+	DOCTYPE as MEASURE,
 )
 from frappe_psak_id.psak_id.report.psak_118_cash_flows.psak_118_cash_flows import (
 	HEADING_LABELS as CASH_FLOW_HEADING_LABELS,
@@ -114,6 +130,31 @@ PROFIT_OR_LOSS_AND_OCI_TITLE = (
 CASH_FLOW_TITLE = ("Laporan Arus Kas", "Statement of Cash Flows")
 CHANGES_IN_EQUITY_TITLE = ("Laporan Perubahan Ekuitas", "Statement of Changes in Equity")
 TOTAL_COLUMN = ("Jumlah", "Total")
+MEASURES_TITLE = ("Ukuran Kinerja Tetapan Manajemen", "Management-defined Performance Measures")
+# Required wherever a measure is disclosed (PSAK 118 paragraph 122), so no setting leaves it off
+MEASURES_STATEMENT = (
+	"Ukuran kinerja tetapan manajemen menyajikan pandangan manajemen mengenai aspek kinerja keuangan "
+	"entitas secara keseluruhan dan belum tentu dapat dibandingkan dengan ukuran yang memiliki label atau "
+	"deskripsi serupa yang disajikan oleh entitas lain.",
+	"Management-defined performance measures provide management's view of an aspect of the financial "
+	"performance of the entity as a whole and are not necessarily comparable with measures sharing similar "
+	"labels or descriptions provided by other entities.",
+)
+TAX_EFFECT_LABEL = ("Efek pajak penghasilan", "Income tax effect")
+ADJUSTMENTS_TAX_LABEL = (
+	"Efek pajak penghasilan atas penyesuaian",
+	"Income tax effect of the adjustments",
+)
+NO_TAX_REASONS = {
+	"Final Tax": ("dikenai pajak penghasilan final", "subject to final income tax"),
+	"Permanent Difference": ("beda tetap", "permanent difference"),
+	"Unrecognised Deferred Tax": ("pajak tangguhan tidak diakui", "deferred tax not recognised"),
+}
+CHANGE_LABELS = {
+	ADDED: ("Ditambahkan", "Added"),
+	CHANGED: ("Diubah", "Changed"),
+	STOPPED: ("Tidak lagi digunakan", "No longer used"),
+}
 # Above this many amount columns the matrix of changes in equity is set in a smaller type: the PDF
 # is one portrait document, wkhtmltopdf cannot turn a single page to landscape
 COMPACT_EQUITY_COLUMNS = 5
@@ -212,6 +253,7 @@ def get_print_context(doc) -> frappe._dict:
 		changes_in_equity=_changes_in_equity(doc, divisor, has_comparative),
 		cash_flows=_cash_flows(doc, divisor, has_comparative, show_headings),
 		natures=_natures(doc, divisor, has_comparative),
+		measures=_measures(doc, divisor, has_comparative),
 		transition=_transition(doc, divisor),
 		other_items=_other_items(doc, divisor, has_comparative),
 		equity_other_note=strip_text(doc.equity_other_note) and doc.equity_other_note,
@@ -580,6 +622,123 @@ def _natures(doc, divisor: int, has_comparative: bool) -> frappe._dict | None:
 	for group in groups.values():
 		group.amounts = _amounts(group, divisor, has_comparative)
 	return frappe._dict(groups=list(groups.values()), total=_amounts(total, divisor, has_comparative))
+
+
+def performance_measures(doc) -> list[frappe._dict]:
+	"""The management-defined performance measures of the package, each with its base subtotal, its
+	adjustments with the statement lines they come from, and the measure. The wording comes from the
+	version the amounts were computed with, which is never edited once approved."""
+	measures = []
+	for row in doc.get("mpm_lines") or []:
+		if not measures or measures[-1].name != row.mpm:
+			definition = frappe.get_doc(MEASURE, row.mpm)
+			measures.append(
+				frappe._dict(
+					name=row.mpm,
+					labels=_row_labels(definition),
+					purpose=definition.purpose,
+					calculation=definition.calculation,
+					after_tax=definition.base_subtotal in AFTER_TAX_SUBTOTALS,
+					definitions={adjustment.idx: adjustment for adjustment in definition.adjustments},
+					adjustments=[],
+				)
+			)
+		measure = measures[-1]
+		if row.line_type == MPM_BASE:
+			measure.base = row
+		elif row.line_type == MPM_ADJUSTMENT:
+			definition = measure.definitions[row.adjustment]
+			measure.adjustments.append(
+				frappe._dict(
+					row=row,
+					labels=_row_labels(row),
+					lines=[],
+					explanation=definition.explanation,
+					tax_basis=_tax_basis(definition, row.tax_rate),
+				)
+			)
+		elif row.line_type == MPM_ADJUSTMENT_LINE:
+			measure.adjustments[-1].lines.append(row)
+		elif row.line_type == MPM_MEASURE:
+			measure.total = row
+	return measures
+
+
+def measure_changes(doc) -> list[frappe._dict]:
+	"""The measures added, changed or no longer used in the fiscal year (PSAK 118 paragraph 124)."""
+	return [
+		frappe._dict(
+			date=formatdate(row.effective_date, "dd-MM-yyyy"),
+			change=CHANGE_LABELS[row.change_type],
+			labels=_row_labels(row),
+			reason=row.reason,
+			explanation=row.explanation,
+		)
+		for row in doc.get("mpm_changes") or []
+	]
+
+
+def measure_columns(columns) -> list[tuple[str, str]]:
+	"""Each period, followed by its income tax effects."""
+	tax_id, tax_en = TAX_EFFECT_LABEL
+	return [
+		column
+		for label_id, label_en in columns
+		for column in ((label_id, label_en), (f"{tax_id} {label_id}", f"{tax_en} {label_en}"))
+	]
+
+
+def _row_labels(row) -> tuple[str, str]:
+	return row.label_id or row.label_en, row.label_en or row.label_id
+
+
+def _tax_basis(definition, tax_rate) -> tuple[str, str]:
+	"""How the income tax effect of an adjustment was determined (PSAK 118 paragraph 123(e))."""
+	rate_en = f"{flt(tax_rate, 3):g}%"
+	rate_id = rate_en.replace(".", ",")
+	if definition.tax_treatment == STATUTORY_RATE:
+		return f"Tarif pajak statutori {rate_id}", f"Statutory tax rate of {rate_en}"
+	if definition.tax_treatment == CUSTOM_RATE:
+		return (
+			f"Tarif pajak yang berlaku atas transaksi, {rate_id}",
+			f"Tax rate applicable to the transaction, {rate_en}",
+		)
+	reason_id, reason_en = NO_TAX_REASONS[definition.no_tax_reason]
+	return f"Tanpa efek pajak: {reason_id}", f"No tax effect: {reason_en}"
+
+
+def _measures(doc, divisor: int, has_comparative: bool) -> frappe._dict | None:
+	measures, changes = performance_measures(doc), measure_changes(doc)
+	if not measures and not changes:
+		return None
+	periods = [("amount", "tax_effect")]
+	if has_comparative:
+		periods.append(("comparative_amount", "comparative_tax_effect"))
+
+	def table_row(labels, row, kind, with_tax=True, total=False):
+		amounts = []
+		for amount_field, tax_field in periods:
+			amounts.append(format_amount(row.get(amount_field), divisor))
+			amounts.append(format_amount(row.get(tax_field), divisor) if with_tax else "")
+		return frappe._dict(label_id=labels[0], label_en=labels[1], kind=kind, total=total, amounts=amounts)
+
+	for measure in measures:
+		rows = [table_row(_row_labels(measure.base), measure.base, "Subtotal", with_tax=False)]
+		for adjustment in measure.adjustments:
+			rows.append(table_row(adjustment.labels, adjustment.row, "Heading"))
+			rows += [table_row(_row_labels(line), line, "Line", with_tax=False) for line in adjustment.lines]
+		if measure.after_tax:
+			# In the amount columns the tax effects are one more term, so they add up to the measure
+			effects = {amount: measure.total.get(tax) for amount, tax in periods}
+			rows.append(table_row(ADJUSTMENTS_TAX_LABEL, effects, "Heading", with_tax=False))
+		rows.append(table_row(measure.labels, measure.total, "Subtotal", total=True))
+		measure.rows = rows
+	return frappe._dict(
+		statement=MEASURES_STATEMENT,
+		columns=measure_columns(_columns(doc, has_comparative)),
+		measures=measures,
+		changes=changes,
+	)
 
 
 def _transition(doc, divisor: int) -> frappe._dict | None:

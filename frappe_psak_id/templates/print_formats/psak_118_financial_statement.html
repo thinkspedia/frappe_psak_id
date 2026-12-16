@@ -124,6 +124,15 @@
 	</tr>
 {%- endmacro -%}
 
+{%- macro measure_row(row, amount_width) -%}
+	<tr class="{{ 'psak-heading' if row.kind == 'Heading' }} {{ 'psak-subtotal' if row.kind == 'Subtotal' }} {{ 'psak-total' if row.total }}">
+		<td class="psak-label {{ 'psak-indent' if row.kind == 'Line' }}" style="width: 40%">{{ bilingual(row.label_id, row.label_en) }}</td>
+		{%- for amount in row.amounts %}
+		<td class="psak-amount" style="{{ amount_width }}">{{ amount }}</td>
+		{%- endfor %}
+	</tr>
+{%- endmacro -%}
+
 {%- macro letter_head_block() -%}
 	{%- if letter_head %}
 	<div class="psak-letter-head">{{ letter_head }}</div>
@@ -220,7 +229,19 @@
 	wkhtmltopdf leave gaps after the rows kept together */
 	.psak-statement .psak-compact th.psak-amount { font-size: 5.5pt; }
 	.psak-statement .psak-compact td.psak-amount { padding-left: 1.5mm; }
-	.psak-statement .psak-note-text.psak-plain { white-space: pre-line; }
+	.psak-statement .psak-plain { white-space: pre-line; }
+	.psak-statement p.psak-prose { -webkit-padding-end: 4mm; padding-inline-end: 4mm; }
+	/* Performance measures: an amount and a tax effect per period */
+	.psak-statement .psak-measure-name { margin-top: 8mm; margin-bottom: 3mm; page-break-inside: avoid; font-weight: bold; font-size: 10pt; }
+	.psak-statement .psak-measure-text { margin-top: 3mm; page-break-inside: avoid; }
+	.psak-statement .psak-measure-text .psak-caption { font-weight: bold; }
+	.psak-statement table.psak-measure { table-layout: fixed; margin-top: 4mm; }
+	.psak-statement table.psak-measure table { table-layout: fixed; }
+	.psak-statement .psak-measure th, .psak-statement .psak-measure td { font-size: 8pt; }
+	.psak-statement .psak-measure th.psak-amount { font-size: 7pt; }
+	.psak-statement table.psak-details { margin-top: 4mm; }
+	.psak-statement .psak-details th, .psak-statement .psak-details td { font-size: 8pt; }
+	.psak-statement .psak-details th.psak-measure-name { font-size: 10pt; border-bottom: none; padding-top: 6mm; }
 </style>
 
 <div class="psak-statement">
@@ -326,6 +347,94 @@
 				{%- endcall %}
 			</tbody>
 		</table>
+	</div>
+	{%- endif %}
+
+	{%- if fs.measures %}
+	{%- set colspan = fs.measures.columns | length + 1 %}
+	{%- set amount_width = "width: %.2f%%" % (60 / (fs.measures.columns | length)) %}
+	<div class="psak-section">
+		{{ title_block("Ukuran Kinerja Tetapan Manajemen", "Management-defined Performance Measures") }}
+		<p class="psak-prose">{{ bilingual(fs.measures.statement[0], fs.measures.statement[1]) }}</p>
+		{%- for measure in fs.measures.measures %}
+		{#- The name never parts from the text below it #}
+		<div class="psak-measure-text">
+			<div class="psak-measure-name">{{ bilingual(measure.labels[0], measure.labels[1]) }}</div>
+			<div class="psak-caption">{{ bilingual("Alasan ukuran ini memberikan informasi yang berguna", "Why the measure provides useful information") }}</div>
+			<div class="psak-plain">{{ measure.purpose | e }}</div>
+		</div>
+		<div class="psak-measure-text">
+			<div class="psak-caption">{{ bilingual("Cara penghitungan", "How the measure is calculated") }}</div>
+			<div class="psak-plain">{{ measure.calculation | e }}</div>
+		</div>
+		<table class="psak-measure">
+			<thead>
+				<tr>
+					<th class="psak-label" style="width: 40%">{{ bilingual("Rekonsiliasi", "Reconciliation") }}</th>
+					{%- for column in fs.measures.columns %}
+					<th class="psak-amount" style="{{ amount_width }}">{{ bilingual(column[0], column[1]) }}</th>
+					{%- endfor %}
+				</tr>
+			</thead>
+			<tbody>
+				{%- for row in measure.rows[:-2] %}
+				{{ measure_row(row, amount_width) }}
+				{%- endfor %}
+				{%- call keep_with_footnotes(colspan, statement_footnotes()) %}
+				{%- for row in measure.rows[-2:] %}
+				{{ measure_row(row, amount_width) }}
+				{%- endfor %}
+				{%- endcall %}
+			</tbody>
+		</table>
+		<table class="psak-details">
+			<thead>
+				<tr>
+					<th class="psak-label" style="width: 40%">{{ bilingual("Penyesuaian", "Adjustment") }}</th>
+					<th class="psak-label">{{ bilingual("Penjelasan dan dasar efek pajak", "Explanation and basis of the tax effect") }}</th>
+				</tr>
+			</thead>
+			<tbody>
+				{%- for adjustment in measure.adjustments %}
+				<tr>
+					<td class="psak-label">{{ bilingual(adjustment.labels[0], adjustment.labels[1]) }}</td>
+					<td class="psak-label">
+						{%- if adjustment.explanation %}
+						<div class="psak-plain">{{ adjustment.explanation | e }}</div>
+						{%- endif %}
+						{{ bilingual(adjustment.tax_basis[0], adjustment.tax_basis[1]) }}
+					</td>
+				</tr>
+				{%- endfor %}
+			</tbody>
+		</table>
+		{%- endfor %}
+		{%- if fs.measures.changes %}
+		<table class="psak-details">
+			<thead>
+				{#- In the header, so the title never stands on a page without its rows #}
+				<tr><th class="psak-label psak-measure-name" colspan="2">{{ bilingual("Perubahan ukuran pada tahun buku ini", "Changes to the measures in this fiscal year") }}</th></tr>
+				<tr>
+					<th class="psak-label" style="width: 40%">{{ bilingual("Ukuran", "Measure") }}</th>
+					<th class="psak-label">{{ bilingual("Alasan dan dampak", "Reason and effects") }}</th>
+				</tr>
+			</thead>
+			<tbody>
+				{%- for change in fs.measures.changes %}
+				<tr>
+					<td class="psak-label">
+						{{ bilingual(change.labels[0], change.labels[1]) }}
+						{{ bilingual(change.change[0] ~ ", " ~ change.date, change.change[1] ~ ", " ~ change.date) }}
+					</td>
+					<td class="psak-label">
+						<div class="psak-plain">{{ change.reason | e }}</div>
+						<div class="psak-plain">{{ change.explanation | e }}</div>
+					</td>
+				</tr>
+				{%- endfor %}
+			</tbody>
+		</table>
+		{%- endif %}
 	</div>
 	{%- endif %}
 

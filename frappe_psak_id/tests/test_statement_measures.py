@@ -1,5 +1,13 @@
+import csv
+import io
+import shutil
+import unicodedata
+
 import frappe
 from frappe.model.workflow import apply_workflow
+from frappe.utils import flt
+from openpyxl import load_workbook
+from pypdf import PdfReader
 
 from frappe_psak_id.psak_id.doctype.psak_id_financial_statement.psak_id_financial_statement import (
 	StatementNotReady,
@@ -8,7 +16,10 @@ from frappe_psak_id.psak_id.doctype.psak_id_management_performance_measure.psak_
 	revise_measure,
 	stop_measure,
 )
-from frappe_psak_id.psak_id.mpm import get_changes
+from frappe_psak_id.psak_id.export_statement import export_excel, export_structured
+from frappe_psak_id.psak_id.mpm import PERFORMANCE_MEASURES, get_changes
+from frappe_psak_id.psak_id.print_statement import MEASURES_STATEMENT, PRINT_FORMAT, download_pdf
+from frappe_psak_id.tests.test_export_statement import evaluate
 from frappe_psak_id.tests.test_financial_statement import (
 	close_period,
 	make_mapping,
@@ -242,3 +253,144 @@ class TestStatementMeasures(IntegrationTestCase):
 
 		self.assertEqual(types("2026-01-01", "2026-02-28"), ["Added"])
 		self.assertEqual(types("2027-01-01", "2027-01-31"), [])
+
+	def make_exported_statement(self, **values):
+		"""A measure before tax and one after tax, the second added this year."""
+		before_tax = self.make_measure()
+		after_tax = self.make_measure(
+			[
+				adjustment(
+					"Account",
+					self.severance,
+					tax_treatment="Custom Rate",
+					tax_rate=15.5,
+					explanation="=Closure of <b>one</b> branch",
+				),
+				adjustment(
+					"Account",
+					self.interest,
+					tax_treatment="No Tax Effect",
+					no_tax_reason="Permanent Difference",
+				),
+			],
+			label="Adjusted Profit",
+			base_subtotal="PL-SUB-PL",
+			valid_from="2026-02-01",
+			change_reason="Added reason",
+			change_explanation="Added effects",
+		)
+		return self.make_statement(**values), before_tax, after_tax
+
+	def test_note_of_the_pdf(self):
+		doc, _before_tax, _after_tax = self.make_exported_statement()
+		note = doc.get_print_context().measures
+		self.assertEqual(
+			[column[0] for column in note.columns],
+			[
+				"April 2026",
+				"Efek pajak penghasilan April 2026",
+				"April 2025",
+				"Efek pajak penghasilan April 2025",
+			],
+		)
+		before_tax, after_tax = note.measures
+		self.assertEqual(
+			[(row.label_en, row.amounts) for row in before_tax.rows],
+			[
+				("Operating profit or loss", ["800.000", "", "650.000", ""]),
+				(self.severance, ["200.000", "(44.000)", "50.000", "(11.000)"]),
+				("General and administrative expenses", ["200.000", "", "50.000", ""]),
+				("Adjusted Operating Profit", ["1.000.000", "(44.000)", "700.000", "(11.000)"]),
+			],
+		)
+		# After tax the effects are one more term of the amounts
+		self.assertEqual(
+			[(row.label_en, row.amounts[:2]) for row in after_tax.rows[-2:]],
+			[
+				("Income tax effect of the adjustments", ["(31.000)", ""]),
+				("Adjusted Profit", ["969.000", "(31.000)"]),
+			],
+		)
+		self.assertEqual(
+			[adjustment.tax_basis for adjustment in (*before_tax.adjustments, *after_tax.adjustments)],
+			[
+				("Tarif pajak statutori 22%", "Statutory tax rate of 22%"),
+				(
+					"Tarif pajak yang berlaku atas transaksi, 15,5%",
+					"Tax rate applicable to the transaction, 15.5%",
+				),
+				("Tanpa efek pajak: beda tetap", "No tax effect: permanent difference"),
+			],
+		)
+		self.assertEqual([change.change[1] for change in note.changes], ["Added"])
+
+		html = frappe.get_print(doc.doctype, doc.name, print_format=PRINT_FORMAT, doc=doc)
+		self.assertIn(MEASURES_STATEMENT[0], html)
+		self.assertIn("Added effects", html)
+		self.assertIn("Closure of &lt;b&gt;one&lt;/b&gt; branch", html)
+		# CI has no wkhtmltopdf; the Dev bench renders the PDF
+		if shutil.which("wkhtmltopdf"):
+			download_pdf(doc.name)
+			pages = PdfReader(io.BytesIO(frappe.local.response.filecontent)).pages
+			text = "".join(page.extract_text() for page in pages)
+			# The PDF joins "fi" into one glyph
+			self.assertIn("Adjusted Profit", unicodedata.normalize("NFKC", text))
+
+	def test_note_is_left_off_without_measures(self):
+		doc = self.make_statement()
+		self.assertIsNone(doc.get_print_context().measures)
+		html = frappe.get_print(doc.doctype, doc.name, print_format=PRINT_FORMAT, doc=doc)
+		self.assertNotIn("Ukuran Kinerja Tetapan Manajemen", html)
+		export_excel(doc.name)
+		self.assertNotIn("UKTM", load_workbook(io.BytesIO(frappe.local.response.filecontent)).sheetnames)
+
+	def test_excel_sheet_adds_up(self):
+		for comparative in ("Same Period Last Year", "None"):
+			with self.subTest(comparative=comparative):
+				frappe.db.rollback(save_point="statement_measures")
+				doc, before_tax, after_tax = self.make_exported_statement(comparative=comparative)
+				export_excel(doc.name)
+				sheet = load_workbook(io.BytesIO(frappe.local.response.filecontent))["UKTM"]
+				rows = {}
+				for row in range(1, sheet.max_row + 1):
+					rows.setdefault(sheet.cell(row, 2).value, row)
+				fields = ["amount", "tax_effect"]
+				if comparative != "None":
+					fields += ["comparative_amount", "comparative_tax_effect"]
+				for measure in (before_tax, after_tax):
+					stored = next(
+						row for row in doc.mpm_lines if row.mpm == measure.name and row.line_type == "Measure"
+					)
+					for column, field in enumerate(fields, 3):
+						cell = sheet.cell(rows[measure.label_en], column)
+						self.assertTrue(cell.value.startswith("="), field)
+						self.assertAlmostEqual(evaluate(sheet, cell.value), flt(stored.get(field)), places=2)
+				values = [cell for row in sheet.iter_rows() for cell in row if cell.value]
+				self.assertIn(MEASURES_STATEMENT[0], [cell.value for cell in values])
+				explanation = next(cell for cell in values if "Closure of" in str(cell.value))
+				# Text a user typed is never a formula
+				self.assertEqual(explanation.data_type, "s")
+
+	def test_structured_data_names_the_measure_and_adjustment(self):
+		doc, before_tax, after_tax = self.make_exported_statement()
+		export_structured(doc.name, "csv")
+		rows = [
+			row
+			for row in csv.DictReader(io.StringIO(frappe.local.response.filecontent.decode("utf-8")))
+			if row["statement"] == PERFORMANCE_MEASURES
+		]
+		self.assertEqual(len(rows), len(doc.mpm_lines))
+		self.assertEqual({row["measure"] for row in rows}, {before_tax.name, after_tax.name})
+		self.assertEqual(
+			[
+				(row["line_type"], row["line_code"], row["adjustment"], row["amount"], row["tax_effect"])
+				for row in rows[:4]
+			],
+			[
+				("Base Subtotal", "PL-SUB-OP", "", "800000.0", "0.0"),
+				("Adjustment", "", "1", "200000.0", "-44000.0"),
+				("Adjustment Line", "PL-OP-GA", "1", "200000.0", "0.0"),
+				("Measure", "", "", "1000000.0", "-44000.0"),
+			],
+		)
+		self.assertEqual(rows[3]["comparative_tax_effect"], "-11000.0")
