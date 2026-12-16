@@ -60,6 +60,13 @@ class PSAKIDFiscalMapping(Document):
 					self.account, _(self.root_type), self.fiscal_account, _(line.section)
 				)
 			)
+		# Total assets must equal ERPNext's Balance Sheet, so a balance cannot change sides
+		if section == FINANCIAL_POSITION and line.nature != self.root_type:
+			frappe.throw(
+				_("{0} is a {1} account and cannot be reported on {2}, a {3} line.").format(
+					self.account, _(self.root_type), self.fiscal_account, _(line.nature)
+				)
+			)
 
 	def _validate_related_fiscal_account(self):
 		if not self.related_fiscal_account:
