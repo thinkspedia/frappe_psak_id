@@ -7,7 +7,8 @@ its result and not by the base it starts from.
 
 ``reconcile`` gives the reconciliation paragraph 123(c) and (d) ask for: the base subtotal as the
 statement presents it, each adjustment per line of the statement with its income tax effect, and the
-measure. ``get_measures`` gives the definitions a statement on a date presents.
+measure. ``get_measures`` gives the definitions a statement on a date presents, ``get_changes`` what
+changed in them since the start of the year.
 """
 
 import frappe
@@ -46,6 +47,10 @@ DEPRECIATION_NATURES = frozenset({"Depreciation", "Amortisation", "Impairment Lo
 
 EXCLUDE = "Exclude"
 INCLUDE = "Include"
+
+ADDED = "Added"
+CHANGED = "Changed"
+STOPPED = "Stopped"
 
 STATUTORY_RATE = "Statutory Rate"
 CUSTOM_RATE = "Custom Rate"
@@ -107,37 +112,147 @@ def specified_subtotal(base_subtotal: str, adjustments, subtotals: SubtotalLines
 	return None
 
 
+def definition_error(measure, subtotals: SubtotalLines) -> str | None:
+	"""Why a definition cannot be presented, or None.
+
+	Checked when it is saved and again by each statement: report lines and the main business
+	activities of the company may change after the CFO approved it.
+	"""
+	base = subtotals.lines.get(measure.base_subtotal)
+	if not base or base.disabled:
+		return _("{0} is disabled, so statements do not present it.").format(measure.base_subtotal)
+	base_lines = subtotals.of(measure.base_subtotal)
+	for row in measure.adjustments:
+		if row.source_type != "Report Line":
+			continue
+		line = subtotals.lines.get(row.report_line)
+		if not line or line.line_type != "Line" or line.disabled:
+			return _(
+				"Row {0}: {1} must be an enabled line of the statement of profit or loss, not a subtotal."
+			).format(row.idx, row.report_line)
+		in_base = row.report_line in base_lines
+		if row.direction == EXCLUDE and not in_base:
+			return _("Row {0}: {1} is not part of {2}, so it cannot be excluded from it.").format(
+				row.idx, row.report_line, measure.base_subtotal
+			)
+		if row.direction != EXCLUDE and in_base:
+			return _("Row {0}: {1} is already part of {2}. Including it would count it twice.").format(
+				row.idx, row.report_line, measure.base_subtotal
+			)
+	specified = specified_subtotal(measure.base_subtotal, measure.adjustments, subtotals)
+	if specified:
+		return _(
+			"This definition results in {0}, a subtotal PSAK 118 specifies. Such a subtotal is not a "
+			"management-defined performance measure and needs no reconciliation."
+		).format(frappe.bold(specified))
+	return None
+
+
 def get_measures(company: str, date, periodicity: str) -> frappe._dict:
 	"""The measures a statement ending on ``date`` presents, and those it leaves out until the CFO
 	approves their definition.
 
-	A measure and its amendments are versions of one definition; the last one valid on the date
-	counts. A version that was revised is cancelled, yet still applies before its successor starts, so
-	an earlier statement that is reopened keeps the definition of its time (BR-41).
+	The last version valid on the date counts. A version that was revised is cancelled, yet still
+	applies before its successor starts, so an earlier statement that is reopened keeps the
+	definition of its time (BR-41).
 	"""
+	date, package = getdate(date), PACKAGE_FIELDS[periodicity]
+	approved, pending = [], []
+	for versions in _get_version_chains(company, date):
+		current = versions[-1]
+		if current.get(package) and not (current.stopped_from and getdate(current.stopped_from) <= date):
+			(approved if current.approved else pending).append(current.name)
+	return frappe._dict(approved=approved, pending=pending)
+
+
+def get_changes(company: str, year_start, date, periodicity: str) -> list:
+	"""The measures added, changed or no longer used from ``year_start`` to ``date``, with the reason
+	and explanation PSAK 118 paragraph 124 asks for."""
+	year_start, date, package = getdate(year_start), getdate(date), PACKAGE_FIELDS[periodicity]
+	changes = []
+	for versions in _get_version_chains(company, date):
+		current = versions[-1]
+		# Left out as a whole until the CFO approves the revision
+		if not current.approved:
+			continue
+		for index, version in enumerate(versions):
+			previous = versions[index - 1] if index else None
+			# Replaced from its own first day, so no statement used it
+			replaced = version is not current and versions[index + 1].valid_from == version.valid_from
+			presented = version.get(package) or (previous and previous.get(package))
+			if (
+				version.change_note_required
+				and presented
+				and not replaced
+				and getdate(version.valid_from) >= year_start
+			):
+				changes.append(
+					_change(
+						version,
+						CHANGED if previous else ADDED,
+						version.valid_from,
+						version.change_reason,
+						version.change_explanation,
+					)
+				)
+		if (
+			current.get(package)
+			and current.stopped_from
+			and year_start <= getdate(current.stopped_from) <= date
+		):
+			changes.append(
+				_change(current, STOPPED, current.stopped_from, current.stop_reason, current.stop_explanation)
+			)
+	return sorted(changes, key=lambda change: getdate(change.effective_date))
+
+
+def _change(version, change_type: str, effective_date, reason: str, explanation: str) -> frappe._dict:
+	return frappe._dict(
+		mpm=version.name,
+		change_type=change_type,
+		effective_date=effective_date,
+		label_id=version.label_id,
+		label_en=version.label_en,
+		reason=reason,
+		explanation=explanation,
+	)
+
+
+def _get_version_chains(company: str, date) -> list[list]:
+	"""Each measure with its amendments up to those valid on ``date``, oldest first."""
 	rows = frappe.get_all(
 		DOCTYPE,
 		filters={"company": company},
-		fields=["name", "amended_from", "docstatus", "valid_from", "stopped_from", *PACKAGE_FIELDS.values()],
+		fields=[
+			"name",
+			"amended_from",
+			"docstatus",
+			"label_id",
+			"label_en",
+			"valid_from",
+			"change_note_required",
+			"change_reason",
+			"change_explanation",
+			"stopped_from",
+			"stop_reason",
+			"stop_explanation",
+			*PACKAGE_FIELDS.values(),
+		],
 		order_by="creation asc, name asc",
 	)
 	successors = {row.amended_from: row for row in rows if row.amended_from}
-	date = getdate(date)
-	approved, pending = [], []
+	for row in rows:
+		# A cancelled version without a successor lost it when the draft was deleted
+		row.approved = row.docstatus == 1 or (row.docstatus == 2 and row.name in successors)
+	chains = []
 	for row in rows:
 		if row.amended_from or getdate(row.valid_from) > date:
 			continue
-		version = row
-		while version.name in successors and getdate(successors[version.name].valid_from) <= date:
-			version = successors[version.name]
-		if not version.get(PACKAGE_FIELDS[periodicity]):
-			continue
-		if version.stopped_from and getdate(version.stopped_from) <= date:
-			continue
-		# A cancelled version without a successor lost it when the draft was deleted
-		in_force = version.docstatus == 1 or (version.docstatus == 2 and version.name in successors)
-		(approved if in_force else pending).append(version.name)
-	return frappe._dict(approved=approved, pending=pending)
+		versions = [row]
+		while (following := successors.get(versions[-1].name)) and getdate(following.valid_from) <= date:
+			versions.append(following)
+		chains.append(versions)
+	return chains
 
 
 def reconcile(measure, statement) -> frappe._dict:
@@ -145,7 +260,8 @@ def reconcile(measure, statement) -> frappe._dict:
 
 	Amounts are signed as in the statement: income positive, expenses negative. Excluding an expense
 	therefore adds to the measure. An amount two adjustments claim is counted in the first only and
-	reported in ``overlaps``, since the reconciliation would otherwise count it twice.
+	reported in ``overlaps``, since the reconciliation would otherwise count it twice. ``misplaced``
+	lists accounts with an amount the adjustment's direction cannot take.
 	"""
 	base_lines = SubtotalLines(statement.company).of(measure.base_subtotal)
 	order = {line.line_code: index for index, line in enumerate(statement.lines)}
@@ -156,13 +272,16 @@ def reconcile(measure, statement) -> frappe._dict:
 		frappe.db.get_value("PSAK ID Company Policy", statement.company, "statutory_tax_rate")
 	)
 
-	claimed, overlaps, adjustments = {}, [], []
+	claimed, overlaps, misplaced, adjustments = {}, [], [], []
 	for row in measure.adjustments:
 		source_field = SOURCE_FIELDS[row.source_type]
-		amounts = {}
+		amounts, on_other_side = {}, False
 		for index, part in enumerate(statement.parts):
+			if part[source_field] != row.get(source_field):
+				continue
 			in_base = part.report_line in base_lines
-			if part[source_field] != row.get(source_field) or in_base != (row.direction == EXCLUDE):
+			if in_base != (row.direction == EXCLUDE):
+				on_other_side = True
 				continue
 			if index in claimed:
 				overlaps.append(
@@ -174,6 +293,9 @@ def reconcile(measure, statement) -> frappe._dict:
 			claimed[index] = row.idx
 			sign = -base_lines[part.report_line] if in_base else 1
 			amounts[part.report_line] = flt(amounts.get(part.report_line)) + sign * flt(part.amount)
+		# An expense nature is often spread over lines inside and outside the base; an account is not
+		if row.source_type == "Account" and on_other_side and not amounts:
+			misplaced.append(frappe._dict(row=row.idx, account=row.account))
 		amount = flt(sum(amounts.values()), 2)
 		rate = _tax_rate(row, statutory_rate)
 		adjustments.append(
@@ -206,6 +328,7 @@ def reconcile(measure, statement) -> frappe._dict:
 		after_tax=after_tax,
 		amount=flt(total, 2),
 		overlaps=overlaps,
+		misplaced=misplaced,
 	)
 
 

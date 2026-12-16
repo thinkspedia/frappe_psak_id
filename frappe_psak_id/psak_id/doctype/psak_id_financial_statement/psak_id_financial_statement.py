@@ -4,7 +4,8 @@
 """The PSAK 118 financial statements of one company and period, reviewed and made final as one
 package (BR-42): the statement of financial position, profit or loss and other comprehensive
 income and, in a quarterly or annual package, the statements of cash flows and of changes in
-equity from the start of the fiscal year.
+equity from the start of the fiscal year, and the management-defined performance measures the CFO
+approved, reconciled to the statement of profit or loss.
 
 Recompute fills the lines from the statement engines and records the checks of the Mapping
 Control. The workflow (fixture ``PSAK ID Financial Statement``) moves it from Draft through
@@ -49,7 +50,21 @@ from frappe_psak_id.psak_id.checks import (
 	is_transition_period,
 	run_checks,
 )
-from frappe_psak_id.psak_id.financial_position import compute_financial_position, prior_year_end
+from frappe_psak_id.psak_id.financial_position import (
+	compute_financial_position,
+	fiscal_year_start,
+	prior_year_end,
+)
+from frappe_psak_id.psak_id.mpm import (
+	DOCTYPE as MEASURE,
+)
+from frappe_psak_id.psak_id.mpm import (
+	SubtotalLines,
+	definition_error,
+	get_changes,
+	get_measures,
+	reconcile,
+)
 from frappe_psak_id.psak_id.report_lines import (
 	CASH_FLOW,
 	FINANCIAL_POSITION,
@@ -57,9 +72,11 @@ from frappe_psak_id.psak_id.report_lines import (
 	PROFIT_OR_LOSS,
 )
 from frappe_psak_id.psak_id.statement import (
+	CONTINUING_OPERATIONS_LINE,
 	DISABLED_LINE,
 	NO_MATCHING_CONDITION,
 	NOT_MAPPED,
+	PROFIT_OR_LOSS_LINE,
 	check_read_access,
 	compute,
 )
@@ -80,6 +97,12 @@ PERIOD_MONTHS = {"Monthly": 1, "Quarterly": 3, "Annual": 12}
 # The periodicity of the cash flow checks of each package that presents cash flows (BR-42)
 CASH_FLOW_PERIODICITIES = {"Quarterly": "Quarterly", "Annual": "Yearly"}
 REOPEN_ROLES = ("PSAK ID - Accounting - Head", "PSAK ID - CFO")
+# The rows of a measure in the reconciliation: its base subtotal, each adjustment followed by the lines
+# of the statement it comes from, and the measure
+MPM_BASE = "Base Subtotal"
+MPM_ADJUSTMENT = "Adjustment"
+MPM_ADJUSTMENT_LINE = "Adjustment Line"
+MPM_MEASURE = "Measure"
 UNMAPPED_CHECKS = (NOT_MAPPED, NO_MATCHING_CONDITION, DISABLED_LINE)
 
 
@@ -152,6 +175,7 @@ class PSAKIDFinancialStatement(Document):
 		self._set_transition_lines(result.restated)
 		self._set_non_cash_transactions(cash_flows)
 		self._set_equity_lines(equity, prior_equity)
+		self._set_measures(current, comparative)
 
 		issues = result.issues + financial_position_issues(position, CURRENT)
 		if cash_flows:
@@ -183,7 +207,9 @@ class PSAKIDFinancialStatement(Document):
 		self.flags.comprehensive_income_difference = sum(
 			flt(issue.amount) for issue in issues if issue.check == COMPREHENSIVE_INCOME_DIFFERENCE
 		)
-		self.blocking_issues = len([issue for issue in issues if issue.severity == BLOCKING])
+		self.blocking_issues = len([issue for issue in issues if issue.severity == BLOCKING]) + len(
+			self.flags.measure_errors
+		)
 		self.other_items_warnings = "\n".join(
 			_("{0}: {1} is above the threshold of {2}.").format(
 				issue.report_line, self._money(abs(issue.amount)), self._money(issue.threshold)
@@ -315,6 +341,124 @@ class PSAKIDFinancialStatement(Document):
 						"comparative_amount": flt(prior.amounts.get(component)) if prior else 0,
 					},
 				)
+
+	def _set_measures(self, current, comparative):
+		"""The management-defined performance measures approved for this package, each reconciled to its
+		subtotal in the current and the comparative statement with the same definition (BR-39, BR-40),
+		and what changed in them this fiscal year (BR-41)."""
+		self.set("mpm_lines", [])
+		measures = get_measures(self.company, self.to_date, self.periodicity)
+		errors, warnings = [], []
+		subtotals = SubtotalLines(self.company) if measures.approved else None
+		for name in measures.approved:
+			measure = frappe.get_doc(MEASURE, name)
+			error = definition_error(measure, subtotals)
+			if error:
+				errors.append(
+					_("{0} ({1}) no longer fits the statement. Revise it. {2}").format(
+						measure.label_en, name, strip_text(error)
+					)
+				)
+				continue
+			result = reconcile(measure, current)
+			prior = reconcile(measure, comparative) if comparative else None
+			self._append_measure(measure, result, prior, current, comparative, errors)
+			for reconciliation in (result, prior) if prior else (result,):
+				for overlap in reconciliation.overlaps:
+					errors.append(
+						_("{0} ({1}): rows {2} and {3} both adjust {4}. Revise the measure.").format(
+							measure.label_en, name, *overlap.rows, overlap.account
+						)
+					)
+				for row in reconciliation.misplaced:
+					warnings.append(
+						_(
+							"{0} ({1}): row {2} has no effect, because {3} is on the other side of the base "
+							"subtotal. Check its direction."
+						).format(measure.label_en, name, row.row, row.account)
+					)
+		for name in measures.pending:
+			label = frappe.db.get_value(MEASURE, name, "label_en")
+			warnings.append(_("{0} ({1}) is left out until the CFO approves it.").format(label, name))
+		self.set(
+			"mpm_changes",
+			get_changes(
+				self.company, fiscal_year_start(self.company, self.to_date), self.to_date, self.periodicity
+			),
+		)
+		# Like the restated position, the errors have no field: the messages are built from this flag
+		self.flags.measure_errors = list(dict.fromkeys(errors))
+		self.mpm_warnings = "\n".join(dict.fromkeys(warnings))
+
+	def _append_measure(self, measure, result, prior, current, comparative, errors):
+		lines = {line.line_code: line for line in current.lines}
+		prior_lines = {line.line_code: line for line in comparative.lines} if comparative else {}
+
+		def append(line_type, source, amounts, report_line=None, **values):
+			self.append(
+				"mpm_lines",
+				{
+					"mpm": measure.name,
+					"line_type": line_type,
+					"report_line": report_line,
+					"label_id": source.label_id,
+					"label_en": source.label_en,
+					"amount": amounts[0],
+					"comparative_amount": amounts[1],
+					# As they are read back, so that approval compares equal rows
+					"adjustment": 0,
+					"tax_effect": 0,
+					"comparative_tax_effect": 0,
+					**values,
+				},
+			)
+
+		base = measure.base_subtotal
+		if lines[base].hidden and (not prior_lines or prior_lines[base].hidden):
+			if base == CONTINUING_OPERATIONS_LINE:
+				# Without discontinued operations it equals profit or loss, which is presented instead
+				base = PROFIT_OR_LOSS_LINE
+			else:
+				errors.append(
+					_(
+						"{0} ({1}) is reconciled to {2}, which this statement does not present. Revise the "
+						"measure with another base subtotal."
+					).format(measure.label_en, measure.name, lines[base].label_en)
+				)
+		append(MPM_BASE, lines[base], (result.base_amount, prior.base_amount if prior else 0), base)
+
+		tax_effects = [0.0, 0.0]
+		for index, row in enumerate(result.adjustments):
+			prior_row = prior.adjustments[index] if prior else None
+			row_effects = (row.tax_effect, prior_row.tax_effect if prior_row else 0)
+			tax_effects = [total + effect for total, effect in zip(tax_effects, row_effects, strict=True)]
+			append(
+				MPM_ADJUSTMENT,
+				row,
+				(row.amount, prior_row.amount if prior_row else 0),
+				adjustment=row.idx,
+				tax_effect=row_effects[0],
+				comparative_tax_effect=row_effects[1],
+				tax_rate=row.tax_rate,
+			)
+			parts = {line.report_line: line.amount for line in row.lines}
+			prior_parts = {line.report_line: line.amount for line in prior_row.lines} if prior_row else {}
+			for code, line in lines.items():
+				if code in parts or code in prior_parts:
+					append(
+						MPM_ADJUSTMENT_LINE,
+						line,
+						(flt(parts.get(code)), flt(prior_parts.get(code))),
+						code,
+						adjustment=row.idx,
+					)
+		append(
+			MPM_MEASURE,
+			measure,
+			(result.amount, prior.amount if prior else 0),
+			tax_effect=tax_effects[0],
+			comparative_tax_effect=tax_effects[1],
+		)
 
 	def _set_non_cash_transactions(self, cash_flows):
 		"""The investing and financing transactions without cash, left out of the cash flows and
@@ -510,7 +654,7 @@ class PSAKIDFinancialStatement(Document):
 					"year's accounts in Mapping Control."
 				).format(self._money(self.restatement_difference))
 			)
-		return messages
+		return messages + (self.flags.measure_errors or [])
 
 	def _money(self, amount) -> str:
 		return fmt_money(flt(amount), currency=self.currency)
@@ -633,17 +777,31 @@ class PSAKIDFinancialStatement(Document):
 		changed = sorted(
 			set(_changed_lines(self.lines, fresh.lines, "report_line"))
 			| set(_changed_lines(self.equity_lines, fresh.equity_lines, "movement_line", "component"))
+			| set(
+				_changed_lines(
+					self.mpm_lines,
+					fresh.mpm_lines,
+					"mpm",
+					"line_type",
+					"adjustment",
+					"report_line",
+					"tax_effect",
+					"comparative_tax_effect",
+				)
+			)
 		)
 		if (
 			changed
 			or len(fresh.lines) != len(self.lines)
 			or len(fresh.equity_lines) != len(self.equity_lines)
+			or len(fresh.mpm_lines) != len(self.mpm_lines)
+			or len(fresh.mpm_changes) != len(self.mpm_changes)
 			or fresh.blocking_issues
 		):
 			frappe.throw(
 				_(
-					"The ledger changed after the statement was reviewed ({0}). Send it back to Draft, where "
-					"it is recomputed on the next review."
+					"The ledger or a performance measure changed after the statement was reviewed ({0}). Send "
+					"it back to Draft, where it is recomputed on the next review."
 				).format(", ".join(changed) or _("check results")),
 				title=_("The amounts no longer match the ledger"),
 			)

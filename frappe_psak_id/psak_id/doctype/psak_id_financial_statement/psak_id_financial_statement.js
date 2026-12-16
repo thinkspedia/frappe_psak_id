@@ -162,6 +162,10 @@ function show_check_results(frm) {
 		])}</div>`;
 		color = "green";
 	}
+	if (frm.doc.mpm_warnings) {
+		message += `<div class="small">${escape(frm.doc.mpm_warnings)}</div>`;
+		if (color === "green") color = "orange";
+	}
 	// The preparer reads why the statement came back where they open it
 	if (frm.doc.docstatus === 0 && frm.doc.return_reason) {
 		message += `<div class="small">${__("Sent back: {0}", [

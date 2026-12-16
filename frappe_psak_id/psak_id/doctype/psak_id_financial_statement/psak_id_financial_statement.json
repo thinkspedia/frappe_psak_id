@@ -32,6 +32,7 @@
   "check_messages",
   "other_items_warnings",
   "equity_other_warnings",
+  "mpm_warnings",
   "section_lines",
   "lines",
   "section_nature",
@@ -40,6 +41,9 @@
   "non_cash_transactions",
   "section_equity",
   "equity_lines",
+  "section_mpm",
+  "mpm_lines",
+  "mpm_changes",
   "section_transition",
   "is_transition",
   "psak201_profit_or_loss",
@@ -450,6 +454,35 @@
    "fieldname": "equity_other_note",
    "fieldtype": "Small Text",
    "label": "Other Changes in Equity Explanation"
+  },
+  {
+   "fieldname": "mpm_warnings",
+   "fieldtype": "Small Text",
+   "label": "Performance Measure Warnings",
+   "no_copy": 1,
+   "read_only": 1
+  },
+  {
+   "depends_on": "eval:(doc.mpm_lines || []).length || (doc.mpm_changes || []).length",
+   "description": "Each measure reconciled to its subtotal in the statement of profit or loss. The definitions are approved by the CFO in PSAK ID Management Performance Measure.",
+   "fieldname": "section_mpm",
+   "fieldtype": "Section Break",
+   "label": "Management-Defined Performance Measures"
+  },
+  {
+   "fieldname": "mpm_lines",
+   "fieldtype": "Table",
+   "label": "Reconciliation",
+   "options": "PSAK ID Statement MPM Line",
+   "read_only": 1
+  },
+  {
+   "depends_on": "eval:(doc.mpm_changes || []).length",
+   "fieldname": "mpm_changes",
+   "fieldtype": "Table",
+   "label": "Changes in This Fiscal Year",
+   "options": "PSAK ID Statement MPM Change",
+   "read_only": 1
   }
  ],
  "grid_page_length": 50,
@@ -457,7 +490,7 @@
  "is_submittable": 1,
  "link_display_mode": "Search",
  "links": [],
- "modified": "2026-12-15 09:31:23.354426",
+ "modified": "2026-12-16 13:37:24.211141",
  "modified_by": "Administrator",
  "module": "PSAK ID",
  "name": "PSAK ID Financial Statement",

@@ -1,0 +1,125 @@
+{
+ "actions": [],
+ "allow_bulk_edit": 1,
+ "allow_rename": 1,
+ "creation": "2026-12-16 13:37:23.679341",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "mpm",
+  "line_type",
+  "adjustment",
+  "report_line",
+  "label_id",
+  "label_en",
+  "amount",
+  "tax_effect",
+  "comparative_amount",
+  "comparative_tax_effect",
+  "tax_rate"
+ ],
+ "fields": [
+  {
+   "description": "The version of the definition the amounts were computed with.",
+   "fieldname": "mpm",
+   "fieldtype": "Data",
+   "label": "Measure",
+   "read_only": 1
+  },
+  {
+   "columns": 1,
+   "fieldname": "line_type",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Line Type",
+   "read_only": 1
+  },
+  {
+   "description": "The row of the adjustment in the definition.",
+   "fieldname": "adjustment",
+   "fieldtype": "Int",
+   "label": "Adjustment",
+   "read_only": 1
+  },
+  {
+   "fieldname": "report_line",
+   "fieldtype": "Link",
+   "label": "Report Line",
+   "options": "PSAK ID Report Line",
+   "read_only": 1
+  },
+  {
+   "columns": 3,
+   "fieldname": "label_id",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Label (Indonesian)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "label_en",
+   "fieldtype": "Data",
+   "label": "Label (English)",
+   "read_only": 1
+  },
+  {
+   "columns": 2,
+   "fieldname": "amount",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Amount",
+   "options": "currency",
+   "read_only": 1
+  },
+  {
+   "columns": 1,
+   "fieldname": "tax_effect",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Income Tax Effect",
+   "options": "currency",
+   "read_only": 1
+  },
+  {
+   "columns": 2,
+   "fieldname": "comparative_amount",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Comparative Amount",
+   "options": "currency",
+   "read_only": 1
+  },
+  {
+   "columns": 1,
+   "fieldname": "comparative_tax_effect",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Comparative Income Tax Effect",
+   "options": "currency",
+   "read_only": 1
+  },
+  {
+   "fieldname": "tax_rate",
+   "fieldtype": "Percent",
+   "label": "Tax Rate",
+   "read_only": 1
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "istable": 1,
+ "link_display_mode": "Search",
+ "links": [],
+ "modified": "2026-12-16 13:37:23.679341",
+ "modified_by": "Administrator",
+ "module": "PSAK ID",
+ "name": "PSAK ID Statement MPM Line",
+ "owner": "Administrator",
+ "permissions": [],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": []
+}
