@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PSAK ID VERSION\n"
 "Report-Msgid-Bugs-To: helpdesk@thinkspedia.com\n"
-"POT-Creation-Date: 2026-12-15 05:26+0000\n"
+"POT-Creation-Date: 2026-12-16 07:33+0000\n"
 "PO-Revision-Date: 2026-11-23 12:08+0000\n"
 "Last-Translator: helpdesk@thinkspedia.com\n"
 "Language: id\n"
@@ -44,6 +44,16 @@ msgstr "Laporan Final tidak dibatalkan. Gunakan Buka Kembali: versi ini tetap di
 msgid "A line cannot take its amount from itself."
 msgstr "Pos tidak dapat mengambil jumlah dari dirinya sendiri."
 
+#. Description of the 'Report Line' (Link) field in DocType 'PSAK ID MPM
+#. Adjustment'
+#: frappe_psak_id/psak_id/doctype/psak_id_mpm_adjustment/psak_id_mpm_adjustment.json:67
+msgid "A line of the statement of profit or loss, not a subtotal."
+msgstr "Pos laporan laba rugi, bukan subtotal."
+
+#: frappe_psak_id/psak_id/doctype/psak_id_management_performance_measure/psak_id_management_performance_measure.py:58
+msgid "A measure is approved only by the CFO, after it is sent for approval."
+msgstr "Ukuran kinerja hanya disetujui CFO, setelah diajukan untuk persetujuan."
+
 #. Description of the 'Report Line' (Link) field in DocType 'PSAK ID Account
 #. Mapping'
 #: frappe_psak_id/psak_id/doctype/psak_id_account_mapping/psak_id_account_mapping.json:73
@@ -79,8 +89,13 @@ msgid "Above the threshold of {0}. Explain it in a quarterly or yearly package, 
 msgstr "Di atas ambang {0}. Jelaskan di paket kuartalan atau tahunan, atau atur pos arus kas pada pemetaan akun ekuitasnya agar perubahan ini masuk pos yang spesifik."
 
 #. Label of the account (Link) field in DocType 'PSAK ID Account Mapping'
+#. Option for the 'Source Type' (Select) field in DocType 'PSAK ID MPM
+#. Adjustment'
+#. Label of the account (Link) field in DocType 'PSAK ID MPM Adjustment'
 #. Label of the account (Link) field in DocType 'PSAK ID Non-cash Transaction'
 #: frappe_psak_id/psak_id/doctype/psak_id_account_mapping/psak_id_account_mapping.json:57
+#: frappe_psak_id/psak_id/doctype/psak_id_mpm_adjustment/psak_id_mpm_adjustment.json:62
+#: frappe_psak_id/psak_id/doctype/psak_id_mpm_adjustment/psak_id_mpm_adjustment.json:81
 #: frappe_psak_id/psak_id/doctype/psak_id_non_cash_transaction/psak_id_non_cash_transaction.json:48
 msgid "Account"
 msgstr "Akun"
@@ -139,6 +154,12 @@ msgstr "Tambah Pemetaan Fallback"
 msgid "Add Mapping"
 msgstr "Tambah Pemetaan"
 
+#. Label of the adjustments (Table) field in DocType 'PSAK ID Management
+#. Performance Measure'
+#: frappe_psak_id/psak_id/doctype/psak_id_management_performance_measure/psak_id_management_performance_measure.json:159
+msgid "Adjustments"
+msgstr "Penyesuaian"
+
 #. Label of the adoption_date (Date) field in DocType 'PSAK ID Company Policy'
 #: frappe_psak_id/psak_id/doctype/psak_id_company_policy/psak_id_company_policy.json:70
 msgid "Adoption Date"
@@ -164,9 +185,18 @@ msgstr "Semua cek lulus. Jumlah di atas ambang sudah dijelaskan. Dihitung pada {
 msgid "All checks pass. Computed on {0}."
 msgstr "Semua pemeriksaan lolos. Dihitung pada {0}."
 
+#. Description of the 'What Changed and Its Effects' (Small Text) field in
+#. DocType 'PSAK ID Management Performance Measure'
+#: frappe_psak_id/psak_id/doctype/psak_id_management_performance_measure/psak_id_management_performance_measure.json:191
+msgid "Also say so here when comparative amounts could not be restated."
+msgstr "Sebutkan juga di sini bila angka komparatif tidak dapat disajikan kembali."
+
 #. Label of the amended_from (Link) field in DocType 'PSAK ID Financial
 #. Statement'
+#. Label of the amended_from (Link) field in DocType 'PSAK ID Management
+#. Performance Measure'
 #: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.json:153
+#: frappe_psak_id/psak_id/doctype/psak_id_management_performance_measure/psak_id_management_performance_measure.json:233
 msgid "Amended From"
 msgstr "Diamandemen Dari"
 
@@ -176,9 +206,12 @@ msgstr "Diamandemen Dari"
 #. Nature Line'
 #. Option for the 'Expense Nature' (Select) field in DocType 'PSAK ID Mapping
 #. Template Row'
+#. Option for the 'Expense Nature' (Select) field in DocType 'PSAK ID MPM
+#. Adjustment'
 #: frappe_psak_id/psak_id/doctype/psak_id_account_mapping/psak_id_account_mapping.json:163
 #: frappe_psak_id/psak_id/doctype/psak_id_expense_nature_line/psak_id_expense_nature_line.json:24
 #: frappe_psak_id/psak_id/doctype/psak_id_mapping_template_row/psak_id_mapping_template_row.json:64
+#: frappe_psak_id/psak_id/doctype/psak_id_mpm_adjustment/psak_id_mpm_adjustment.json:93
 msgid "Amortisation"
 msgstr "Amortisasi"
 
@@ -217,6 +250,16 @@ msgstr "Pos Lain-lain yang melebihi ambang wajib dijelaskan di catatan sebelum l
 msgid "An account of the company (not a group)."
 msgstr "Akun perusahaan (bukan grup)."
 
+#: frappe_psak_id/psak_id/doctype/psak_id_management_performance_measure/psak_id_management_performance_measure.py:67
+msgid "An approved measure is not cancelled. Use Revise to change it or Stop Using to end it: both keep this version."
+msgstr "Ukuran kinerja yang sudah disetujui tidak dibatalkan. Gunakan Revisi untuk mengubahnya atau Hentikan Pemakaian untuk mengakhirinya: versi ini tetap tersimpan."
+
+#. Description of the 'Account' (Link) field in DocType 'PSAK ID MPM
+#. Adjustment'
+#: frappe_psak_id/psak_id/doctype/psak_id_mpm_adjustment/psak_id_mpm_adjustment.json:77
+msgid "An income or expense account of the company (not a group)."
+msgstr "Akun pendapatan atau beban milik perusahaan (bukan grup)."
+
 #. Option for the 'Periodicity' (Select) field in DocType 'PSAK ID Financial
 #. Statement'
 #: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.json:90
@@ -244,21 +287,42 @@ msgstr "Terapkan {0} ke Perusahaan"
 
 #. Label of the section_approval (Section Break) field in DocType 'PSAK ID
 #. Financial Statement'
+#. Label of the section_break_approval (Section Break) field in DocType 'PSAK
+#. ID Management Performance Measure'
 #: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.json:246
+#: frappe_psak_id/psak_id/doctype/psak_id_management_performance_measure/psak_id_management_performance_measure.json:201
 msgid "Approval"
 msgstr "Persetujuan"
 
 #. Label of the approved_by (Link) field in DocType 'PSAK ID Financial
 #. Statement'
+#. Label of the approved_by (Link) field in DocType 'PSAK ID Management
+#. Performance Measure'
 #: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.json:267
+#: frappe_psak_id/psak_id/doctype/psak_id_management_performance_measure/psak_id_management_performance_measure.json:206
 msgid "Approved By"
 msgstr "Disetujui Oleh"
 
 #. Label of the approved_on (Datetime) field in DocType 'PSAK ID Financial
 #. Statement'
+#. Label of the approved_on (Datetime) field in DocType 'PSAK ID Management
+#. Performance Measure'
 #: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.json:275
+#: frappe_psak_id/psak_id/doctype/psak_id_management_performance_measure/psak_id_management_performance_measure.json:214
 msgid "Approved On"
 msgstr "Disetujui Pada"
+
+#. Description of the 'Label (English)' (Data) field in DocType 'PSAK ID MPM
+#. Adjustment'
+#: frappe_psak_id/psak_id/doctype/psak_id_mpm_adjustment/psak_id_mpm_adjustment.json:35
+msgid "As printed in the English statement, for example Depreciation."
+msgstr "Seperti tercetak di laporan berbahasa Inggris, misalnya Depreciation."
+
+#. Description of the 'Label (Indonesian)' (Data) field in DocType 'PSAK ID MPM
+#. Adjustment'
+#: frappe_psak_id/psak_id/doctype/psak_id_mpm_adjustment/psak_id_mpm_adjustment.json:27
+msgid "As printed in the reconciliation, for example Penyusutan."
+msgstr "Seperti tercetak di rekonsiliasi, misalnya Penyusutan."
 
 #. Option for the 'Applies To' (Select) field in DocType 'PSAK ID Mapping
 #. Template Row'
@@ -313,6 +377,12 @@ msgstr "Akun neraca: pos arus kas tempat mutasinya disajikan. Akun pendapatan da
 msgid "Balance sheet rows: the line of decreases of the account, when they are presented apart."
 msgstr "Baris neraca: pos untuk penurunan akun, bila disajikan terpisah."
 
+#. Label of the base_subtotal (Link) field in DocType 'PSAK ID Management
+#. Performance Measure'
+#: frappe_psak_id/psak_id/doctype/psak_id_management_performance_measure/psak_id_management_performance_measure.json:82
+msgid "Base Subtotal"
+msgstr "Subtotal Acuan"
+
 #: frappe_psak_id/psak_id/report/psak_id_mapping_control/psak_id_mapping_control.py:249
 msgid "Blocking"
 msgstr "Memblokir"
@@ -323,6 +393,10 @@ msgstr "Memblokir"
 #: frappe_psak_id/psak_id/report/psak_id_mapping_control/psak_id_mapping_control.py:267
 msgid "Blocking Issues"
 msgstr "Masalah yang Memblokir"
+
+#: frappe_psak_id/psak_id/doctype/psak_id_management_performance_measure/psak_id_management_performance_measure.js:150
+msgid "Both are printed in the statements of that year."
+msgstr "Keduanya tercetak di laporan tahun tersebut."
 
 #. Option for the 'Expense Presentation' (Select) field in DocType 'PSAK ID
 #. Company Policy'
@@ -415,6 +489,18 @@ msgstr "Kategori"
 msgid "Change History"
 msgstr "Riwayat Perubahan"
 
+#. Label of the change_note_required (Check) field in DocType 'PSAK ID
+#. Management Performance Measure'
+#: frappe_psak_id/psak_id/doctype/psak_id_management_performance_measure/psak_id_management_performance_measure.json:175
+msgid "Change Note Required"
+msgstr "Catatan Perubahan Wajib"
+
+#. Label of the section_break_change (Section Break) field in DocType 'PSAK ID
+#. Management Performance Measure'
+#: frappe_psak_id/psak_id/doctype/psak_id_management_performance_measure/psak_id_management_performance_measure.json:168
+msgid "Change to This Measure"
+msgstr "Perubahan Ukuran Kinerja"
+
 #. Label of the section_equity (Section Break) field in DocType 'PSAK ID
 #. Financial Statement'
 #. Label of the equity_lines (Table) field in DocType 'PSAK ID Financial
@@ -454,6 +540,15 @@ msgstr "Cek lulus. Perubahan ekuitas lainnya di atas ambang: jelaskan di Penjela
 #: frappe_psak_id/psak_id/export_statement.py:142
 msgid "Choose Excel or CSV."
 msgstr "Pilih Excel atau CSV."
+
+#: frappe_psak_id/psak_id/doctype/psak_id_management_performance_measure/psak_id_management_performance_measure.py:114
+#, python-brace-format
+msgid "Choose a subtotal that PSAK 118 specifies as the base, such as gross profit, operating profit or loss, or profit or loss. {0} is not one of them."
+msgstr "Pilih subtotal yang ditetapkan PSAK 118 sebagai acuan, misalnya laba bruto, laba (rugi) operasi, atau laba (rugi). {0} tidak termasuk."
+
+#: frappe_psak_id/psak_id/doctype/psak_id_management_performance_measure/psak_id_management_performance_measure.py:76
+msgid "Choose at least one kind of statement that presents this measure."
+msgstr "Pilih minimal satu jenis laporan yang menyajikan ukuran kinerja ini."
 
 #: frappe_psak_id/psak_id/doctype/psak_id_account_mapping/psak_id_account_mapping.py:171
 msgid "Choose the Cash Flow Line before a separate line for decreases."
@@ -540,9 +635,12 @@ msgstr "Ekuitas akhir laporan perubahan ekuitas dikurangi jumlah ekuitas di lapo
 #. Label of the company (Link) field in DocType 'PSAK ID Account Mapping'
 #. Label of the company (Link) field in DocType 'PSAK ID Company Policy'
 #. Label of the company (Link) field in DocType 'PSAK ID Financial Statement'
+#. Label of the company (Link) field in DocType 'PSAK ID Management Performance
+#. Measure'
 #: frappe_psak_id/psak_id/doctype/psak_id_account_mapping/psak_id_account_mapping.json:46
 #: frappe_psak_id/psak_id/doctype/psak_id_company_policy/psak_id_company_policy.json:45
 #: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.json:80
+#: frappe_psak_id/psak_id/doctype/psak_id_management_performance_measure/psak_id_management_performance_measure.json:54
 #: frappe_psak_id/psak_id/doctype/psak_id_mapping_template/psak_id_mapping_template.js:48
 #: frappe_psak_id/psak_id/report/psak_118_cash_flows/psak_118_cash_flows.js:10
 #: frappe_psak_id/psak_id/report/psak_118_cash_flows/psak_118_cash_flows.py:53
@@ -687,6 +785,12 @@ msgstr "Mata Uang"
 msgid "Current"
 msgstr "Lancar"
 
+#. Option for the 'Tax Treatment' (Select) field in DocType 'PSAK ID MPM
+#. Adjustment'
+#: frappe_psak_id/psak_id/doctype/psak_id_mpm_adjustment/psak_id_mpm_adjustment.json:107
+msgid "Custom Rate"
+msgstr "Tarif Khusus"
+
 #: frappe_psak_id/psak_id/report/psak_118_financial_position/psak_118_financial_position.js:18
 #: frappe_psak_id/psak_id/report/psak_118_financial_position/psak_118_financial_position.py:54
 msgid "Date"
@@ -709,9 +813,12 @@ msgstr "Default dari kebijakan perusahaan. Nilai disimpan penuh; satuan hanya un
 #. Nature Line'
 #. Option for the 'Expense Nature' (Select) field in DocType 'PSAK ID Mapping
 #. Template Row'
+#. Option for the 'Expense Nature' (Select) field in DocType 'PSAK ID MPM
+#. Adjustment'
 #: frappe_psak_id/psak_id/doctype/psak_id_account_mapping/psak_id_account_mapping.json:163
 #: frappe_psak_id/psak_id/doctype/psak_id_expense_nature_line/psak_id_expense_nature_line.json:24
 #: frappe_psak_id/psak_id/doctype/psak_id_mapping_template_row/psak_id_mapping_template_row.json:64
+#: frappe_psak_id/psak_id/doctype/psak_id_mpm_adjustment/psak_id_mpm_adjustment.json:93
 msgid "Depreciation"
 msgstr "Penyusutan"
 
@@ -736,10 +843,21 @@ msgstr "Selisih ke Neraca ERPNext"
 msgid "Difference to ERPNext Profit and Loss"
 msgstr "Selisih ke Laba Rugi ERPNext"
 
+#. Label of the direction (Select) field in DocType 'PSAK ID MPM Adjustment'
+#: frappe_psak_id/psak_id/doctype/psak_id_mpm_adjustment/psak_id_mpm_adjustment.json:47
+msgid "Direction"
+msgstr "Arah"
+
 #. Label of the disabled (Check) field in DocType 'PSAK ID Report Line'
 #: frappe_psak_id/psak_id/doctype/psak_id_report_line/psak_id_report_line.json:175
 msgid "Disabled"
 msgstr "Nonaktif"
+
+#. Description of the 'Reason for No Tax Effect' (Select) field in DocType
+#. 'PSAK ID MPM Adjustment'
+#: frappe_psak_id/psak_id/doctype/psak_id_mpm_adjustment/psak_id_mpm_adjustment.json:120
+msgid "Disclosed with the reconciliation. When income under final tax is excluded, also exclude its final tax expense as a separate adjustment."
+msgstr "Diungkapkan bersama rekonsiliasi. Bila penghasilan yang dikenai pajak final dikeluarkan, keluarkan juga beban pajak finalnya sebagai penyesuaian tersendiri."
 
 #. Option for the 'Category' (Select) field in DocType 'PSAK ID Report Line'
 #: frappe_psak_id/psak_id/doctype/psak_id_report_line/psak_id_report_line.json:76
@@ -760,15 +878,25 @@ msgstr "Neraca ERPNext"
 msgid "ERPNext Profit and Loss"
 msgstr "Laba Rugi ERPNext"
 
+#. Label of the stop_explanation (Small Text) field in DocType 'PSAK ID
+#. Management Performance Measure'
+#: frappe_psak_id/psak_id/doctype/psak_id_management_performance_measure/psak_id_management_performance_measure.js:147
+#: frappe_psak_id/psak_id/doctype/psak_id_management_performance_measure/psak_id_management_performance_measure.json:293
+msgid "Effects of Stopping"
+msgstr "Dampak Penghentian"
+
 #. Option for the 'Expense Nature' (Select) field in DocType 'PSAK ID Account
 #. Mapping'
 #. Option for the 'Expense Nature' (Select) field in DocType 'PSAK ID Expense
 #. Nature Line'
 #. Option for the 'Expense Nature' (Select) field in DocType 'PSAK ID Mapping
 #. Template Row'
+#. Option for the 'Expense Nature' (Select) field in DocType 'PSAK ID MPM
+#. Adjustment'
 #: frappe_psak_id/psak_id/doctype/psak_id_account_mapping/psak_id_account_mapping.json:163
 #: frappe_psak_id/psak_id/doctype/psak_id_expense_nature_line/psak_id_expense_nature_line.json:24
 #: frappe_psak_id/psak_id/doctype/psak_id_mapping_template_row/psak_id_mapping_template_row.json:64
+#: frappe_psak_id/psak_id/doctype/psak_id_mpm_adjustment/psak_id_mpm_adjustment.json:93
 msgid "Employee Benefits"
 msgstr "Imbalan Kerja"
 
@@ -819,9 +947,27 @@ msgstr "Selisih ekuitas"
 msgid "Equity in the Statement of Financial Position"
 msgstr "Ekuitas di Laporan Posisi Keuangan"
 
+#. Description of the 'Expense Nature' (Select) field in DocType 'PSAK ID MPM
+#. Adjustment'
+#: frappe_psak_id/psak_id/doctype/psak_id_mpm_adjustment/psak_id_mpm_adjustment.json:87
+msgid "Every expense mapped with this nature."
+msgstr "Semua beban yang dipetakan dengan sifat ini."
+
 #: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.js:64
 msgid "Excel"
 msgstr "Excel"
+
+#. Option for the 'Direction' (Select) field in DocType 'PSAK ID MPM
+#. Adjustment'
+#: frappe_psak_id/psak_id/doctype/psak_id_mpm_adjustment/psak_id_mpm_adjustment.json:48
+msgid "Exclude"
+msgstr "Keluarkan"
+
+#. Description of the 'Direction' (Select) field in DocType 'PSAK ID MPM
+#. Adjustment'
+#: frappe_psak_id/psak_id/doctype/psak_id_mpm_adjustment/psak_id_mpm_adjustment.json:43
+msgid "Exclude takes an amount out of the base subtotal. Include brings in an amount the base subtotal leaves out."
+msgstr "Keluarkan mengambil suatu jumlah dari subtotal acuan. Masukkan menambahkan jumlah yang tidak ada di subtotal acuan."
 
 #. Option for the 'Applies To' (Select) field in DocType 'PSAK ID Mapping
 #. Template Row'
@@ -835,9 +981,14 @@ msgstr "Beban"
 #. Nature Line'
 #. Label of the expense_nature (Select) field in DocType 'PSAK ID Mapping
 #. Template Row'
+#. Option for the 'Source Type' (Select) field in DocType 'PSAK ID MPM
+#. Adjustment'
+#. Label of the expense_nature (Select) field in DocType 'PSAK ID MPM
 #: frappe_psak_id/psak_id/doctype/psak_id_account_mapping/psak_id_account_mapping.json:162
 #: frappe_psak_id/psak_id/doctype/psak_id_expense_nature_line/psak_id_expense_nature_line.json:23
 #: frappe_psak_id/psak_id/doctype/psak_id_mapping_template_row/psak_id_mapping_template_row.json:63
+#: frappe_psak_id/psak_id/doctype/psak_id_mpm_adjustment/psak_id_mpm_adjustment.json:62
+#: frappe_psak_id/psak_id/doctype/psak_id_mpm_adjustment/psak_id_mpm_adjustment.json:91
 msgid "Expense Nature"
 msgstr "Sifat Beban"
 
@@ -855,11 +1006,23 @@ msgstr "Penyajian Beban"
 msgid "Expenses by Nature"
 msgstr "Beban per Sifat"
 
+#. Label of the section_break_explanation (Section Break) field in DocType
+#. 'PSAK ID Management Performance Measure'
+#. Label of the explanation (Small Text) field in DocType 'PSAK ID MPM
+#. Adjustment'
+#: frappe_psak_id/psak_id/doctype/psak_id_management_performance_measure/psak_id_management_performance_measure.json:131
+#: frappe_psak_id/psak_id/doctype/psak_id_mpm_adjustment/psak_id_mpm_adjustment.json:135
+msgid "Explanation"
+msgstr "Penjelasan"
+
 #. Label of the is_final_tax (Check) field in DocType 'PSAK ID Account Mapping'
 #. Label of the is_final_tax (Check) field in DocType 'PSAK ID Mapping Template
 #. Row'
+#. Option for the 'Reason for No Tax Effect' (Select) field in DocType 'PSAK ID
+#. MPM Adjustment'
 #: frappe_psak_id/psak_id/doctype/psak_id_account_mapping/psak_id_account_mapping.json:171
 #: frappe_psak_id/psak_id/doctype/psak_id_mapping_template_row/psak_id_mapping_template_row.json:72
+#: frappe_psak_id/psak_id/doctype/psak_id_mpm_adjustment/psak_id_mpm_adjustment.json:125
 msgid "Final Tax"
 msgstr "Pajak Final"
 
@@ -937,11 +1100,35 @@ msgstr "Hari pertama PSAK 118 berlaku. Laporan pada tahun tersebut menyajikan ta
 msgid "Fix"
 msgstr "Perbaiki"
 
+#. Description of the 'Tax Treatment' (Select) field in DocType 'PSAK ID MPM
+#. Adjustment'
+#: frappe_psak_id/psak_id/doctype/psak_id_mpm_adjustment/psak_id_mpm_adjustment.json:102
+msgid "Follow how the transaction itself is taxed."
+msgstr "Ikuti perlakuan pajak atas transaksinya sendiri."
+
 #. Label of the follows_operating (Check) field in DocType 'PSAK ID Report
 #. Line'
 #: frappe_psak_id/psak_id/doctype/psak_id_report_line/psak_id_report_line.json:151
 msgid "Follows Operating for Main Business"
 msgstr "Ikut Operasi bila Aktivitas Utama"
+
+#. Description of the 'Label (English)' (Data) field in DocType 'PSAK ID
+#. Management Performance Measure'
+#: frappe_psak_id/psak_id/doctype/psak_id_management_performance_measure/psak_id_management_performance_measure.json:67
+msgid "For example Adjusted EBITDA."
+msgstr "Misalnya Adjusted EBITDA."
+
+#. Description of the 'Label (Indonesian)' (Data) field in DocType 'PSAK ID
+#. Management Performance Measure'
+#: frappe_psak_id/psak_id/doctype/psak_id_management_performance_measure/psak_id_management_performance_measure.json:59
+msgid "For example EBITDA Disesuaikan."
+msgstr "Misalnya EBITDA Disesuaikan."
+
+#. Description of the 'Tax Rate' (Percent) field in DocType 'PSAK ID MPM
+#. Adjustment'
+#: frappe_psak_id/psak_id/doctype/psak_id_mpm_adjustment/psak_id_mpm_adjustment.json:112
+msgid "For example for a transaction taxed abroad or under a tax facility."
+msgstr "Misalnya untuk transaksi yang dikenai pajak di luar negeri atau memakai fasilitas pajak."
 
 #. Description of the 'Audit Required' (Check) field in DocType 'PSAK ID
 #. Company Policy'
@@ -997,6 +1184,15 @@ msgstr "Pos Fungsi"
 msgid "Give the reason for reopening the statement."
 msgstr "Isi alasan membuka kembali laporan."
 
+#: frappe_psak_id/psak_id/doctype/psak_id_management_performance_measure/psak_id_management_performance_measure.py:286
+msgid "Give the reason for revising the measure."
+msgstr "Isi alasan merevisi ukuran kinerja."
+
+#: frappe_psak_id/psak_id/doctype/psak_id_management_performance_measure/psak_id_management_performance_measure.py:225
+#: frappe_psak_id/psak_id/doctype/psak_id_management_performance_measure/psak_id_management_performance_measure.py:276
+msgid "Give the reason for sending the measure back."
+msgstr "Isi alasan mengembalikan ukuran kinerja."
+
 #: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:593
 #: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:759
 msgid "Give the reason for sending the statement back."
@@ -1024,15 +1220,24 @@ msgstr "Judul"
 msgid "Home"
 msgstr "Beranda"
 
+#. Label of the calculation (Text) field in DocType 'PSAK ID Management
+#. Performance Measure'
+#: frappe_psak_id/psak_id/doctype/psak_id_management_performance_measure/psak_id_management_performance_measure.json:148
+msgid "How It Is Calculated"
+msgstr "Cara Menghitung"
+
 #. Option for the 'Expense Nature' (Select) field in DocType 'PSAK ID Account
 #. Mapping'
 #. Option for the 'Expense Nature' (Select) field in DocType 'PSAK ID Expense
 #. Nature Line'
 #. Option for the 'Expense Nature' (Select) field in DocType 'PSAK ID Mapping
 #. Template Row'
+#. Option for the 'Expense Nature' (Select) field in DocType 'PSAK ID MPM
+#. Adjustment'
 #: frappe_psak_id/psak_id/doctype/psak_id_account_mapping/psak_id_account_mapping.json:163
 #: frappe_psak_id/psak_id/doctype/psak_id_expense_nature_line/psak_id_expense_nature_line.json:24
 #: frappe_psak_id/psak_id/doctype/psak_id_mapping_template_row/psak_id_mapping_template_row.json:64
+#: frappe_psak_id/psak_id/doctype/psak_id_mpm_adjustment/psak_id_mpm_adjustment.json:93
 msgid "Impairment Losses (Reversals)"
 msgstr "Rugi Penurunan Nilai (Pemulihan)"
 
@@ -1041,6 +1246,12 @@ msgstr "Rugi Penurunan Nilai (Pemulihan)"
 #: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.json:118
 msgid "In the first year PSAK 118 is applied the comparative is the prior year restated with this year's mappings."
 msgstr "Pada tahun pertama penerapan PSAK 118, komparatifnya adalah tahun sebelumnya yang disajikan ulang dengan pemetaan tahun ini."
+
+#. Option for the 'Direction' (Select) field in DocType 'PSAK ID MPM
+#. Adjustment'
+#: frappe_psak_id/psak_id/doctype/psak_id_mpm_adjustment/psak_id_mpm_adjustment.json:48
+msgid "Include"
+msgstr "Masukkan"
 
 #. Option for the 'Applies To' (Select) field in DocType 'PSAK ID Mapping
 #. Template Row'
@@ -1052,6 +1263,12 @@ msgstr "Pendapatan"
 #: frappe_psak_id/psak_id/doctype/psak_id_report_line/psak_id_report_line.json:76
 msgid "Income Tax"
 msgstr "Pajak Penghasilan"
+
+#. Label of the section_break_tax (Section Break) field in DocType 'PSAK ID MPM
+#. Adjustment'
+#: frappe_psak_id/psak_id/doctype/psak_id_mpm_adjustment/psak_id_mpm_adjustment.json:98
+msgid "Income Tax Effect"
+msgstr "Efek Pajak Penghasilan"
 
 #: frappe_psak_id/psak_id/report/psak_118_cash_flows/psak_118_cash_flows.js:61
 #: frappe_psak_id/psak_id/report/psak_118_changes_in_equity/psak_118_changes_in_equity.js:61
@@ -1086,9 +1303,12 @@ msgstr "Komponen ekuitas tidak valid"
 #. Nature Line'
 #. Option for the 'Expense Nature' (Select) field in DocType 'PSAK ID Mapping
 #. Template Row'
+#. Option for the 'Expense Nature' (Select) field in DocType 'PSAK ID MPM
+#. Adjustment'
 #: frappe_psak_id/psak_id/doctype/psak_id_account_mapping/psak_id_account_mapping.json:163
 #: frappe_psak_id/psak_id/doctype/psak_id_expense_nature_line/psak_id_expense_nature_line.json:24
 #: frappe_psak_id/psak_id/doctype/psak_id_mapping_template_row/psak_id_mapping_template_row.json:64
+#: frappe_psak_id/psak_id/doctype/psak_id_mpm_adjustment/psak_id_mpm_adjustment.json:93
 msgid "Inventory Write-downs (Reversals)"
 msgstr "Penurunan Nilai Persediaan (Pemulihan)"
 
@@ -1126,12 +1346,17 @@ msgstr "Dampak kasnya pada periode ini tidak masuk laporan arus kas. Isi Pos Aru
 #. Label of the label_en (Data) field in DocType 'PSAK ID Expense Nature Line'
 #. Label of the label_en (Data) field in DocType 'PSAK ID Financial Statement
 #. Line'
+#. Label of the label_en (Data) field in DocType 'PSAK ID Management
+#. Performance Measure'
+#. Label of the label_en (Data) field in DocType 'PSAK ID MPM Adjustment'
 #. Label of the label_en (Data) field in DocType 'PSAK ID Report Line'
 #. Label of the label_en (Data) field in DocType 'PSAK ID Statement Equity
 #. Label of the label_en (Data) field in DocType 'PSAK ID Transition
 #. Reconciliation Line'
 #: frappe_psak_id/psak_id/doctype/psak_id_expense_nature_line/psak_id_expense_nature_line.json:47
 #: frappe_psak_id/psak_id/doctype/psak_id_financial_statement_line/psak_id_financial_statement_line.json:42
+#: frappe_psak_id/psak_id/doctype/psak_id_management_performance_measure/psak_id_management_performance_measure.json:70
+#: frappe_psak_id/psak_id/doctype/psak_id_mpm_adjustment/psak_id_mpm_adjustment.json:38
 #: frappe_psak_id/psak_id/doctype/psak_id_report_line/psak_id_report_line.json:121
 #: frappe_psak_id/psak_id/doctype/psak_id_statement_equity_line/psak_id_statement_equity_line.json:39
 #: frappe_psak_id/psak_id/doctype/psak_id_transition_reconciliation_line/psak_id_transition_reconciliation_line.json:45
@@ -1141,12 +1366,17 @@ msgstr "Label (Inggris)"
 #. Label of the label_id (Data) field in DocType 'PSAK ID Expense Nature Line'
 #. Label of the label_id (Data) field in DocType 'PSAK ID Financial Statement
 #. Line'
+#. Label of the label_id (Data) field in DocType 'PSAK ID Management
+#. Performance Measure'
+#. Label of the label_id (Data) field in DocType 'PSAK ID MPM Adjustment'
 #. Label of the label_id (Data) field in DocType 'PSAK ID Report Line'
 #. Label of the label_id (Data) field in DocType 'PSAK ID Statement Equity
 #. Label of the label_id (Data) field in DocType 'PSAK ID Transition
 #. Reconciliation Line'
 #: frappe_psak_id/psak_id/doctype/psak_id_expense_nature_line/psak_id_expense_nature_line.json:41
 #: frappe_psak_id/psak_id/doctype/psak_id_financial_statement_line/psak_id_financial_statement_line.json:36
+#: frappe_psak_id/psak_id/doctype/psak_id_management_performance_measure/psak_id_management_performance_measure.json:63
+#: frappe_psak_id/psak_id/doctype/psak_id_mpm_adjustment/psak_id_mpm_adjustment.json:31
 #: frappe_psak_id/psak_id/doctype/psak_id_report_line/psak_id_report_line.json:111
 #: frappe_psak_id/psak_id/doctype/psak_id_statement_equity_line/psak_id_statement_equity_line.json:33
 #: frappe_psak_id/psak_id/doctype/psak_id_transition_reconciliation_line/psak_id_transition_reconciliation_line.json:39
@@ -1393,9 +1623,21 @@ msgstr "Laba Bersih di Laba Rugi ERPNext"
 msgid "New Financial Statement"
 msgstr "Laporan Keuangan Baru"
 
+#. Label of the section_break_stop (Section Break) field in DocType 'PSAK ID
+#. Management Performance Measure'
+#: frappe_psak_id/psak_id/doctype/psak_id_management_performance_measure/psak_id_management_performance_measure.json:254
+msgid "No Longer Used"
+msgstr "Tidak Dipakai Lagi"
+
 #: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:397
 msgid "No PSAK 201 line"
 msgstr "Tanpa pos PSAK 201"
+
+#. Option for the 'Tax Treatment' (Select) field in DocType 'PSAK ID MPM
+#. Adjustment'
+#: frappe_psak_id/psak_id/doctype/psak_id_mpm_adjustment/psak_id_mpm_adjustment.json:107
+msgid "No Tax Effect"
+msgstr "Tanpa Efek Pajak"
 
 #: frappe_psak_id/psak_id/report/psak_id_mapping_control/psak_id_mapping_control.py:335
 msgid "No blocking issues. Review the warnings before sending the statement for review."
@@ -1438,6 +1680,17 @@ msgstr "Tidak Lancar"
 msgid "None"
 msgstr "Tidak Ada"
 
+#. Label of the stopped_from (Date) field in DocType 'PSAK ID Management
+#. Performance Measure'
+#: frappe_psak_id/psak_id/doctype/psak_id_management_performance_measure/psak_id_management_performance_measure.js:132
+#: frappe_psak_id/psak_id/doctype/psak_id_management_performance_measure/psak_id_management_performance_measure.json:260
+msgid "Not Used From"
+msgstr "Tidak Dipakai Sejak"
+
+#: frappe_psak_id/psak_id/doctype/psak_id_management_performance_measure/psak_id_management_performance_measure.py:205
+msgid "Not a management-defined performance measure"
+msgstr "Bukan ukuran kinerja tetapan manajemen"
+
 #: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:409
 #: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:410
 msgid "Not mapped"
@@ -1446,6 +1699,16 @@ msgstr "Belum dipetakan"
 #: frappe_psak_id/psak_id/doctype/psak_id_mapping_template/psak_id_mapping_template.js:132
 msgid "Not matched: map these by hand"
 msgstr "Tidak cocok: petakan secara manual"
+
+#: frappe_psak_id/psak_id/doctype/psak_id_management_performance_measure/psak_id_management_performance_measure.js:86
+#, python-brace-format
+msgid "Not used from {0}."
+msgstr "Tidak dipakai sejak {0}."
+
+#: frappe_psak_id/psak_id/doctype/psak_id_management_performance_measure/psak_id_management_performance_measure.py:335
+#, python-brace-format
+msgid "Not used from {0}: {1}"
+msgstr "Tidak dipakai sejak {0}: {1}"
 
 #. Label of the note_no (Data) field in DocType 'PSAK ID Financial Statement
 #. Line'
@@ -1503,13 +1766,25 @@ msgstr "Hanya pos Investasi atau Pendanaan yang bisa ikut Operasi."
 msgid "Only a final statement can be reopened."
 msgstr "Hanya laporan Final yang bisa dibuka kembali."
 
+#: frappe_psak_id/psak_id/doctype/psak_id_management_performance_measure/psak_id_management_performance_measure.py:273
+msgid "Only a measure awaiting approval is sent back."
+msgstr "Hanya ukuran kinerja yang menunggu persetujuan yang dapat dikembalikan."
+
 #: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:756
 msgid "Only a statement under review or awaiting approval is sent back."
 msgstr "Hanya laporan yang sedang direview atau menunggu persetujuan yang bisa dikembalikan."
 
+#: frappe_psak_id/psak_id/doctype/psak_id_management_performance_measure/psak_id_management_performance_measure.py:260
+msgid "Only an Accounting Head or the CFO can change an approved measure."
+msgstr "Hanya Kepala Akuntansi atau CFO yang dapat mengubah ukuran kinerja yang sudah disetujui."
+
 #: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:770
 msgid "Only an Accounting Head or the CFO can reopen a final statement."
 msgstr "Hanya Accounting Head atau CFO yang bisa membuka kembali laporan Final."
+
+#: frappe_psak_id/psak_id/doctype/psak_id_management_performance_measure/psak_id_management_performance_measure.py:263
+msgid "Only an approved measure that is still used can be changed."
+msgstr "Hanya ukuran kinerja yang disetujui dan masih dipakai yang dapat diubah."
 
 #: frappe_psak_id/psak_id/report_lines.py:95
 #, python-brace-format
@@ -1595,9 +1870,12 @@ msgstr "Opsional. Gunakan kondisi bila satu akun menampung nilai dari kategori b
 #. Nature Line'
 #. Option for the 'Expense Nature' (Select) field in DocType 'PSAK ID Mapping
 #. Template Row'
+#. Option for the 'Expense Nature' (Select) field in DocType 'PSAK ID MPM
+#. Adjustment'
 #: frappe_psak_id/psak_id/doctype/psak_id_account_mapping/psak_id_account_mapping.json:163
 #: frappe_psak_id/psak_id/doctype/psak_id_expense_nature_line/psak_id_expense_nature_line.json:24
 #: frappe_psak_id/psak_id/doctype/psak_id_mapping_template_row/psak_id_mapping_template_row.json:64
+#: frappe_psak_id/psak_id/doctype/psak_id_mpm_adjustment/psak_id_mpm_adjustment.json:93
 msgid "Other"
 msgstr "Lainnya"
 
@@ -1725,6 +2003,14 @@ msgstr "Pos PSAK 118"
 msgid "PSAK 118 Profit or Loss"
 msgstr "Laba Rugi PSAK 118"
 
+#: frappe_psak_id/psak_id/doctype/psak_id_management_performance_measure/psak_id_management_performance_measure.py:236
+msgid "PSAK 118 requires an explanation when a measure is added or changed. Fill in Reason for the Change and What Changed and Its Effects before sending it to the CFO."
+msgstr "PSAK 118 mewajibkan penjelasan bila ukuran kinerja ditambahkan atau diubah. Isi Alasan Perubahan serta Perubahan dan Dampaknya sebelum mengajukannya ke CFO."
+
+#: frappe_psak_id/psak_id/doctype/psak_id_management_performance_measure/psak_id_management_performance_measure.py:316
+msgid "PSAK 118 requires the reason for no longer using a measure and the effects of stopping."
+msgstr "PSAK 118 mewajibkan alasan penghentian ukuran kinerja dan dampaknya."
+
 #. Description of the 'Reporting Framework' (Select) field in DocType 'PSAK ID
 #. Company Policy'
 #: frappe_psak_id/psak_id/doctype/psak_id_company_policy/psak_id_company_policy.json:52
@@ -1748,6 +2034,7 @@ msgstr "Pos PSAK 201"
 #: frappe_psak_id/psak_id/doctype/psak_id_account_mapping/psak_id_account_mapping.json:269
 #: frappe_psak_id/psak_id/doctype/psak_id_company_policy/psak_id_company_policy.json:248
 #: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.json:486
+#: frappe_psak_id/psak_id/doctype/psak_id_management_performance_measure/psak_id_management_performance_measure.json:330
 #: frappe_psak_id/psak_id/doctype/psak_id_mapping_template/psak_id_mapping_template.json:92
 #: frappe_psak_id/psak_id/doctype/psak_id_report_line/psak_id_report_line.json:258
 msgid "PSAK ID - Accounting - Head"
@@ -1757,6 +2044,7 @@ msgstr "PSAK ID - Accounting - Head"
 #: frappe_psak_id/psak_id/doctype/psak_id_account_mapping/psak_id_account_mapping.json:279
 #: frappe_psak_id/psak_id/doctype/psak_id_company_policy/psak_id_company_policy.json:258
 #: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.json:497
+#: frappe_psak_id/psak_id/doctype/psak_id_management_performance_measure/psak_id_management_performance_measure.json:351
 #: frappe_psak_id/psak_id/doctype/psak_id_mapping_template/psak_id_mapping_template.json:102
 #: frappe_psak_id/psak_id/doctype/psak_id_report_line/psak_id_report_line.json:268
 msgid "PSAK ID - Accounting - Staff"
@@ -1766,6 +2054,7 @@ msgstr "PSAK ID - Accounting - Staff"
 #: frappe_psak_id/psak_id/doctype/psak_id_account_mapping/psak_id_account_mapping.json:295
 #: frappe_psak_id/psak_id/doctype/psak_id_company_policy/psak_id_company_policy.json:274
 #: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.json:518
+#: frappe_psak_id/psak_id/doctype/psak_id_management_performance_measure/psak_id_management_performance_measure.json:359
 #: frappe_psak_id/psak_id/doctype/psak_id_mapping_template/psak_id_mapping_template.json:118
 #: frappe_psak_id/psak_id/doctype/psak_id_report_line/psak_id_report_line.json:284
 msgid "PSAK ID - Auditor"
@@ -1775,6 +2064,7 @@ msgstr "PSAK ID - Auditor"
 #: frappe_psak_id/psak_id/doctype/psak_id_account_mapping/psak_id_account_mapping.json:287
 #: frappe_psak_id/psak_id/doctype/psak_id_company_policy/psak_id_company_policy.json:266
 #: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.json:507
+#: frappe_psak_id/psak_id/doctype/psak_id_management_performance_measure/psak_id_management_performance_measure.json:340
 #: frappe_psak_id/psak_id/doctype/psak_id_mapping_template/psak_id_mapping_template.json:110
 #: frappe_psak_id/psak_id/doctype/psak_id_report_line/psak_id_report_line.json:276
 msgid "PSAK ID - CFO"
@@ -1804,6 +2094,16 @@ msgstr "Laporan Keuangan PSAK"
 #: frappe_psak_id/psak_id/doctype/psak_id_financial_statement_line/psak_id_financial_statement_line.json:107
 msgid "PSAK ID Financial Statement Line"
 msgstr "Pos Laporan Keuangan PSAK"
+
+#. Name of a DocType
+#: frappe_psak_id/psak_id/doctype/psak_id_mpm_adjustment/psak_id_mpm_adjustment.json:146
+msgid "PSAK ID MPM Adjustment"
+msgstr "Penyesuaian UKTM PSAK ID"
+
+#. Name of a DocType
+#: frappe_psak_id/psak_id/doctype/psak_id_management_performance_measure/psak_id_management_performance_measure.json:306
+msgid "PSAK ID Management Performance Measure"
+msgstr "Ukuran Kinerja Tetapan Manajemen PSAK ID"
 
 #. Name of a report
 #: frappe_psak_id/psak_id/report/psak_id_mapping_control/psak_id_mapping_control.json:22
@@ -1869,6 +2169,12 @@ msgstr "Periode"
 msgid "Periodicity"
 msgstr "Periodisitas"
 
+#. Option for the 'Reason for No Tax Effect' (Select) field in DocType 'PSAK ID
+#. MPM Adjustment'
+#: frappe_psak_id/psak_id/doctype/psak_id_mpm_adjustment/psak_id_mpm_adjustment.json:125
+msgid "Permanent Difference"
+msgstr "Beda Tetap"
+
 #. Label of the posting_date (Date) field in DocType 'PSAK ID Non-cash
 #. Transaction'
 #: frappe_psak_id/psak_id/doctype/psak_id_non_cash_transaction/psak_id_non_cash_transaction.json:22
@@ -1904,6 +2210,18 @@ msgstr "Aturan Penyajian"
 #: frappe_psak_id/psak_id/doctype/psak_id_account_mapping/psak_id_account_mapping.json:231
 msgid "Presents a decrease of the account separately, for example repayments of a loan whose drawdowns are on the Cash Flow Line. Leave empty to present the net movement on one line."
 msgstr "Menyajikan penurunan akun secara terpisah, misalnya pembayaran pinjaman yang penerimaannya ada di Pos Arus Kas. Kosongkan untuk menyajikan mutasi neto di satu pos."
+
+#. Description of the 'How It Is Calculated' (Text) field in DocType 'PSAK ID
+#. Management Performance Measure'
+#: frappe_psak_id/psak_id/doctype/psak_id_management_performance_measure/psak_id_management_performance_measure.json:145
+msgid "Printed in the note."
+msgstr "Tercetak di catatan."
+
+#. Description of the 'Change to This Measure' (Section Break) field in DocType
+#. 'PSAK ID Management Performance Measure'
+#: frappe_psak_id/psak_id/doctype/psak_id_management_performance_measure/psak_id_management_performance_measure.json:165
+msgid "Printed in the statements of the year of the change. Both are needed before the definition is sent to the CFO."
+msgstr "Tercetak di laporan tahun terjadinya perubahan. Keduanya wajib diisi sebelum definisi diajukan ke CFO."
 
 #. Description of the 'Show Category Headings' (Check) field in DocType 'PSAK
 #. ID Company Policy'
@@ -1963,6 +2281,12 @@ msgstr "Proyek"
 msgid "Property"
 msgstr "Properti"
 
+#. Label of the section_break_publication (Section Break) field in DocType
+#. 'PSAK ID Management Performance Measure'
+#: frappe_psak_id/psak_id/doctype/psak_id_management_performance_measure/psak_id_management_performance_measure.json:97
+msgid "Public Communication"
+msgstr "Komunikasi Publik"
+
 #. Option for the 'Periodicity' (Select) field in DocType 'PSAK ID Financial
 #. Statement'
 #: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.json:90
@@ -1977,16 +2301,40 @@ msgstr "Kuartalan"
 #. Nature Line'
 #. Option for the 'Expense Nature' (Select) field in DocType 'PSAK ID Mapping
 #. Template Row'
+#. Option for the 'Expense Nature' (Select) field in DocType 'PSAK ID MPM
+#. Adjustment'
 #: frappe_psak_id/psak_id/doctype/psak_id_account_mapping/psak_id_account_mapping.json:163
 #: frappe_psak_id/psak_id/doctype/psak_id_expense_nature_line/psak_id_expense_nature_line.json:24
 #: frappe_psak_id/psak_id/doctype/psak_id_mapping_template_row/psak_id_mapping_template_row.json:64
+#: frappe_psak_id/psak_id/doctype/psak_id_mpm_adjustment/psak_id_mpm_adjustment.json:93
 msgid "Raw Materials and Goods"
 msgstr "Bahan Baku dan Barang"
 
 #: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.js:96
 #: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.js:190
+#: frappe_psak_id/psak_id/doctype/psak_id_management_performance_measure/psak_id_management_performance_measure.js:54
 msgid "Reason"
 msgstr "Alasan"
+
+#. Label of the no_tax_reason (Select) field in DocType 'PSAK ID MPM
+#. Adjustment'
+#: frappe_psak_id/psak_id/doctype/psak_id_mpm_adjustment/psak_id_mpm_adjustment.json:123
+msgid "Reason for No Tax Effect"
+msgstr "Alasan Tanpa Efek Pajak"
+
+#. Label of the stop_reason (Small Text) field in DocType 'PSAK ID Management
+#. Performance Measure'
+#: frappe_psak_id/psak_id/doctype/psak_id_management_performance_measure/psak_id_management_performance_measure.js:141
+#: frappe_psak_id/psak_id/doctype/psak_id_management_performance_measure/psak_id_management_performance_measure.json:286
+msgid "Reason for Stopping"
+msgstr "Alasan Penghentian"
+
+#. Label of the change_reason (Small Text) field in DocType 'PSAK ID Management
+#. Performance Measure'
+#: frappe_psak_id/psak_id/doctype/psak_id_management_performance_measure/psak_id_management_performance_measure.js:106
+#: frappe_psak_id/psak_id/doctype/psak_id_management_performance_measure/psak_id_management_performance_measure.json:183
+msgid "Reason for the Change"
+msgstr "Alasan Perubahan"
 
 #: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.js:31
 msgid "Recompute"
@@ -1994,7 +2342,10 @@ msgstr "Hitung Ulang"
 
 #. Label of the transition_lines (Table) field in DocType 'PSAK ID Financial
 #. Statement'
+#. Label of the section_break_adjustments (Section Break) field in DocType
+#. 'PSAK ID Management Performance Measure'
 #: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.json:356
+#: frappe_psak_id/psak_id/doctype/psak_id_management_performance_measure/psak_id_management_performance_measure.json:154
 msgid "Reconciliation"
 msgstr "Rekonsiliasi"
 
@@ -2046,9 +2397,14 @@ msgstr "Dibuka kembali: {0}"
 #. Statement Line'
 #. Label of the report_line (Link) field in DocType 'PSAK ID Mapping Template
 #. Row'
+#. Option for the 'Source Type' (Select) field in DocType 'PSAK ID MPM
+#. Adjustment'
+#. Label of the report_line (Link) field in DocType 'PSAK ID MPM Adjustment'
 #: frappe_psak_id/psak_id/doctype/psak_id_account_mapping/psak_id_account_mapping.json:78
 #: frappe_psak_id/psak_id/doctype/psak_id_financial_statement_line/psak_id_financial_statement_line.json:27
 #: frappe_psak_id/psak_id/doctype/psak_id_mapping_template_row/psak_id_mapping_template_row.json:54
+#: frappe_psak_id/psak_id/doctype/psak_id_mpm_adjustment/psak_id_mpm_adjustment.json:62
+#: frappe_psak_id/psak_id/doctype/psak_id_mpm_adjustment/psak_id_mpm_adjustment.json:71
 msgid "Report Line"
 msgstr "Pos Laporan"
 
@@ -2131,9 +2487,17 @@ msgstr "Selisih penyajian ulang"
 
 #. Label of the return_reason (Small Text) field in DocType 'PSAK ID Financial
 #. Statement'
+#. Label of the return_reason (Small Text) field in DocType 'PSAK ID Management
+#. Performance Measure'
 #: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.json:287
+#: frappe_psak_id/psak_id/doctype/psak_id_management_performance_measure/psak_id_management_performance_measure.json:222
 msgid "Return Reason"
 msgstr "Alasan Pengembalian"
+
+#: frappe_psak_id/psak_id/doctype/psak_id_management_performance_measure/psak_id_management_performance_measure.js:50
+#: frappe_psak_id/psak_id/doctype/psak_id_management_performance_measure/psak_id_management_performance_measure.js:60
+msgid "Return to Draft"
+msgstr "Kembalikan ke Draf"
 
 #. Label of the reviewed_by (Link) field in DocType 'PSAK ID Financial
 #. Statement'
@@ -2146,6 +2510,21 @@ msgstr "Direview Oleh"
 #: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.json:384
 msgid "Reviewed On"
 msgstr "Direviu Pada"
+
+#: frappe_psak_id/psak_id/doctype/psak_id_management_performance_measure/psak_id_management_performance_measure.js:38
+#: frappe_psak_id/psak_id/doctype/psak_id_management_performance_measure/psak_id_management_performance_measure.js:123
+msgid "Revise"
+msgstr "Revisi"
+
+#: frappe_psak_id/psak_id/doctype/psak_id_management_performance_measure/psak_id_management_performance_measure.js:122
+#, python-brace-format
+msgid "Revise {0}"
+msgstr "Revisi {0}"
+
+#: frappe_psak_id/psak_id/doctype/psak_id_management_performance_measure/psak_id_management_performance_measure.py:293
+#, python-brace-format
+msgid "Revised: {0}"
+msgstr "Direvisi: {0}"
 
 #. Label of the rgt (Int) field in DocType 'PSAK ID Report Line'
 #: frappe_psak_id/psak_id/doctype/psak_id_report_line/psak_id_report_line.json:189
@@ -2176,6 +2555,21 @@ msgstr "Baris {0}: akun pada {1} adalah kas yang disajikan laporan; kosongkan po
 #, python-brace-format
 msgid "Row {0}: choose the Cash Flow Line before a separate line for decreases."
 msgstr "Baris {0}: pilih Pos Arus Kas sebelum pos terpisah untuk penurunan."
+
+#: frappe_psak_id/psak_id/doctype/psak_id_management_performance_measure/psak_id_management_performance_measure.py:128
+#, python-brace-format
+msgid "Row {0}: choose the {1} of the adjustment."
+msgstr "Baris {0}: pilih {1} untuk penyesuaian ini."
+
+#: frappe_psak_id/psak_id/doctype/psak_id_management_performance_measure/psak_id_management_performance_measure.py:167
+#, python-brace-format
+msgid "Row {0}: choose why the adjustment has no tax effect. It is disclosed."
+msgstr "Baris {0}: pilih alasan penyesuaian ini tanpa efek pajak. Alasan ini diungkapkan."
+
+#: frappe_psak_id/psak_id/doctype/psak_id_management_performance_measure/psak_id_management_performance_measure.py:162
+#, python-brace-format
+msgid "Row {0}: enter a tax rate above 0% and up to 100%."
+msgstr "Baris {0}: isi tarif pajak di atas 0% sampai 100%."
 
 #: frappe_psak_id/psak_id/doctype/psak_id_mapping_template/psak_id_mapping_template.py:41
 #, python-brace-format
@@ -2219,10 +2613,35 @@ msgstr "Baris {0}: pos PKL harus pos dari {1}."
 msgid "Row {0}: {1} accounts map to a financial position line of category {1}."
 msgstr "Baris {0}: akun {1} dipetakan ke pos posisi keuangan berkategori {1}."
 
+#: frappe_psak_id/psak_id/doctype/psak_id_management_performance_measure/psak_id_management_performance_measure.py:138
+#, python-brace-format
+msgid "Row {0}: {1} is already adjusted in another row."
+msgstr "Baris {0}: {1} sudah disesuaikan di baris lain."
+
+#: frappe_psak_id/psak_id/doctype/psak_id_management_performance_measure/psak_id_management_performance_measure.py:194
+#, python-brace-format
+msgid "Row {0}: {1} is already part of {2}. Including it would count it twice."
+msgstr "Baris {0}: {1} sudah menjadi bagian {2}. Memasukkannya akan menghitungnya dua kali."
+
 #: frappe_psak_id/psak_id/doctype/psak_id_mapping_template/psak_id_mapping_template.py:47
 #, python-brace-format
 msgid "Row {0}: {1} is not an account type."
 msgstr "Baris {0}: {1} bukan tipe akun."
+
+#: frappe_psak_id/psak_id/doctype/psak_id_management_performance_measure/psak_id_management_performance_measure.py:188
+#, python-brace-format
+msgid "Row {0}: {1} is not part of {2}, so it cannot be excluded from it."
+msgstr "Baris {0}: {1} bukan bagian {2}, jadi tidak dapat dikeluarkan."
+
+#: frappe_psak_id/psak_id/doctype/psak_id_management_performance_measure/psak_id_management_performance_measure.py:181
+#, python-brace-format
+msgid "Row {0}: {1} must be an enabled line of the statement of profit or loss, not a subtotal."
+msgstr "Baris {0}: {1} harus berupa pos laporan laba rugi yang aktif, bukan subtotal."
+
+#: frappe_psak_id/psak_id/doctype/psak_id_management_performance_measure/psak_id_management_performance_measure.py:153
+#, python-brace-format
+msgid "Row {0}: {1} must be an income or expense account of {2}, and not a group."
+msgstr "Baris {0}: {1} harus berupa akun pendapatan atau beban milik {2}, dan bukan grup."
 
 #. Label of the section_rows (Section Break) field in DocType 'PSAK ID Mapping
 #. Template'
@@ -2269,11 +2688,13 @@ msgid "Same Period Last Year"
 msgstr "Periode yang Sama Tahun Lalu"
 
 #: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:595
+#: frappe_psak_id/psak_id/doctype/psak_id_management_performance_measure/psak_id_management_performance_measure.py:227
 #, python-brace-format
 msgid "Sent back to {0}: {1}"
 msgstr "Dikembalikan ke {0}: {1}"
 
 #: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.js:168
+#: frappe_psak_id/psak_id/doctype/psak_id_management_performance_measure/psak_id_management_performance_measure.js:90
 #, python-brace-format
 msgid "Sent back: {0}"
 msgstr "Dikembalikan: {0}"
@@ -2316,6 +2737,24 @@ msgstr "Kode singkat yang unik, misalnya PL-OP-REV. Rumus subtotal merujuk pos d
 msgid "Show Category Headings"
 msgstr "Tampilkan Judul Kategori"
 
+#. Label of the show_in_annual (Check) field in DocType 'PSAK ID Management
+#. Performance Measure'
+#: frappe_psak_id/psak_id/doctype/psak_id_management_performance_measure/psak_id_management_performance_measure.json:120
+msgid "Show in Annual Statements"
+msgstr "Tampilkan di Laporan Tahunan"
+
+#. Label of the show_in_monthly (Check) field in DocType 'PSAK ID Management
+#. Performance Measure'
+#: frappe_psak_id/psak_id/doctype/psak_id_management_performance_measure/psak_id_management_performance_measure.json:126
+msgid "Show in Monthly Statements"
+msgstr "Tampilkan di Laporan Bulanan"
+
+#. Label of the show_in_quarterly (Check) field in DocType 'PSAK ID Management
+#. Performance Measure'
+#: frappe_psak_id/psak_id/doctype/psak_id_management_performance_measure/psak_id_management_performance_measure.json:114
+msgid "Show in Quarterly Statements"
+msgstr "Tampilkan di Laporan Kuartalan"
+
 #. Description of the 'Follows Operating for Main Business' (Check) field in
 #. DocType 'PSAK ID Report Line'
 #: frappe_psak_id/psak_id/doctype/psak_id_report_line/psak_id_report_line.json:148
@@ -2353,6 +2792,11 @@ msgstr "Template Sumber"
 msgid "Source Template Version"
 msgstr "Versi Template Sumber"
 
+#. Label of the source_type (Select) field in DocType 'PSAK ID MPM Adjustment'
+#: frappe_psak_id/psak_id/doctype/psak_id_mpm_adjustment/psak_id_mpm_adjustment.json:61
+msgid "Source Type"
+msgstr "Jenis Sumber"
+
 #: frappe_psak_id/psak_id/report_lines.py:76
 #, python-brace-format
 msgid "Start each part of the subtotal formula with + or -, for example +PL-OP-REV. Found: {0}"
@@ -2371,6 +2815,56 @@ msgstr "Laporan"
 #: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.json:223
 msgid "Statement of Profit or Loss"
 msgstr "Laporan Laba Rugi"
+
+#. Description of the 'Not Used From' (Date) field in DocType 'PSAK ID
+#. Management Performance Measure'
+#: frappe_psak_id/psak_id/doctype/psak_id_management_performance_measure/psak_id_management_performance_measure.js:135
+#: frappe_psak_id/psak_id/doctype/psak_id_management_performance_measure/psak_id_management_performance_measure.json:257
+msgid "Statements ending on or after this date no longer present the measure."
+msgstr "Laporan yang berakhir pada atau setelah tanggal ini tidak lagi menyajikan ukuran kinerja ini."
+
+#: frappe_psak_id/psak_id/doctype/psak_id_management_performance_measure/psak_id_management_performance_measure.js:102
+msgid "Statements ending on or after this date use the new version."
+msgstr "Laporan yang berakhir pada atau setelah tanggal ini memakai versi baru."
+
+#. Description of the 'Valid From' (Date) field in DocType 'PSAK ID Management
+#. Performance Measure'
+#: frappe_psak_id/psak_id/doctype/psak_id_management_performance_measure/psak_id_management_performance_measure.json:87
+msgid "Statements ending on or after this date use this definition."
+msgstr "Laporan yang berakhir pada atau setelah tanggal ini memakai definisi ini."
+
+#: frappe_psak_id/psak_id/doctype/psak_id_management_performance_measure/psak_id_management_performance_measure.py:248
+#, python-brace-format
+msgid "Statements of {0} are final until {1}. Choose a later date."
+msgstr "Laporan {0} sudah final sampai {1}. Pilih tanggal setelahnya."
+
+#. Option for the 'Tax Treatment' (Select) field in DocType 'PSAK ID MPM
+#. Adjustment'
+#: frappe_psak_id/psak_id/doctype/psak_id_mpm_adjustment/psak_id_mpm_adjustment.json:107
+msgid "Statutory Rate"
+msgstr "Tarif Statutori"
+
+#: frappe_psak_id/psak_id/doctype/psak_id_management_performance_measure/psak_id_management_performance_measure.js:39
+#: frappe_psak_id/psak_id/doctype/psak_id_management_performance_measure/psak_id_management_performance_measure.js:162
+msgid "Stop Using"
+msgstr "Hentikan Pemakaian"
+
+#: frappe_psak_id/psak_id/doctype/psak_id_management_performance_measure/psak_id_management_performance_measure.js:161
+#, python-brace-format
+msgid "Stop Using {0}"
+msgstr "Hentikan Pemakaian {0}"
+
+#. Label of the stopped_by (Link) field in DocType 'PSAK ID Management
+#. Performance Measure'
+#: frappe_psak_id/psak_id/doctype/psak_id_management_performance_measure/psak_id_management_performance_measure.json:267
+msgid "Stopped By"
+msgstr "Dihentikan Oleh"
+
+#. Label of the stopped_on (Datetime) field in DocType 'PSAK ID Management
+#. Performance Measure'
+#: frappe_psak_id/psak_id/doctype/psak_id_management_performance_measure/psak_id_management_performance_measure.json:275
+msgid "Stopped On"
+msgstr "Dihentikan Pada"
 
 #: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.js:70
 msgid "Structured Data (CSV)"
@@ -2395,6 +2889,7 @@ msgstr "Rumus Subtotal"
 #: frappe_psak_id/psak_id/doctype/psak_id_account_mapping/psak_id_account_mapping.json:257
 #: frappe_psak_id/psak_id/doctype/psak_id_company_policy/psak_id_company_policy.json:237
 #: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.json:475
+#: frappe_psak_id/psak_id/doctype/psak_id_management_performance_measure/psak_id_management_performance_measure.json:318
 #: frappe_psak_id/psak_id/doctype/psak_id_mapping_template/psak_id_mapping_template.json:80
 #: frappe_psak_id/psak_id/doctype/psak_id_report_line/psak_id_report_line.json:246
 msgid "System Manager"
@@ -2406,7 +2901,19 @@ msgstr "System Manager"
 msgid "Take the amount of this line from a line or subtotal of another statement, for example the operating profit that starts the cash flow statement."
 msgstr "Ambil jumlah pos ini dari pos atau subtotal laporan lain, misalnya laba operasi yang mengawali laporan arus kas."
 
+#. Label of the tax_rate (Percent) field in DocType 'PSAK ID MPM Adjustment'
+#: frappe_psak_id/psak_id/doctype/psak_id_mpm_adjustment/psak_id_mpm_adjustment.json:115
+msgid "Tax Rate"
+msgstr "Tarif Pajak"
+
+#. Label of the tax_treatment (Select) field in DocType 'PSAK ID MPM
+#. Adjustment'
+#: frappe_psak_id/psak_id/doctype/psak_id_mpm_adjustment/psak_id_mpm_adjustment.json:106
+msgid "Tax Treatment"
+msgstr "Perlakuan Pajak"
+
 #: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.js:99
+#: frappe_psak_id/psak_id/doctype/psak_id_management_performance_measure/psak_id_management_performance_measure.js:57
 msgid "Tell the preparer what to change."
 msgstr "Beri tahu penyusun apa yang perlu diubah."
 
@@ -2518,6 +3025,11 @@ msgstr "Buku besar berubah setelah laporan direview ({0}). Kembalikan ke Draft; 
 msgid "The mapping applies to statements whose period ends on or after this date."
 msgstr "Pemetaan berlaku untuk laporan yang periodenya berakhir pada atau setelah tanggal ini."
 
+#: frappe_psak_id/psak_id/doctype/psak_id_management_performance_measure/psak_id_management_performance_measure.py:321
+#, python-brace-format
+msgid "The measure is valid from {0}. Stop using it on that date or later."
+msgstr "Ukuran kinerja ini berlaku sejak {0}. Hentikan pada tanggal itu atau setelahnya."
+
 #: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:627
 msgid "The period is not closed"
 msgstr "Periode belum ditutup"
@@ -2555,6 +3067,12 @@ msgstr "Laba rugi berbeda {0} dari Laba Rugi ERPNext. Buka Kontrol Pemetaan untu
 #, python-brace-format
 msgid "The profit or loss of the year in retained earnings differs from ERPNext's by {0}, because income or expense accounts are not mapped. The PSAK ID Mapping Control report lists them."
 msgstr "Laba rugi tahun berjalan di saldo laba berbeda {0} dari ERPNext karena ada akun pendapatan atau beban yang belum dipetakan. Laporan PSAK ID Mapping Control mencantumkannya."
+
+#. Description of the 'Used In' (Small Text) field in DocType 'PSAK ID
+#. Management Performance Measure'
+#: frappe_psak_id/psak_id/doctype/psak_id_management_performance_measure/psak_id_management_performance_measure.json:100
+msgid "The public communications that use this measure, such as the annual report, press releases or investor presentations. A measure used only inside the company is not disclosed."
+msgstr "Komunikasi publik yang memakai ukuran kinerja ini, misalnya laporan tahunan, siaran pers, atau presentasi investor. Ukuran yang hanya dipakai di dalam perusahaan tidak diungkapkan."
 
 #: frappe_psak_id/psak_id/report/psak_id_mapping_control/psak_id_mapping_control.py:221
 msgid "The restated prior year differs from its PSAK 201 profit or loss (ERPNext's Profit and Loss). Restating only reclassifies, so map the accounts listed for the restated period."
@@ -2622,9 +3140,29 @@ msgstr "Rumus subtotal merujuk ke {0}, yang bukan pos {1} dan bukan subtotal lap
 msgid "The subtotal formulas refer to each other in a loop: {0}."
 msgstr "Rumus subtotal saling merujuk dalam lingkaran: {0}."
 
+#. Description of the 'Base Subtotal' (Link) field in DocType 'PSAK ID
+#. Management Performance Measure'
+#: frappe_psak_id/psak_id/doctype/psak_id_management_performance_measure/psak_id_management_performance_measure.json:78
+msgid "The subtotal of the statement of profit or loss most directly comparable with this measure."
+msgstr "Subtotal laporan laba rugi yang paling sebanding dengan ukuran kinerja ini."
+
+#: frappe_psak_id/psak_id/doctype/psak_id_management_performance_measure/psak_id_management_performance_measure.py:85
+#, python-brace-format
+msgid "The version this one replaces is valid from {0}. Start on that date or later."
+msgstr "Versi yang digantikan berlaku sejak {0}. Mulai pada tanggal itu atau setelahnya."
+
+#: frappe_psak_id/psak_id/doctype/psak_id_management_performance_measure/psak_id_management_performance_measure.py:202
+#, python-brace-format
+msgid "This definition results in {0}, a subtotal PSAK 118 specifies. Such a subtotal is not a management-defined performance measure and needs no reconciliation."
+msgstr "Definisi ini menghasilkan {0}, yaitu subtotal yang sudah ditetapkan PSAK 118. Subtotal seperti itu bukan ukuran kinerja tetapan manajemen dan tidak perlu direkonsiliasi."
+
 #: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.js:193
 msgid "This version is cancelled and kept. A new version is created to correct, review and approve again."
 msgstr "Versi ini dibatalkan dan tetap disimpan. Versi baru dibuat untuk dikoreksi, direview, dan disetujui lagi."
+
+#: frappe_psak_id/psak_id/doctype/psak_id_management_performance_measure/psak_id_management_performance_measure.js:109
+msgid "This version is kept for earlier statements. From the new date, statements leave the measure out until the CFO approves the new version."
+msgstr "Versi ini tetap dipakai laporan sebelumnya. Sejak tanggal baru, laporan tidak memuat ukuran kinerja ini sampai CFO menyetujui versi baru."
 
 #. Option for the 'Default Unit' (Select) field in DocType 'PSAK ID Company
 #. Policy'
@@ -2775,12 +3313,28 @@ msgstr "Akun belum dipetakan"
 msgid "Unmapped balance sheet account"
 msgstr "Akun neraca belum dipetakan"
 
+#. Option for the 'Reason for No Tax Effect' (Select) field in DocType 'PSAK ID
+#. MPM Adjustment'
+#: frappe_psak_id/psak_id/doctype/psak_id_mpm_adjustment/psak_id_mpm_adjustment.json:125
+msgid "Unrecognised Deferred Tax"
+msgstr "Pajak Tangguhan Tidak Diakui"
+
+#. Label of the public_communication (Small Text) field in DocType 'PSAK ID
+#. Management Performance Measure'
+#: frappe_psak_id/psak_id/doctype/psak_id_management_performance_measure/psak_id_management_performance_measure.json:103
+msgid "Used In"
+msgstr "Dipakai Di"
+
 #: frappe_psak_id/psak_id/doctype/psak_id_mapping_template/psak_id_mapping_template.js:60
 msgid "Usually the PSAK 118 adoption date of the company, or the day after its last final statement."
 msgstr "Biasanya tanggal penerapan PSAK 118 perusahaan, atau hari setelah laporan final terakhirnya."
 
 #. Label of the valid_from (Date) field in DocType 'PSAK ID Account Mapping'
+#. Label of the valid_from (Date) field in DocType 'PSAK ID Management
+#. Performance Measure'
 #: frappe_psak_id/psak_id/doctype/psak_id_account_mapping/psak_id_account_mapping.json:95
+#: frappe_psak_id/psak_id/doctype/psak_id_management_performance_measure/psak_id_management_performance_measure.js:99
+#: frappe_psak_id/psak_id/doctype/psak_id_management_performance_measure/psak_id_management_performance_measure.json:91
 #: frappe_psak_id/psak_id/doctype/psak_id_mapping_template/psak_id_mapping_template.js:57
 msgid "Valid From"
 msgstr "Berlaku Mulai"
@@ -2811,9 +3365,21 @@ msgstr "Peringatan"
 msgid "Warnings"
 msgstr "Peringatan"
 
+#. Label of the change_explanation (Small Text) field in DocType 'PSAK ID
+#. Management Performance Measure'
+#: frappe_psak_id/psak_id/doctype/psak_id_management_performance_measure/psak_id_management_performance_measure.json:194
+msgid "What Changed and Its Effects"
+msgstr "Perubahan dan Dampaknya"
+
 #: frappe_psak_id/psak_id/report/psak_id_mapping_control/psak_id_mapping_control.py:101
 msgid "What To Do"
 msgstr "Yang Harus Dilakukan"
+
+#. Description of the 'Explanation' (Small Text) field in DocType 'PSAK ID MPM
+#. Adjustment'
+#: frappe_psak_id/psak_id/doctype/psak_id_mpm_adjustment/psak_id_mpm_adjustment.json:132
+msgid "What the adjustment consists of, when it is not clear from its label."
+msgstr "Isi penyesuaian ini, bila belum jelas dari labelnya."
 
 #. Description of the 'Priority' (Int) field in DocType 'PSAK ID Account
 #. Mapping'
@@ -2821,17 +3387,47 @@ msgstr "Yang Harus Dilakukan"
 msgid "When several mappings of the account match an entry, the lowest number wins. A mapping without a condition is the fallback."
 msgstr "Bila beberapa pemetaan akun cocok dengan satu entri, angka terkecil yang dipakai. Pemetaan tanpa kondisi menjadi cadangan."
 
+#. Description of the 'Source Type' (Select) field in DocType 'PSAK ID MPM
+#. Adjustment'
+#: frappe_psak_id/psak_id/doctype/psak_id_mpm_adjustment/psak_id_mpm_adjustment.json:57
+msgid "Where the amount comes from."
+msgstr "Asal jumlah penyesuaian."
+
 #. Description of the 'Audit Criteria' (Small Text) field in DocType 'PSAK ID
 #. Company Policy'
 #: frappe_psak_id/psak_id/doctype/psak_id_company_policy/psak_id_company_policy.json:199
 msgid "Which criteria of Article 68 of the Company Law the company meets."
 msgstr "Kriteria Pasal 68 UU Perseroan Terbatas yang dipenuhi perusahaan."
 
+#. Label of the purpose (Text) field in DocType 'PSAK ID Management Performance
+#. Measure'
+#: frappe_psak_id/psak_id/doctype/psak_id_management_performance_measure/psak_id_management_performance_measure.json:137
+msgid "Why It Is Useful"
+msgstr "Alasan Bermanfaat"
+
+#. Description of the 'Why It Is Useful' (Text) field in DocType 'PSAK ID
+#. Management Performance Measure'
+#: frappe_psak_id/psak_id/doctype/psak_id_management_performance_measure/psak_id_management_performance_measure.json:134
+msgid "Why management believes the measure gives useful information about financial performance. Printed in the note."
+msgstr "Alasan manajemen meyakini ukuran kinerja ini memberi informasi yang berguna tentang kinerja keuangan. Tercetak di catatan."
+
 #. Description of the 'Notes' (Small Text) field in DocType 'PSAK ID Account
 #. Mapping'
 #: frappe_psak_id/psak_id/doctype/psak_id_account_mapping/psak_id_account_mapping.json:178
 msgid "Why the account is classified this way, for the auditor."
 msgstr "Alasan klasifikasi akun ini, untuk auditor."
+
+#. Description of the 'Return Reason' (Small Text) field in DocType 'PSAK ID
+#. Management Performance Measure'
+#: frappe_psak_id/psak_id/doctype/psak_id_management_performance_measure/psak_id_management_performance_measure.json:219
+msgid "Why the definition was last sent back for changes."
+msgstr "Alasan definisi terakhir kali dikembalikan untuk diperbaiki."
+
+#. Description of the 'Reason for the Change' (Small Text) field in DocType
+#. 'PSAK ID Management Performance Measure'
+#: frappe_psak_id/psak_id/doctype/psak_id_management_performance_measure/psak_id_management_performance_measure.json:180
+msgid "Why the measure was added or changed."
+msgstr "Alasan ukuran kinerja ditambahkan atau diubah."
 
 #. Description of the 'Return Reason' (Small Text) field in DocType 'PSAK ID
 #. Financial Statement'
@@ -2841,7 +3437,10 @@ msgstr "Alasan terakhir laporan dikembalikan untuk diubah."
 
 #. Label of the workflow_state (Link) field in DocType 'PSAK ID Financial
 #. Statement'
+#. Label of the workflow_state (Link) field in DocType 'PSAK ID Management
+#. Performance Measure'
 #: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.json:145
+#: frappe_psak_id/psak_id/doctype/psak_id_management_performance_measure/psak_id_management_performance_measure.json:245
 msgid "Workflow State"
 msgstr "Status Workflow"
 
@@ -2858,6 +3457,14 @@ msgstr "Anda tidak diizinkan melihat laporan {0}."
 #: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:647
 msgid "check results"
 msgstr "hasil pemeriksaan"
+
+#: frappe_psak_id/psak_id/mpm.py:90
+msgid "operating profit or loss and the share of profit of associates and joint ventures"
+msgstr "laba (rugi) operasi ditambah bagian laba entitas asosiasi dan ventura bersama"
+
+#: frappe_psak_id/psak_id/mpm.py:84
+msgid "operating profit or loss before depreciation, amortisation and impairment"
+msgstr "laba (rugi) operasi sebelum penyusutan, amortisasi, dan penurunan nilai"
 
 #: frappe_psak_id/psak_id/report/psak_118_profit_or_loss/psak_118_profit_or_loss.py:131
 #, python-brace-format
@@ -2894,6 +3501,11 @@ msgstr "{0} akun yang bermutasi dalam periode ini belum punya pos Arus Kas ({1})
 #, python-brace-format
 msgid "{0} already covers this company, period and finance book. Open that statement."
 msgstr "{0} sudah mencakup perusahaan, periode, dan finance book ini. Buka laporan tersebut."
+
+#: frappe_psak_id/psak_id/doctype/psak_id_management_performance_measure/psak_id_management_performance_measure.py:104
+#, python-brace-format
+msgid "{0} already defines {1} for this company. Revise that measure instead."
+msgstr "{0} sudah mendefinisikan {1} untuk perusahaan ini. Revisi ukuran kinerja itu saja."
 
 #: frappe_psak_id/psak_id/doctype/psak_id_account_mapping/psak_id_account_mapping.py:248
 #, python-brace-format
@@ -2969,6 +3581,11 @@ msgstr "{0} adalah akun {1}. Petakan ke pos posisi keuangan berkategori {1}."
 #, python-brace-format
 msgid "{0} is an income or expense account. Map it to a profit or loss line."
 msgstr "{0} adalah akun pendapatan atau beban. Petakan ke pos laba rugi."
+
+#: frappe_psak_id/psak_id/doctype/psak_id_management_performance_measure/psak_id_management_performance_measure.py:119
+#, python-brace-format
+msgid "{0} is disabled, so statements do not present it."
+msgstr "{0} nonaktif, jadi tidak disajikan di laporan."
 
 #: frappe_psak_id/psak_id/doctype/psak_id_account_mapping/psak_id_account_mapping.py:121
 #, python-brace-format
