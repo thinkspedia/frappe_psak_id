@@ -19,11 +19,14 @@ from openpyxl import Workbook
 from openpyxl.styles import Alignment, Border, Font, Side
 from openpyxl.utils import get_column_letter
 
+from frappe_psak_id.psak_id.mpm import PERFORMANCE_MEASURES
 from frappe_psak_id.psak_id.print_statement import (
+	ADJUSTMENTS_TAX_LABEL,
 	CASH_FLOW_TITLE,
 	CHANGES_IN_EQUITY_TITLE,
 	DOCTYPE,
 	FINANCIAL_POSITION_TITLE,
+	MEASURES_TITLE,
 	PROFIT_OR_LOSS_AND_OCI_TITLE,
 	TOTAL_COLUMN,
 	cash_flow_rows,
@@ -32,6 +35,8 @@ from frappe_psak_id.psak_id.print_statement import (
 	financial_position_rows,
 	get_print_context,
 	line_classifications,
+	measure_changes,
+	performance_measures,
 	profit_or_loss_rows,
 )
 from frappe_psak_id.psak_id.report_lines import CHANGES_IN_EQUITY, PROFIT_OR_LOSS, parse_subtotal_formula
@@ -62,6 +67,12 @@ STRUCTURED_COLUMNS = (
 	"statement",
 	# The component of equity of a line of the statement of changes in equity
 	"component",
+	# The management-defined performance measure and the row of its adjustment, and the income tax
+	# effects of the adjustment
+	"measure",
+	"adjustment",
+	"tax_effect",
+	"comparative_tax_effect",
 )
 LABEL_WIDTH, NOTE_WIDTH, AMOUNT_WIDTH = 48, 10, 18
 A4 = 9  # openpyxl paper size code
@@ -76,8 +87,9 @@ TOTAL_LINES = Border(top=THIN, bottom=Side(style="double"))
 @frappe.whitelist()
 def export_excel(name: str) -> None:
 	"""The statement as an Excel workbook: Financial Position, Profit or Loss (and other
-	comprehensive income), Changes in Equity, Cash Flows, Expenses by Nature and Transition
-	Reconciliation when the statement has them, and an Info sheet."""
+	comprehensive income), Changes in Equity, Cash Flows, Expenses by Nature, the management-defined
+	performance measures and Transition Reconciliation when the statement has them, and an Info
+	sheet."""
 	doc = _get_statement(name)
 	context = get_print_context(doc)
 	number_format = NUMBER_FORMATS.get(doc.unit, NUMBER_FORMATS["Full"])
@@ -126,6 +138,8 @@ def export_excel(name: str) -> None:
 		)
 	if doc.nature_lines:
 		_nature_sheet(workbook.create_sheet(), doc, context, number_format)
+	if context.measures:
+		_measures_sheet(workbook.create_sheet(), doc, context, number_format)
 	if doc.is_transition:
 		_transition_sheet(workbook.create_sheet(), doc, context, number_format)
 	_info_sheet(workbook.create_sheet(), doc, context)
@@ -141,7 +155,7 @@ def export_structured(name: str, fmt: str = "xlsx") -> None:
 	if fmt not in ("xlsx", "csv"):
 		frappe.throw(frappe._("Choose Excel or CSV."))
 	doc = _get_statement(name)
-	rows = [[row[column] for column in STRUCTURED_COLUMNS] for row in get_structured_rows(doc)]
+	rows = [[row.get(column) for column in STRUCTURED_COLUMNS] for row in get_structured_rows(doc)]
 	base = file_name(doc, fmt).rsplit(".", 1)[0]
 
 	if fmt == "csv":
@@ -168,8 +182,8 @@ def export_structured(name: str, fmt: str = "xlsx") -> None:
 
 
 def get_structured_rows(doc) -> list[dict]:
-	"""Every line with an amount, of every statement in the package, and every cell of the statement
-	of changes in equity; the PSAK 201 amount only for profit or loss in the transition year, from
+	"""Every line with an amount, of every statement in the package, every cell of the statement of
+	changes in equity and every row of the performance measures; the PSAK 201 amount only for profit or loss in the transition year, from
 	the transition reconciliation."""
 	psak201 = {}
 	for row in doc.transition_lines if doc.is_transition else ():
@@ -205,7 +219,7 @@ def get_structured_rows(doc) -> list[dict]:
 		for line in doc.lines
 		if line.line_type != "Heading"
 	]
-	return rows + [
+	rows += [
 		{
 			**common,
 			"line_code": row.movement_line,
@@ -220,6 +234,25 @@ def get_structured_rows(doc) -> list[dict]:
 			"component": row.component,
 		}
 		for row in doc.get("equity_lines") or []
+	]
+	return rows + [
+		{
+			**common,
+			# The line of the statement a base subtotal or a part of an adjustment is; other rows have none
+			"line_code": row.report_line or "",
+			"label_id": row.label_id or "",
+			"label_en": row.label_en or "",
+			"category": "",
+			"line_type": row.line_type,
+			"amount": flt(row.amount, 2),
+			"comparative_amount": flt(row.comparative_amount, 2) if has_comparative else None,
+			"statement": PERFORMANCE_MEASURES,
+			"measure": row.mpm,
+			"adjustment": row.adjustment or None,
+			"tax_effect": flt(row.tax_effect, 2),
+			"comparative_tax_effect": flt(row.comparative_tax_effect, 2) if has_comparative else None,
+		}
+		for row in doc.get("mpm_lines") or []
 	]
 
 
@@ -441,6 +474,119 @@ def _nature_sheet(sheet, doc, context, number_format):
 		cell.number_format = number_format
 		cell.font = BOLD
 		cell.border = TOTAL_LINES
+
+
+def _measures_sheet(sheet, doc, context, number_format):
+	"""Every management-defined performance measure reconciled to its subtotal: an adjustment is the
+	sum of the statement lines below it, and the measure adds up its base subtotal, its adjustments
+	and, after tax, their tax effects."""
+	sheet.title = "UKTM"
+	periods = [("amount", "tax_effect"), ("comparative_amount", "comparative_tax_effect")]
+	periods = periods[: len(_amount_columns(doc))]
+	columns = context.measures.columns
+	basis_column = 3 + len(columns)
+	header = _title_block(sheet, context, MEASURES_TITLE, basis_column)
+	_header_row(sheet, header, ("Ukuran / penyesuaian", "Measure / adjustment"), columns)
+	basis = sheet.cell(header, basis_column, "Dasar efek pajak\nBasis of the tax effect")
+	basis.font, basis.border = BOLD, Border(bottom=THIN)
+	basis.alignment = Alignment(wrap_text=True, vertical="bottom", indent=1)
+	_layout(sheet, header, [LABEL_WIDTH, LABEL_WIDTH] + [AMOUNT_WIDTH] * len(columns) + [LABEL_WIDTH])
+	sheet.page_setup.orientation = "landscape"
+
+	def write(row_number, index, value, border=None, bold=True):
+		cell = sheet.cell(row_number, 3 + index, value)
+		cell.number_format = number_format
+		cell.font = Font(bold=bold)
+		if border:
+			cell.border = border
+
+	row_number = header
+	for measure in performance_measures(doc):
+		row_number += 1
+		base_row = row_number
+		base = measure.base
+		_labels(sheet, base_row, (base.label_id or base.label_en, base.label_en or base.label_id), bold=True)
+		adjustment_rows = []
+		for adjustment in measure.adjustments:
+			row_number += 1
+			adjustment_rows.append(row_number)
+			_labels(sheet, row_number, adjustment.labels, bold=True)
+			basis = sheet.cell(row_number, basis_column, " / ".join(adjustment.tax_basis))
+			basis.alignment = Alignment(indent=1)
+			for line in adjustment.lines:
+				row_number += 1
+				_labels(
+					sheet,
+					row_number,
+					(line.label_id or line.label_en, line.label_en or line.label_id),
+					indented=True,
+				)
+				for period, (amount_field, _tax_field) in enumerate(periods):
+					write(row_number, 2 * period, flt(line.get(amount_field), 2), bold=False)
+		tax_row = None
+		if measure.after_tax:
+			row_number += 1
+			tax_row = row_number
+			_labels(sheet, tax_row, ADJUSTMENTS_TAX_LABEL, bold=True)
+		row_number += 1
+		_labels(sheet, row_number, measure.labels, bold=True)
+
+		for period, (amount_field, tax_field) in enumerate(periods):
+			amount_column, tax_column = (get_column_letter(3 + 2 * period + offset) for offset in (0, 1))
+			write(base_row, 2 * period, flt(base.get(amount_field), 2))
+			for adjustment, adjustment_row in zip(measure.adjustments, adjustment_rows, strict=True):
+				first, last = adjustment_row + 1, adjustment_row + len(adjustment.lines)
+				parts = f"=SUM({amount_column}{first}:{amount_column}{last})" if adjustment.lines else 0
+				write(adjustment_row, 2 * period, parts)
+				write(adjustment_row, 2 * period + 1, flt(adjustment.row.get(tax_field), 2))
+			effects = "=" + "+".join(f"{tax_column}{row}" for row in adjustment_rows)
+			if tax_row:
+				write(tax_row, 2 * period, effects)
+			terms = [base_row, *adjustment_rows, *([tax_row] if tax_row else [])]
+			write(
+				row_number, 2 * period, "=" + "+".join(f"{amount_column}{row}" for row in terms), TOTAL_LINES
+			)
+			write(row_number, 2 * period + 1, effects, TOTAL_LINES)
+
+		texts = [
+			(("Alasan ukuran ini berguna", "Why the measure is useful"), measure.purpose),
+			(("Cara penghitungan", "How the measure is calculated"), measure.calculation),
+		] + [(adjustment.labels, adjustment.explanation) for adjustment in measure.adjustments]
+		row_number = _text_rows(sheet, row_number, texts) + 1
+
+	changes = [
+		(
+			change.labels,
+			f"{' / '.join(change.change)}, {change.date}: {change.reason}\n{change.explanation}",
+		)
+		for change in measure_changes(doc)
+	]
+	if changes:
+		row_number += 1
+		_labels(
+			sheet,
+			row_number,
+			("Perubahan ukuran pada tahun buku ini", "Changes to the measures in this fiscal year"),
+			bold=True,
+		)
+		row_number = _text_rows(sheet, row_number, changes)
+	for index, text in enumerate(context.measures.statement):
+		cell = sheet.cell(row_number + 2 + index, 1, text)
+		cell.font = Font(italic=bool(index))
+	_footnotes(sheet, context)
+
+
+def _text_rows(sheet, row_number, texts) -> int:
+	"""A row per text a user wrote, with its labels; returns the last row used."""
+	for labels, text in texts:
+		if not text:
+			continue
+		row_number += 1
+		_labels(sheet, row_number, labels, indented=True)
+		# Text, also when it starts like a formula
+		cell = sheet.cell(row_number, 3, text)
+		cell.data_type = "s"
+	return row_number
 
 
 def _transition_sheet(sheet, doc, context, number_format):

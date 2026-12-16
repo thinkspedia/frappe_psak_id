@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PSAK ID VERSION\n"
 "Report-Msgid-Bugs-To: helpdesk@thinkspedia.com\n"
-"POT-Creation-Date: 2026-12-16 08:17+0000\n"
+"POT-Creation-Date: 2026-12-16 08:58+0000\n"
 "PO-Revision-Date: 2026-11-23 12:08+0000\n"
 "Last-Translator: helpdesk@thinkspedia.com\n"
 "Language: zh\n"
@@ -556,7 +556,7 @@ msgstr ""
 msgid "Checks pass. Other changes in equity are above the threshold: explain them in Other Changes in Equity Explanation."
 msgstr ""
 
-#: frappe_psak_id/psak_id/export_statement.py:142
+#: frappe_psak_id/psak_id/export_statement.py:156
 msgid "Choose Excel or CSV."
 msgstr ""
 
@@ -2705,7 +2705,7 @@ msgstr ""
 msgid "Row {0}: {1} is already adjusted in another row."
 msgstr ""
 
-#: frappe_psak_id/psak_id/mpm.py:139
+#: frappe_psak_id/psak_id/mpm.py:141
 #, python-brace-format
 msgid "Row {0}: {1} is already part of {2}. Including it would count it twice."
 msgstr ""
@@ -2715,12 +2715,12 @@ msgstr ""
 msgid "Row {0}: {1} is not an account type."
 msgstr ""
 
-#: frappe_psak_id/psak_id/mpm.py:135
+#: frappe_psak_id/psak_id/mpm.py:137
 #, python-brace-format
 msgid "Row {0}: {1} is not part of {2}, so it cannot be excluded from it."
 msgstr ""
 
-#: frappe_psak_id/psak_id/mpm.py:131
+#: frappe_psak_id/psak_id/mpm.py:133
 #, python-brace-format
 msgid "Row {0}: {1} must be an enabled line of the statement of profit or loss, not a subtotal."
 msgstr ""
@@ -3273,7 +3273,7 @@ msgstr ""
 msgid "The version this one replaces is valid from {0}. Start on that date or later."
 msgstr ""
 
-#: frappe_psak_id/psak_id/mpm.py:145
+#: frappe_psak_id/psak_id/mpm.py:147
 #, python-brace-format
 msgid "This definition results in {0}, a subtotal PSAK 118 specifies. Such a subtotal is not a management-defined performance measure and needs no reconciliation."
 msgstr ""
@@ -3583,11 +3583,11 @@ msgstr ""
 msgid "check results"
 msgstr ""
 
-#: frappe_psak_id/psak_id/mpm.py:111
+#: frappe_psak_id/psak_id/mpm.py:113
 msgid "operating profit or loss and the share of profit of associates and joint ventures"
 msgstr ""
 
-#: frappe_psak_id/psak_id/mpm.py:105
+#: frappe_psak_id/psak_id/mpm.py:107
 msgid "operating profit or loss before depreciation, amortisation and impairment"
 msgstr ""
 
@@ -3732,7 +3732,7 @@ msgstr ""
 msgid "{0} is an income or expense account. Map it to a profit or loss line."
 msgstr ""
 
-#: frappe_psak_id/psak_id/mpm.py:123
+#: frappe_psak_id/psak_id/mpm.py:125
 #, python-brace-format
 msgid "{0} is disabled, so statements do not present it."
 msgstr ""

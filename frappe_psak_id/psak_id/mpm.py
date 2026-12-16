@@ -24,6 +24,8 @@ from frappe_psak_id.psak_id.statement import (
 )
 
 DOCTYPE = "PSAK ID Management Performance Measure"
+# The ``statement`` of their rows in the structured data
+PERFORMANCE_MEASURES = "Management-defined Performance Measures"
 OPERATING_PROFIT = "PL-SUB-OP"
 ASSOCIATES_LINE = "PL-INV-ASSOC"
 
