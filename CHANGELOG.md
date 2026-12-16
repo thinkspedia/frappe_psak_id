@@ -14,6 +14,10 @@ All notable changes to PSAK ID are listed here. The project follows [Semantic Ve
 - Translations: the states and actions of the workflows, such as Send to CFO and Approve, are collected for translation and translated to Indonesian.
 - PSAK ID Company Policy: Statutory Tax Rate, 22% by default, for the income tax effect of adjustments that do not set their own rate.
 
+### Fixed
+
+- PSAK ID Financial Statement and PSAK ID Management Performance Measure: while a document is under review or awaiting approval, the server now refuses changes to its content, and a return reason, from anyone but the role that edits that workflow state. Until now only the form was locked, so a save through the API could change what the CFO was about to approve.
+
 ## [1.20.2] - 2026-12-16
 
 ### Added

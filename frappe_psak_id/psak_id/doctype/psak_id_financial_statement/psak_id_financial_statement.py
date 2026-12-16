@@ -80,6 +80,11 @@ from frappe_psak_id.psak_id.statement import (
 	check_read_access,
 	compute,
 )
+from frappe_psak_id.psak_id.workflow_lock import (
+	may_edit_content,
+	throw_content_locked,
+	validate_content_lock,
+)
 
 DRAFT = "Draft"
 UNDER_REVIEW = "Under Review"
@@ -113,6 +118,7 @@ class PSAKIDFinancialStatement(Document):
 
 	def validate(self):
 		check_read_access(self.company)
+		validate_content_lock(self)
 		self._validate_period()
 		self._set_defaults()
 		self._validate_comparative()
@@ -912,6 +918,8 @@ def set_return_reason(name: str, reason: str) -> None:
 	doc.check_permission("write")
 	if doc.workflow_state not in (UNDER_REVIEW, APPROVAL_CFO):
 		frappe.throw(_("Only a statement under review or awaiting approval is sent back."))
+	if not may_edit_content(doc):
+		throw_content_locked(doc)
 	reason = (reason or "").strip()
 	if not reason:
 		frappe.throw(_("Give the reason for sending the statement back."), frappe.MandatoryError)

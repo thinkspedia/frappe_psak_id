@@ -25,6 +25,11 @@ from frappe_psak_id.psak_id.mpm import (
 	definition_error,
 )
 from frappe_psak_id.psak_id.statement import check_read_access
+from frappe_psak_id.psak_id.workflow_lock import (
+	may_edit_content,
+	throw_content_locked,
+	validate_content_lock,
+)
 
 DRAFT = "Draft"
 APPROVAL_CFO = "Approval CFO"
@@ -40,6 +45,7 @@ class PSAKIDManagementPerformanceMeasure(Document):
 
 	def validate(self):
 		check_read_access(self.company)
+		validate_content_lock(self)
 		self._validate_packages()
 		self._validate_valid_from()
 		self._validate_unique_label()
@@ -247,6 +253,8 @@ def set_return_reason(name: str, reason: str) -> None:
 	doc.check_permission("write")
 	if doc.workflow_state != APPROVAL_CFO:
 		frappe.throw(_("Only a measure awaiting approval is sent back."))
+	if not may_edit_content(doc):
+		throw_content_locked(doc)
 	reason = (reason or "").strip()
 	if not reason:
 		frappe.throw(_("Give the reason for sending the measure back."), frappe.MandatoryError)

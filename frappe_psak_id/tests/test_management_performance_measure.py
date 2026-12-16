@@ -262,3 +262,19 @@ class TestManagementPerformanceMeasure(IntegrationTestCase):
 		frappe.set_user(USERS["PSAK ID - Accounting - Head"])
 		amendment = revise_measure(doc.name, "2026-04-01", "Allowed")
 		self.assertEqual(frappe.db.get_value(DOCTYPE, amendment, "workflow_state"), "Draft")
+
+	def test_head_cannot_change_what_the_cfo_is_reading(self):
+		doc = apply_workflow(self.make().insert(), "Send to CFO")
+		frappe.set_user(USERS["PSAK ID - Accounting - Head"])
+		for change in ({"purpose": "Changed"}, {"adjustments": natures("Depreciation")}):
+			waiting = frappe.get_doc(DOCTYPE, doc.name).update(change)
+			with self.assertRaisesRegex(frappe.PermissionError, "PSAK ID - CFO"):
+				waiting.save()
+		with self.assertRaises(frappe.PermissionError):
+			set_return_reason(doc.name, "Not mine to return")
+
+		frappe.set_user(USERS["PSAK ID - CFO"])
+		waiting = frappe.get_doc(DOCTYPE, doc.name)
+		waiting.purpose = "Reworded by the CFO"
+		waiting.save()
+		self.assertEqual(apply_workflow(waiting, "Approve").workflow_state, "Approved")
