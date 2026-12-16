@@ -1,0 +1,190 @@
+{
+ "actions": [],
+ "allow_bulk_edit": 1,
+ "allow_rename": 1,
+ "creation": "2026-12-16 16:49:28.887781",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "company",
+  "obligation",
+  "authority",
+  "period_end",
+  "column_break_status",
+  "status",
+  "closed_automatically",
+  "section_break_due",
+  "due_date",
+  "is_estimated",
+  "column_break_due",
+  "statutory_date",
+  "deed_date"
+ ],
+ "fields": [
+  {
+   "fieldname": "company",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Company",
+   "options": "Company",
+   "read_only": 1,
+   "reqd": 1
+  },
+  {
+   "fieldname": "obligation",
+   "fieldtype": "Link",
+   "in_standard_filter": 1,
+   "label": "Obligation",
+   "options": "PSAK ID Compliance Obligation",
+   "read_only": 1,
+   "reqd": 1
+  },
+  {
+   "fetch_from": "obligation.authority",
+   "fieldname": "authority",
+   "fieldtype": "Data",
+   "label": "Authority",
+   "read_only": 1
+  },
+  {
+   "description": "Last day of the period the report covers.",
+   "fieldname": "period_end",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Period End",
+   "read_only": 1,
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_status",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "Open",
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Status",
+   "options": "Open\nOverdue\nSubmitted\nNot Applicable",
+   "read_only": 1,
+   "reqd": 1
+  },
+  {
+   "default": "0",
+   "depends_on": "closed_automatically",
+   "description": "The Company Policy, the obligation or the fiscal year no longer asks for this report. The deadline opens again when they do.",
+   "fieldname": "closed_automatically",
+   "fieldtype": "Check",
+   "label": "Closed by the System",
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_break_due",
+   "fieldtype": "Section Break",
+   "label": "Due Date"
+  },
+  {
+   "description": "Last day to submit the report, after the holiday rule of the obligation.",
+   "fieldname": "due_date",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "Due Date",
+   "read_only": 1,
+   "reqd": 1,
+   "search_index": 1
+  },
+  {
+   "default": "0",
+   "depends_on": "is_estimated",
+   "description": "The due date counts from the deed date, which is not known yet. An estimated due date never becomes overdue.",
+   "fieldname": "is_estimated",
+   "fieldtype": "Check",
+   "label": "Estimated",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_due",
+   "fieldtype": "Column Break"
+  },
+  {
+   "description": "Due date before it moves for a weekend or a holiday.",
+   "fieldname": "statutory_date",
+   "fieldtype": "Date",
+   "label": "Before Holidays",
+   "read_only": 1
+  },
+  {
+   "depends_on": "deed_date",
+   "description": "Date of the notarial deed that records the approval of the shareholders.",
+   "fieldname": "deed_date",
+   "fieldtype": "Date",
+   "label": "Deed Date",
+   "read_only": 1
+  }
+ ],
+ "grid_page_length": 50,
+ "in_create": 1,
+ "index_web_pages_for_search": 1,
+ "link_display_mode": "Search",
+ "links": [],
+ "modified": "2026-12-16 16:58:54.259099",
+ "modified_by": "Administrator",
+ "module": "PSAK ID",
+ "name": "PSAK ID Compliance Deadline",
+ "naming_rule": "By script",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager"
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "PSAK ID - Accounting - Head"
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "PSAK ID - Accounting - Staff"
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "PSAK ID - CFO"
+  },
+  {
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "PSAK ID - Auditor"
+  }
+ ],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "search_fields": "company,obligation,period_end",
+ "sort_field": "due_date",
+ "sort_order": "ASC",
+ "states": [],
+ "title_field": "obligation",
+ "track_changes": 1
+}
