@@ -552,3 +552,21 @@ class TestPSAKIDComplianceDeadline(IntegrationTestCase):
 
 		mark_not_applicable(name, "Dormant company")
 		self.assertEqual(get_calendar_events(DOCTYPE, "2027-04-01", "2027-04-30", filters=company), [])
+
+	def test_deadline_is_shown_in_the_language_of_the_user(self):
+		self._policy()
+		doc = frappe.get_doc(DOCTYPE, "PT-RUPS-_TPCAL-2026-12-31")
+		doc.run_method("onload")
+		self.assertNotIn("obligation_title", doc.get_onload())
+		# Desk translates the options of a Select, not the text of a Data field
+		authority = frappe.get_meta(DOCTYPE).get_field("authority")
+		options = frappe.get_meta(OBLIGATION).get_field("authority").options.split("\n")
+		self.assertEqual(authority.fieldtype, "Select")
+		self.assertLessEqual(set(options), set(authority.options.split("\n")))
+
+		frappe.local.lang = "id"
+		self.addCleanup(setattr, frappe.local, "lang", "en")
+		doc.run_method("onload")
+		self.assertEqual(
+			doc.get_onload("obligation_title"), frappe.db.get_value(OBLIGATION, "PT-RUPS", "title_id")
+		)

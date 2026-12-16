@@ -44,6 +44,9 @@ class PSAKIDComplianceDeadline(Document):
 			and obligation.holiday_rule == NEXT_WORKING_DAY
 			and not are_holidays_known(self.company, self.due_date),
 		)
+		# The link title is the English one for everybody
+		if frappe.local.lang == "id":
+			self.set_onload("obligation_title", obligation.title_id)
 		self.set_onload("counts_from_deed", obligation.due_basis == DEED_DATE)
 		self.set_onload("max_extension_months", cint(obligation.max_extension_months))
 
