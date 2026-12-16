@@ -56,6 +56,14 @@ frappe.ui.form.on("PSAK ID Fiscal Reconciliation", {
 		) {
 			frm.add_custom_button(__("Correct"), () => correct(frm));
 		}
+		frm.add_custom_button(__("Download Excel"), () => {
+			const query = new URLSearchParams({ name: frm.doc.name });
+			window.open(
+				frappe.urllib.get_full_url(
+					`/api/method/frappe_psak_id.psak_id.export_fiscal.export_excel?${query}`
+				)
+			);
+		});
 		frm.add_custom_button(
 			__("Fiscal Mapping Control"),
 			() =>
