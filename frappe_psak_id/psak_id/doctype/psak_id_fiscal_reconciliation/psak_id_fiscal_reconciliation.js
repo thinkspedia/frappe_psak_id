@@ -227,7 +227,21 @@ function show_lines(frm) {
 		<div class="checkbox">
 			<label><input type="checkbox" class="show-empty"> ${__("Show lines without an amount")}</label>
 		</div>
-		<style>.fiscal-lines td, .fiscal-lines th { padding: 4px 5px !important; }</style>
+		<style>
+			.fiscal-lines td, .fiscal-lines th { padding: 4px 5px !important; }
+			.fiscal-lines .line-code, .fiscal-lines .line-fiscal {
+				position: sticky; z-index: 1; background-color: var(--fg-color);
+				box-shadow: inset 0 0 0 0.5px var(--border-color);
+			}
+			.fiscal-lines .line-code { inset-inline-start: -1px; }
+			.fiscal-lines .line-fiscal { inset-inline-end: -1px; }
+			.fiscal-lines .line-code::after, .fiscal-lines .line-fiscal::after {
+				content: ""; position: absolute; inset-block: 0; width: 2px;
+				background-color: var(--gray-500);
+			}
+			.fiscal-lines .line-code::after { inset-inline-end: 0; }
+			.fiscal-lines .line-fiscal::after { inset-inline-start: 0; }
+		</style>
 		<div class="fiscal-lines"></div>`);
 	const render = () => {
 		const show_empty = $wrapper.find(".show-empty").prop("checked");
@@ -261,10 +275,12 @@ function show_lines(frm) {
 function table(frm, title, lines, columns) {
 	const label = (fieldname) =>
 		__(frappe.meta.get_label("PSAK ID Fiscal Reconciliation Line", fieldname));
+	// The columns are wider than the form: the code and the result stay in view while the rest scrolls
+	const stay = (fieldname) => (fieldname === "fiscal" ? "line-fiscal" : "");
 	const header = columns
 		.map(
 			([fieldname, number]) =>
-				`<th class="text-right">${label(
+				`<th class="text-right ${stay(fieldname)}">${label(
 					fieldname
 				)}<div class="text-muted small">(${number})</div></th>`
 		)
@@ -272,7 +288,7 @@ function table(frm, title, lines, columns) {
 	const body = lines
 		.map((line) => {
 			if (line.line_type === "Heading") {
-				return `<tr><td></td><td colspan="${
+				return `<tr><td class="line-code"></td><td colspan="${
 					columns.length + 1
 				}"><b>${frappe.utils.escape_html(line.label_id)}</b></td></tr>`;
 			}
@@ -280,21 +296,26 @@ function table(frm, title, lines, columns) {
 			const cells = columns
 				.map(
 					([fieldname]) =>
-						`<td class="text-right text-nowrap">${cell(line, fieldname)}</td>`
+						`<td class="text-right text-nowrap ${stay(fieldname)}">${cell(
+							line,
+							fieldname
+						)}</td>`
 				)
 				.join("");
 			const note =
 				line.line_type === "Derived" || line.ledger_amount
 					? `<div class="text-muted small">${derived_note(line)}</div>`
 					: "";
-			return `<tr class="${total ? "font-weight-bold" : ""}"><td>${frappe.utils.escape_html(
+			return `<tr class="${
+				total ? "font-weight-bold" : ""
+			}"><td class="line-code">${frappe.utils.escape_html(
 				line.account_code
 			)}</td><td>${frappe.utils.escape_html(line.label_id)}${note}</td>${cells}</tr>`;
 		})
 		.join("");
 	return `<h5 class="mt-3">${title} (${frappe.utils.escape_html(frm.doc.currency)})</h5>
 		<div class="table-responsive"><table class="table table-bordered table-sm" style="font-size: 11px">
-			<thead><tr><th>${__("Code")}</th><th style="min-width: 130px">${__(
+			<thead><tr><th class="line-code">${__("Code")}</th><th style="min-width: 130px">${__(
 		"Account Name"
 	)}</th>${header}</tr></thead>
 			<tbody>${body}</tbody>

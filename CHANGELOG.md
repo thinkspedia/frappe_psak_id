@@ -20,6 +20,7 @@ All notable changes to PSAK ID are listed here. The project follows [Semantic Ve
 ### Fixed
 
 - PSAK ID Financial Statement and PSAK ID Fiscal Reconciliation: the result of the checks was shown twice after the first save of a new document.
+- PSAK ID Fiscal Reconciliation: the fiscal amount, column (10) of Attachment 1, was outside the view at the standard form width. It now stays in view with the line code while the other columns scroll.
 
 ## [1.28.2] - 2026-12-16
 
