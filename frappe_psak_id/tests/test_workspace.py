@@ -48,6 +48,10 @@ class TestWorkspace(IntegrationTestCase):
 				"PSAK ID Management Performance Measure",
 				"PSAK ID Compliance Deadline",
 				"PSAK ID Compliance Obligation",
+				"PSAK ID Fiscal Reconciliation",
+				"PSAK ID Fiscal Mapping Control",
+				"PSAK ID Fiscal Mapping",
+				"PSAK ID Fiscal Account",
 			},
 			{row.link_to for row in workspace.links},
 		)
@@ -57,7 +61,7 @@ class TestWorkspace(IntegrationTestCase):
 			self.skipTest("Frappe version without module sidebars")
 		sidebar = frappe.get_doc("Sidebar", {"module": "PSAK ID"})
 		links = [item for item in sidebar.items if item.type == "Link"]
-		self.assertEqual(len(links), 15)
+		self.assertEqual(len(links), 19)
 		self.assertLessEqual(
 			{
 				"PSAK 118 Financial Position",
@@ -66,6 +70,8 @@ class TestWorkspace(IntegrationTestCase):
 				"PSAK ID Management Performance Measure",
 				"PSAK ID Compliance Deadline",
 				"PSAK ID Compliance Obligation",
+				"PSAK ID Fiscal Reconciliation",
+				"PSAK ID Fiscal Mapping Control",
 			},
 			{item.link_to for item in links},
 		)

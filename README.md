@@ -32,7 +32,7 @@ PSAK ID adds the PSAK 118 presentation on top of ERPNext's General Ledger. It on
 |---|---|
 | **1** | Per-company PSAK 118 policy, mapping of the Chart of Accounts to the PSAK 118 categories (with industry templates), a mapping check, the PSAK 118 statement of profit or loss with its three required subtotals and restated comparatives, a review and approval flow, and PDF / Excel export |
 | **2** | Statement of financial position, statement of cash flows, statement of changes in equity, management-defined performance measures (MPM) |
-| **3** | Compliance calendar and regulatory exports |
+| **3** | Compliance calendar, fiscal reconciliation for the annual corporate income tax return (Attachment 1), and regulatory exports |
 
 ## Features
 
@@ -84,6 +84,13 @@ PSAK ID adds the PSAK 118 presentation on top of ERPNext's General Ledger. It on
   - **Compliance Obligation** holds the rule of each due date with its regulation and the day it was last checked. Check them when a regulation changes: the app does not follow the regulators.
   - Record the submission with its receipt number or evidence, the deed date that the Ministry of Law's term counts from, or an extension of the tax return.
   - Accounting Heads and CFOs are reminded 14 days and three days before a due date, and when it has passed.
+- **Fiscal Reconciliation**: the working paper for Attachment 1 (*Lampiran 1*) of the annual corporate income tax return, with the lines and columns of PER-11/PJ/2025. It works for any company, also one that reports under SAK EP or SAK EMKM.
+  - The forms of the general (1A), manufacturing (1B), trading (1C), services (1D) and property (1H) sectors are installed. The other sectors are not.
+  - **Fiscal Mapping** puts every account on a line of the form, per tax year. Suggestions come from the account's name, groups and type, and count only after the Accounting Head confirms them. **Fiscal Mapping Control** lists what is still open.
+  - Amounts come from the General Ledger and must equal ERPNext's Profit and Loss and Balance Sheet. Purchases are worked back from the cost of goods sold and the inventory balances.
+  - Staff enter the fiscal adjustments with their FPO and FNE codes, the kind of difference and an explanation. Adjustments never post to the ledger, and the app never fills in their amounts.
+  - The head reviews it and the CFO approves it, which locks the fiscal mapping of that year. **Correct** keeps the approved version and starts a new one, also for a corrected return.
+  - **Download Excel** gives a workbook in the order of the form, with formulas, to type the amounts into Coretax from.
 - **Workspace** "PSAK 118" with number cards and shortcuts, opened from the PSAK ID tile on the apps screen.
 
 Every statement total reconciles with ERPNext's Profit and Loss and Balance Sheet for the same company, period and filters, and the statement shows the differences, which must be zero. Closing cash agrees with the ledger's cash and cash equivalents, and closing equity with the statement of financial position. PSAK ID never writes to the General Ledger, journal entries or ERPNext's own reports.
@@ -92,12 +99,12 @@ Every statement total reconciles with ERPNext's Profit and Loss and Balance Shee
 
 | Role | Can |
 |---|---|
-| PSAK ID - Accounting - Staff | Read the policy and mappings, prepare statements and submit them for review, record submissions and extensions in the compliance calendar |
-| PSAK ID - Accounting - Head | Maintain the company policy, report lines, mappings and templates, define performance measures and compliance obligations, reopen a closed deadline, apply templates, review statements, send them to the CFO or back to draft, reopen a final statement |
-| PSAK ID - CFO | Approve performance measures or send them back, approve statements (Final) or return them to review, reopen a final statement, record submissions and extensions in the compliance calendar |
+| PSAK ID - Accounting - Staff | Read the policy and mappings, prepare statements and fiscal reconciliations and submit them for review, record submissions and extensions in the compliance calendar |
+| PSAK ID - Accounting - Head | Maintain the company policy, report lines, mappings and templates, confirm the fiscal mapping, define performance measures and compliance obligations, reopen a closed deadline, apply templates, review statements and fiscal reconciliations, send them to the CFO or back to draft, reopen a final statement, correct an approved reconciliation |
+| PSAK ID - CFO | Approve performance measures or send them back, approve statements (Final) and fiscal reconciliations or return them to review, reopen a final statement, correct an approved reconciliation, record submissions and extensions in the compliance calendar |
 | PSAK ID - Auditor | Read everything, including the change history of PSAK ID documents, and print or export |
 
-The Accounting Head reviews what staff prepare, so the role does not create or edit draft statements. In a small company, give one person both the Staff and the Head roles.
+The Accounting Head reviews what staff prepare, so the role does not create or edit draft statements or reconciliations. In a small company, give one person both the Staff and the Head roles.
 
 The PSAK ID roles grant access to PSAK ID documents only. The statements and reports also read ERPNext's Company, accounts and ledger, so give each user an ERPNext role as well:
 
@@ -118,12 +125,22 @@ Limit a user to their companies with a User Permission on Company.
 
 For the compliance calendar, fill in the **Compliance Calendar** section of the company policy. Only the legal form is needed to start; add a holiday list, so that due dates move past public holidays. The deadlines appear in **PSAK ID Compliance Deadline**, as a list or a calendar.
 
+For the fiscal reconciliation of the annual corporate income tax return:
+
+1. As the head, choose the sector of Attachment 1 in the company policy, and list the parties that have a special relationship with the company under tax law.
+2. Open **PSAK ID Fiscal Mapping**, choose **Suggest Mappings** for the tax year, then check the suggestions and confirm them. Map the accounts left over.
+3. Run **PSAK ID Fiscal Mapping Control** and fix every row.
+4. As staff, create a **PSAK ID Fiscal Reconciliation**, from the deadline of the tax return or the workspace, and enter the fiscal adjustments. Then **Submit for Review**.
+5. After the CFO approves it, download the Excel workbook and type the amounts into Coretax. Record the submission on the deadline.
+
 ### Good to know
 
 - **A measure used only inside the company is not an MPM.** PSAK 118 asks for the note only for measures used in public communications, such as the annual report, press releases or investor presentations.
 - **Adjust the ledger, not the statement.** Corrections, including audit adjustments to the prior year, are journal entries in ERPNext. Post the prior year's audit adjustments before preparing the next year's statements, so that the restated comparatives include them.
 - **Mappings are dated.** To reclassify an account, add a mapping with a later start date. A mapping used by a final statement cannot be changed. Restated comparatives use the mappings of the reporting period.
 - **The cash flow statement uses the indirect method.** OJK rule VIII.G.7 asks public companies for the direct method, which PSAK ID does not offer yet. A public company needs to prepare that statement outside PSAK ID.
+- **The fiscal reconciliation covers Attachment 1 only.** The main form, the other attachments, the tax due and the tax depreciation list are prepared outside PSAK ID. Coretax takes no import of Attachment 1, so its amounts are typed by hand.
+- **Check the fiscal reconciliation with a tax adviser.** Suggested lines and hints on adjustment codes read account names; they are not tax advice.
 - **The calendar is a reminder, not legal or tax advice.** Confirm the due dates that apply to your company with your adviser.
 - **One statement per company, period and finance book.** To correct a Final statement, use **Reopen**: the final version is kept as cancelled and prints with a CANCELLED watermark.
 

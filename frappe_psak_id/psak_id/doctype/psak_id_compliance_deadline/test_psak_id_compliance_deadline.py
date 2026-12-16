@@ -24,6 +24,7 @@ IGNORE_TEST_RECORD_DEPENDENCIES = [
 	"Company",
 	"PSAK ID Compliance Obligation",
 	"PSAK ID Financial Statement",
+	"PSAK ID Fiscal Reconciliation",
 ]
 test_ignore = IGNORE_TEST_RECORD_DEPENDENCIES
 
@@ -570,3 +571,25 @@ class TestPSAKIDComplianceDeadline(IntegrationTestCase):
 		self.assertEqual(
 			doc.get_onload("obligation_title"), frappe.db.get_value(OBLIGATION, "PT-RUPS", "title_id")
 		)
+
+	def _reconciliation_link(self, obligation="DJP-SPT", period_end=None):
+		doc = self._doc(obligation)
+		doc.period_end = period_end or doc.period_end
+		doc.run_method("onload")
+		return doc.get("__onload").get("fiscal_reconciliation")
+
+	def test_tax_return_leads_to_its_fiscal_reconciliation(self):
+		self._policy(fiscal_sector="1D")
+		self.assertEqual(self._reconciliation_link(), {"name": None, "tax_year": self.fiscal_year})
+		self.assertIsNone(self._reconciliation_link("PT-RUPS"))
+		# The calendar looks further ahead than the fiscal years in ERPNext
+		self.assertIsNone(self._reconciliation_link(period_end="2098-07-13"))
+
+		doc = frappe.get_doc(
+			{
+				"doctype": "PSAK ID Fiscal Reconciliation",
+				"company": self.company,
+				"tax_year": self.fiscal_year,
+			}
+		).insert()
+		self.assertEqual(self._reconciliation_link(), {"name": doc.name, "tax_year": self.fiscal_year})

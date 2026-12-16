@@ -27,6 +27,7 @@ frappe.ui.form.on("PSAK ID Compliance Deadline", {
 				"orange"
 			);
 		}
+		add_reconciliation_button(frm);
 		if (!frm.perm[0]?.write) return;
 
 		if (["Open", "Overdue"].includes(frm.doc.status)) {
@@ -48,6 +49,23 @@ frappe.ui.form.on("PSAK ID Compliance Deadline", {
 		}
 	},
 });
+
+// The return is typed from this working paper
+function add_reconciliation_button(frm) {
+	const { fiscal_reconciliation } = frm.doc.__onload || {};
+	if (!fiscal_reconciliation) return;
+	const { name, tax_year } = fiscal_reconciliation;
+	const doctype = "PSAK ID Fiscal Reconciliation";
+	if (name) {
+		frm.add_custom_button(__("Fiscal Reconciliation"), () =>
+			frappe.set_route("Form", doctype, name)
+		);
+	} else if (frappe.model.can_create(doctype)) {
+		frm.add_custom_button(__("Create Fiscal Reconciliation"), () =>
+			frappe.new_doc(doctype, { company: frm.doc.company, tax_year })
+		);
+	}
+}
 
 function translate_obligation(frm) {
 	const { obligation_title } = frm.doc.__onload || {};

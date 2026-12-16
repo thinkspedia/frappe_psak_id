@@ -6,6 +6,8 @@ All notable changes to PSAK ID are listed here. The project follows [Semantic Ve
 
 ### Added
 
+- Workspace and sidebar: the Corporate Income Tax section, with links to the fiscal reconciliation, the Fiscal Mapping Control, the fiscal mapping and the lines of Attachment 1.
+- PSAK ID Compliance Deadline: the deadline of the annual corporate income tax return opens the fiscal reconciliation of its tax year, or starts one.
 - **Download Excel** on PSAK ID Fiscal Reconciliation: a working paper to type Attachment 1 into Coretax from, with the lines and numbered columns in the order of the form. The amounts are formulas over the sheets with the adjustments and the accounts of each line, and a sheet shows the checks against ERPNext.
 - PSAK ID Fiscal Reconciliation: Attachment 1 (Lampiran 1) of the annual corporate income tax return of a company, with its ten columns. Enter the fiscal adjustments with their FPO and FNE codes; the amounts come from the ledger, and a click on one opens the General Ledger. It goes through review and approval by the CFO, who can only approve it when every account is mapped, the totals equal ERPNext's Profit and Loss and Balance Sheet, and the adjustments are complete. **Correct** keeps the approved version and starts a new one, also for a corrected return. An approved reconciliation locks the fiscal mapping of its tax year.
 - The calculation of Attachment 1 from the general ledger (`psak_id/fiscal.py`), used by the fiscal reconciliation that follows: commercial amounts per line, related parties split by party, purchases worked back from the cost of goods sold and the inventory balances, the fiscal columns after adjustments, and the differences to ERPNext's Profit and Loss and Balance Sheet.
