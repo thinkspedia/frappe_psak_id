@@ -169,13 +169,20 @@ def get_measures(company: str, date, periodicity: str) -> frappe._dict:
 
 def get_changes(company: str, year_start, date, periodicity: str) -> list:
 	"""The measures added, changed or no longer used from ``year_start`` to ``date``, with the reason
-	and explanation PSAK 118 paragraph 124 asks for."""
+	and explanation PSAK 118 paragraph 124 asks for.
+
+	A measure that ended before any final statement presented it is left out: readers never saw it, so
+	there is no change to explain to them.
+	"""
 	year_start, date, package = getdate(year_start), getdate(date), PACKAGE_FIELDS[periodicity]
 	changes = []
 	for versions in _get_version_chains(company, date):
 		current = versions[-1]
 		# Left out as a whole until the CFO approves the revision
 		if not current.approved:
+			continue
+		stopped = current.stopped_from and getdate(current.stopped_from) <= date
+		if stopped and not _was_presented(versions):
 			continue
 		for index, version in enumerate(versions):
 			previous = versions[index - 1] if index else None
@@ -197,15 +204,21 @@ def get_changes(company: str, year_start, date, periodicity: str) -> list:
 						version.change_explanation,
 					)
 				)
-		if (
-			current.get(package)
-			and current.stopped_from
-			and year_start <= getdate(current.stopped_from) <= date
-		):
+		if current.get(package) and stopped and getdate(current.stopped_from) >= year_start:
 			changes.append(
 				_change(current, STOPPED, current.stopped_from, current.stop_reason, current.stop_explanation)
 			)
 	return sorted(changes, key=lambda change: getdate(change.effective_date))
+
+
+def _was_presented(versions) -> bool:
+	"""Whether a final statement presented any version of the measure, one reopened since included."""
+	return bool(
+		frappe.db.exists(
+			"PSAK ID Statement MPM Line",
+			{"mpm": ("in", [version.name for version in versions]), "docstatus": (">", 0)},
+		)
+	)
 
 
 def _change(version, change_type: str, effective_date, reason: str, explanation: str) -> frappe._dict:

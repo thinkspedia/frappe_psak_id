@@ -11,6 +11,7 @@ from pypdf import PdfReader
 
 from frappe_psak_id.psak_id.doctype.psak_id_financial_statement.psak_id_financial_statement import (
 	StatementNotReady,
+	reopen_statement,
 )
 from frappe_psak_id.psak_id.doctype.psak_id_management_performance_measure.psak_id_management_performance_measure import (
 	revise_measure,
@@ -105,6 +106,13 @@ class TestStatementMeasures(IntegrationTestCase):
 
 	def make_statement(self, **values):
 		return make_statement(COMPANY, *APRIL, **{"comparative": "Same Period Last Year", **values}).insert()
+
+	def make_final_statement(self, from_date, to_date):
+		doc = make_statement(COMPANY, from_date, to_date).insert()
+		for action in ("Submit for Review", "Send to CFO"):
+			doc = apply_workflow(doc, action)
+		close_period(COMPANY, from_date, to_date)
+		return apply_workflow(doc, "Approve")
 
 	def rows(self, doc, *fields):
 		return [tuple(row.get(field) for field in fields) for row in doc.mpm_lines]
@@ -236,6 +244,7 @@ class TestStatementMeasures(IntegrationTestCase):
 			change_reason="Added reason",
 			change_explanation="Added effects",
 		)
+		final = self.make_final_statement("2026-02-01", "2026-02-28")
 		revised = frappe.get_doc(DOCTYPE, revise_measure(first.name, "2026-03-01", "Changed reason"))
 		revised.change_explanation = "Changed effects"
 		revised.save()
@@ -264,6 +273,23 @@ class TestStatementMeasures(IntegrationTestCase):
 
 		self.assertEqual(types("2026-01-01", "2026-02-28"), ["Added"])
 		self.assertEqual(types("2027-01-01", "2027-01-31"), [])
+
+		# Readers saw the measure, even when its statement is reopened since
+		reopen_statement(final.name, "Correction")
+		self.assertEqual(types("2026-01-01", "2026-04-30"), ["Added", "Changed", "Stopped"])
+
+	def test_measure_stopped_before_it_was_presented_is_not_a_change(self):
+		measure = self.make_measure(
+			valid_from="2026-02-01", change_reason="Added reason", change_explanation="Added effects"
+		)
+		# A draft is not issued, so it does not count
+		self.assertEqual({row.mpm for row in self.make_statement().mpm_lines}, {measure.name})
+		stop_measure(measure.name, "2026-05-15", "Stopped reason", "Stopped effects")
+		self.assertEqual(
+			[row.change_type for row in get_changes(COMPANY, "2026-01-01", "2026-04-30", "Monthly")],
+			["Added"],
+		)
+		self.assertEqual(get_changes(COMPANY, "2026-01-01", "2026-05-31", "Monthly"), [])
 
 	def make_exported_statement(self, **values):
 		"""A measure before tax and one after tax, the second added this year."""
