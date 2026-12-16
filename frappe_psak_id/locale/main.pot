@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PSAK ID VERSION\n"
 "Report-Msgid-Bugs-To: helpdesk@thinkspedia.com\n"
-"POT-Creation-Date: 2026-12-16 08:09+0000\n"
-"PO-Revision-Date: 2026-12-16 08:09+0000\n"
+"POT-Creation-Date: 2026-12-16 08:17+0000\n"
+"PO-Revision-Date: 2026-12-16 08:17+0000\n"
 "Last-Translator: helpdesk@thinkspedia.com\n"
 "Language-Team: helpdesk@thinkspedia.com\n"
 "MIME-Version: 1.0\n"
@@ -3627,12 +3627,12 @@ msgstr ""
 msgid "{0} ({1}) no longer fits the statement. Revise it. {2}"
 msgstr ""
 
-#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:375
+#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:376
 #, python-brace-format
 msgid "{0} ({1}): row {2} has no effect, because {3} is on the other side of the base subtotal. Check its direction."
 msgstr ""
 
-#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:368
+#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:369
 #, python-brace-format
 msgid "{0} ({1}): rows {2} and {3} both adjust {4}. Revise the measure."
 msgstr ""

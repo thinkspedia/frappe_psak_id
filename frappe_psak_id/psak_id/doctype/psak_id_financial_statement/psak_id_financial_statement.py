@@ -363,20 +363,20 @@ class PSAKIDFinancialStatement(Document):
 			result = reconcile(measure, current)
 			prior = reconcile(measure, comparative) if comparative else None
 			self._append_measure(measure, result, prior, current, comparative, errors)
-			for reconciliation in filter(None, (result, prior)):
-				errors += [
-					_("{0} ({1}): rows {2} and {3} both adjust {4}. Revise the measure.").format(
-						measure.label_en, name, *overlap.rows, overlap.account
+			for reconciliation in (result, prior) if prior else (result,):
+				for overlap in reconciliation.overlaps:
+					errors.append(
+						_("{0} ({1}): rows {2} and {3} both adjust {4}. Revise the measure.").format(
+							measure.label_en, name, *overlap.rows, overlap.account
+						)
 					)
-					for overlap in reconciliation.overlaps
-				]
-				warnings += [
-					_(
-						"{0} ({1}): row {2} has no effect, because {3} is on the other side of the base "
-						"subtotal. Check its direction."
-					).format(measure.label_en, name, row.row, row.account)
-					for row in reconciliation.misplaced
-				]
+				for row in reconciliation.misplaced:
+					warnings.append(
+						_(
+							"{0} ({1}): row {2} has no effect, because {3} is on the other side of the base "
+							"subtotal. Check its direction."
+						).format(measure.label_en, name, row.row, row.account)
+					)
 		for name in measures.pending:
 			label = frappe.db.get_value(MEASURE, name, "label_en")
 			warnings.append(_("{0} ({1}) is left out until the CFO approves it.").format(label, name))
