@@ -274,14 +274,15 @@ def _fiscal_reconciliation(company: str, period_end) -> dict | None:
 	]
 	if not years:
 		return None
-	# get_list applies the user's permissions
-	existing = frappe.has_permission(RECONCILIATION, "read") and frappe.get_list(
-		RECONCILIATION,
-		filters={"company": company, "tax_year": ["in", years], "docstatus": ["<", 2]},
-		fields=["name", "tax_year"],
-		limit=1,
-	)
-	if existing:
-		return existing[0]
+	if frappe.has_permission(RECONCILIATION, "read"):
+		# get_list applies the user's permissions
+		existing = frappe.get_list(
+			RECONCILIATION,
+			filters={"company": company, "tax_year": ["in", years], "docstatus": ["<", 2]},
+			fields=["name", "tax_year"],
+			limit=1,
+		)
+		if existing:
+			return existing[0]
 	# A fiscal year of the company itself comes before a shared one, as in the calendar
 	return {"name": None, "tax_year": next((year for year in years if year in owners), years[0])}
