@@ -28,11 +28,12 @@
    "read_only": 1
   },
   {
-   "columns": 1,
+   "columns": 2,
    "fieldname": "line_type",
-   "fieldtype": "Data",
+   "fieldtype": "Select",
    "in_list_view": 1,
    "label": "Line Type",
+   "options": "Base Subtotal\nAdjustment\nAdjustment Line\nMeasure",
    "read_only": 1
   },
   {
@@ -50,7 +51,7 @@
    "read_only": 1
   },
   {
-   "columns": 3,
+   "columns": 2,
    "fieldname": "label_id",
    "fieldtype": "Data",
    "in_list_view": 1,
@@ -73,7 +74,7 @@
    "read_only": 1
   },
   {
-   "columns": 1,
+   "columns": 2,
    "fieldname": "tax_effect",
    "fieldtype": "Currency",
    "in_list_view": 1,
@@ -91,10 +92,8 @@
    "read_only": 1
   },
   {
-   "columns": 1,
    "fieldname": "comparative_tax_effect",
    "fieldtype": "Currency",
-   "in_list_view": 1,
    "label": "Comparative Income Tax Effect",
    "options": "currency",
    "read_only": 1
@@ -111,7 +110,7 @@
  "istable": 1,
  "link_display_mode": "Search",
  "links": [],
- "modified": "2026-12-16 13:37:23.679341",
+ "modified": "2026-12-16 15:08:04.429472",
  "modified_by": "Administrator",
  "module": "PSAK ID",
  "name": "PSAK ID Statement MPM Line",

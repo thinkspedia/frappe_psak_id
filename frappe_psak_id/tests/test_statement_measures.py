@@ -210,6 +210,17 @@ class TestStatementMeasures(IntegrationTestCase):
 		self.assertIn(measure.name, doc.check_messages)
 		self.assertIn("does not present", doc.check_messages)
 
+	def test_messages_name_the_measure_in_the_language_of_the_user(self):
+		measure = self.make_measure()
+		frappe.db.set_value(DOCTYPE, measure.name, "label_id", "Laba Disesuaikan")
+		frappe.db.set_value(DOCTYPE, measure.name, {"docstatus": 0, "workflow_state": "Approval CFO"})
+		self.addCleanup(setattr, frappe.local, "lang", frappe.local.lang)
+		doc = self.make_statement()
+		for language, label in (("id", "Laba Disesuaikan"), ("en", measure.label_en)):
+			frappe.local.lang = language
+			doc.compute()
+			self.assertTrue(doc.mpm_warnings.startswith(label))
+
 	def test_definition_that_no_longer_fits_blocks_review(self):
 		measure = self.make_measure([adjustment("Report Line", "PL-OP-GA")])
 		frappe.db.set_value("PSAK ID Report Line", "PL-OP-GA", "disabled", 1)

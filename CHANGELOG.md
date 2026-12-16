@@ -17,6 +17,7 @@ All notable changes to PSAK ID are listed here. The project follows [Semantic Ve
 ### Fixed
 
 - PSAK ID Financial Statement and PSAK ID Management Performance Measure: while a document is under review or awaiting approval, the server now refuses changes to its content, and a return reason, from anyone but the role that edits that workflow state. Until now only the form was locked, so a save through the API could change what the CFO was about to approve.
+- PSAK ID Financial Statement: the line types and changes of the performance measures are shown in the language of the user, their amounts have wider columns (the comparative tax effect is in the row), and messages name a measure by its label in that language.
 
 ## [1.20.2] - 2026-12-16
 
