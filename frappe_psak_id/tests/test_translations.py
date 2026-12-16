@@ -4,6 +4,7 @@ import frappe
 from babel.messages.pofile import read_po
 
 from frappe_psak_id.tests.utils import IntegrationTestCase
+from frappe_psak_id.translation_extractors import extract_workflow
 
 # English is the source language, so it has no PO file
 SUPPORTED_LOCALES = ("id", "zh", "ja", "ar")
@@ -29,3 +30,11 @@ class TestTranslations(IntegrationTestCase):
 			with self.subTest(locale=locale), open(self.locale_dir / f"{locale}.po", "rb") as f:
 				catalog = {message.id for message in read_po(f) if message.id}
 				self.assertLessEqual(template, catalog)
+
+	def test_workflow_labels_are_translated_to_indonesian(self):
+		with open(self.locale_dir / "id.po", "rb") as f:
+			catalog = {message.id: message.string for message in read_po(f)}
+		with open(frappe.get_app_path("frappe_psak_id", "fixtures", "workflow.json"), "rb") as f:
+			labels = {label for _line, _function, label, _comments in extract_workflow(f)}
+		self.assertIn("Send to CFO", labels)
+		self.assertEqual({label for label in labels if not catalog.get(label)}, set())

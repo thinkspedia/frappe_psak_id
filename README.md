@@ -26,7 +26,7 @@ PSAK ID adds the PSAK 118 presentation on top of ERPNext's General Ledger. It on
 
 ## Scope
 
-> Release 1 is out as version 1.0.0. Release 2 is in progress: the statement of financial position, other comprehensive income, the statement of cash flows and the statement of changes in equity are in; MPM follows. Release 3 is planned.
+> Release 1 is out as version 1.0.0. Release 2 is complete in development: the statement of financial position, other comprehensive income, the statement of cash flows, the statement of changes in equity and management-defined performance measures. Release 3 is planned.
 
 | Release | Scope |
 |---|---|
@@ -36,7 +36,7 @@ PSAK ID adds the PSAK 118 presentation on top of ERPNext's General Ledger. It on
 
 ## Features
 
-- **Company Policy**: one per company. It holds the PSAK 118 adoption date, the main business activities (which move investing or financing lines into Operating), expense presentation (by function, by nature or mixed), the Other Items threshold, the threshold for other changes in equity, the default unit and the letter head.
+- **Company Policy**: one per company. It holds the PSAK 118 adoption date, the main business activities (which move investing or financing lines into Operating), expense presentation (by function, by nature or mixed), the Other Items threshold, the threshold for other changes in equity, the default unit, the letter head and the statutory tax rate.
 - **Report Lines**: the standard PSAK 118 statement of profit or loss, other comprehensive income, statement of financial position, statement of cash flows and statement of changes in equity.
   - Lines carry Indonesian and English labels. Profit or loss lines fall into the categories Operating, Investing, Financing, Income Tax and Discontinued Operations; financial position lines are assets, liabilities (current or non-current) or equity; other comprehensive income lines will not or may be reclassified to profit or loss.
   - The three required subtotals are operating profit or loss, profit or loss before financing and income taxes, and profit or loss. Total assets, total equity, total liabilities and equity and total comprehensive income are required too.
@@ -68,12 +68,17 @@ PSAK ID adds the PSAK 118 presentation on top of ERPNext's General Ledger. It on
 - **PSAK 118 Changes in Equity**: the statement of changes in equity for a period, one column per component of equity, with the same period of the prior year as a block above it.
   - Profit or loss goes to retained earnings and other comprehensive income to the reserve of its accounts. A voucher of equity accounts only is a transfer between components; dividends and issues of shares follow the cash flow line of the equity account's mapping; anything else is other changes.
   - The report checks closing equity against the statement of financial position, per component too, and total comprehensive income against the statement of profit or loss and other comprehensive income, and opens the General Ledger behind an amount.
+- **Management Performance Measure**: the definition of a management-defined performance measure (MPM, *ukuran kinerja tetapan manajemen*) that public communications use, such as an adjusted EBITDA.
+  - It starts from a subtotal of the statement of profit or loss and excludes or includes report lines, accounts or natures of expense, each with its income tax effect: the statutory rate, a custom rate, or none with the reason.
+  - The CFO approves a definition before any statement presents it. One whose result is a subtotal PSAK 118 already specifies, such as operating profit before depreciation, amortisation and impairment, is refused.
+  - **Revise** replaces it from a later date and **Stop Using** ends it, both with the reason and explanation PSAK 118 requires. Earlier statements keep the version of their time.
 - **Financial Statement**: a submittable package of PSAK 118 financial statements for one company and period: the statement of financial position, the statement of profit or loss and other comprehensive income, the statements of changes in equity and of cash flows (quarterly and annual packages, from the start of the fiscal year) and the notes.
   - It holds the notes column, the expenses by nature (when presenting by function), the transition reconciliation from PSAK 201 in the first year, the Other Items breakdown and the explanation of other changes in equity above the threshold.
+  - It reconciles each approved performance measure to its subtotal, per line of the statement and with the income tax effects, for the period and its comparative. An amount adjusted twice or a subtotal the statement does not present blocks the review.
   - A workflow takes it from Draft to Under Review, Approval CFO and Final.
   - Approval needs the period closed in ERPNext and an unchanged ledger.
   - A Final statement is frozen and locks the mappings it used. Reopen keeps it as a cancelled version and creates an amendment.
-- **Export**: a bilingual A4 PDF of the package (each statement on its own pages, letter head, running header, page numbers, DRAFT or CANCELLED watermark, approval sheet), an Excel workbook with a sheet per statement whose subtotals are formulas, and structured data in Excel or CSV.
+- **Export**: a bilingual A4 PDF of the package (each statement on its own pages, letter head, running header, page numbers, DRAFT or CANCELLED watermark, approval sheet, and all performance measures in one note), an Excel workbook with a sheet per statement whose subtotals are formulas, and structured data in Excel or CSV.
 - **Workspace** "PSAK 118" with number cards and shortcuts, opened from the PSAK ID tile on the apps screen.
 
 Every statement total reconciles with ERPNext's Profit and Loss and Balance Sheet for the same company, period and filters, and the statement shows the differences, which must be zero. Closing cash agrees with the ledger's cash and cash equivalents, and closing equity with the statement of financial position. PSAK ID never writes to the General Ledger, journal entries or ERPNext's own reports.
@@ -83,8 +88,8 @@ Every statement total reconciles with ERPNext's Profit and Loss and Balance Shee
 | Role | Can |
 |---|---|
 | PSAK ID - Accounting - Staff | Read the policy and mappings, prepare statements and submit them for review |
-| PSAK ID - Accounting - Head | Maintain the company policy, report lines, mappings and templates, apply templates, review statements, send them to the CFO or back to draft, reopen a final statement |
-| PSAK ID - CFO | Approve statements (Final) or return them to review, reopen a final statement |
+| PSAK ID - Accounting - Head | Maintain the company policy, report lines, mappings and templates, define performance measures, apply templates, review statements, send them to the CFO or back to draft, reopen a final statement |
+| PSAK ID - CFO | Approve performance measures or send them back, approve statements (Final) or return them to review, reopen a final statement |
 | PSAK ID - Auditor | Read everything, including the change history of PSAK ID documents, and print or export |
 
 The Accounting Head reviews what staff prepare, so the role does not create or edit draft statements. In a small company, give one person both the Staff and the Head roles.
@@ -102,11 +107,13 @@ Limit a user to their companies with a User Permission on Company.
 2. Open a **PSAK ID Mapping Template** close to the company's business and choose **Apply to Company**. Pick a version 1.2 template to map the balance sheet and the cash flow lines too. Then map the remaining accounts in **PSAK ID Account Mapping**.
 3. Run **PSAK ID Mapping Control** for the period and fix every blocking row.
 4. Check the figures in **PSAK 118 Profit or Loss**, **PSAK 118 Financial Position**, **PSAK 118 Changes in Equity** and **PSAK 118 Cash Flows**.
-5. As staff or head, create a **PSAK ID Financial Statement** for the period, add note numbers and explain Other Items and other changes in equity above their thresholds. Then **Submit for Review**.
-6. Close the period in ERPNext (Accounting Period, or a Period Closing Voucher for an annual statement). Then the head sends the statement to the CFO, who approves it.
+5. If public communications use a performance measure of the company's own, define it as the head in **PSAK ID Management Performance Measure** and send it to the CFO for approval.
+6. As staff or head, create a **PSAK ID Financial Statement** for the period, add note numbers and explain Other Items and other changes in equity above their thresholds. Then **Submit for Review**.
+7. Close the period in ERPNext (Accounting Period, or a Period Closing Voucher for an annual statement). Then the head sends the statement to the CFO, who approves it.
 
 ### Good to know
 
+- **A measure used only inside the company is not an MPM.** PSAK 118 asks for the note only for measures used in public communications, such as the annual report, press releases or investor presentations.
 - **Adjust the ledger, not the statement.** Corrections, including audit adjustments to the prior year, are journal entries in ERPNext. Post the prior year's audit adjustments before preparing the next year's statements, so that the restated comparatives include them.
 - **Mappings are dated.** To reclassify an account, add a mapping with a later start date. A mapping used by a final statement cannot be changed. Restated comparatives use the mappings of the reporting period.
 - **One statement per company, period and finance book.** To correct a Final statement, use **Reopen**: the final version is kept as cancelled and prints with a CANCELLED watermark.

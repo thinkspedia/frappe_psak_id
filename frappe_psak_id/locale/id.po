@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PSAK ID VERSION\n"
 "Report-Msgid-Bugs-To: helpdesk@thinkspedia.com\n"
-"POT-Creation-Date: 2026-12-16 08:58+0000\n"
+"POT-Creation-Date: 2026-12-16 09:09+0000\n"
 "PO-Revision-Date: 2026-11-23 12:08+0000\n"
 "Last-Translator: helpdesk@thinkspedia.com\n"
 "Language: id\n"
@@ -301,6 +301,21 @@ msgstr "Terapkan {0} ke Perusahaan"
 msgid "Approval"
 msgstr "Persetujuan"
 
+#. State of the workflow PSAK ID Financial Statement
+#: frappe_psak_id/fixtures/workflow.json:50
+msgid "Approval CFO"
+msgstr "Persetujuan CFO"
+
+#. Action of the workflow PSAK ID Financial Statement
+#: frappe_psak_id/fixtures/workflow.json:166
+msgid "Approve"
+msgstr "Setujui"
+
+#. State of the workflow PSAK ID Management Performance Measure
+#: frappe_psak_id/fixtures/workflow.json:240
+msgid "Approved"
+msgstr "Disetujui"
+
 #. Label of the approved_by (Link) field in DocType 'PSAK ID Financial
 #. Statement'
 #. Label of the approved_by (Link) field in DocType 'PSAK ID Management
@@ -363,12 +378,12 @@ msgid "Audit Required"
 msgstr "Wajib Audit"
 
 #. Label of a number card in the PSAK 118 Workspace
-#: frappe_psak_id/psak_id/workspace/psak_118/psak_118.json:164
+#: frappe_psak_id/psak_id/workspace/psak_118/psak_118.json:174
 msgid "Awaiting CFO Approval"
 msgstr "Menunggu Persetujuan CFO"
 
 #. Label of a number card in the PSAK 118 Workspace
-#: frappe_psak_id/psak_id/workspace/psak_118/psak_118.json:160
+#: frappe_psak_id/psak_id/workspace/psak_118/psak_118.json:170
 msgid "Awaiting Review"
 msgstr "Menunggu Review"
 
@@ -422,6 +437,11 @@ msgstr "Per Fungsi atau Campuran menambahkan catatan beban per sifat."
 #: frappe_psak_id/psak_id/doctype/psak_id_company_policy/psak_id_company_policy.json:135
 msgid "By Nature"
 msgstr "Per Sifat"
+
+#. State of the workflow PSAK ID Financial Statement
+#: frappe_psak_id/fixtures/workflow.json:92
+msgid "Cancelled"
+msgstr "Dibatalkan"
 
 #. Label of the cash_difference (Currency) field in DocType 'PSAK ID Financial
 #. Statement'
@@ -497,8 +517,8 @@ msgstr "Perubahan"
 
 #. Label of a Sidebar Item
 #. Label of a Link in the PSAK 118 Workspace
-#: frappe_psak_id/psak_id/sidebar/psak_118/psak_118.json:271
-#: frappe_psak_id/psak_id/workspace/psak_118/psak_118.json:146
+#: frappe_psak_id/psak_id/sidebar/psak_118/psak_118.json:289
+#: frappe_psak_id/psak_id/workspace/psak_118/psak_118.json:156
 msgid "Change History"
 msgstr "Riwayat Perubahan"
 
@@ -895,13 +915,18 @@ msgstr "Operasi yang Dihentikan"
 msgid "Download"
 msgstr "Unduh"
 
+#. State of the workflow PSAK ID Financial Statement
+#: frappe_psak_id/fixtures/workflow.json:22
+msgid "Draft"
+msgstr "Draf"
+
 #. Label of a shortcut in the PSAK 118 Workspace
-#: frappe_psak_id/psak_id/workspace/psak_118/psak_118.json:213
+#: frappe_psak_id/psak_id/workspace/psak_118/psak_118.json:223
 msgid "ERPNext Balance Sheet"
 msgstr "Neraca ERPNext"
 
 #. Label of a shortcut in the PSAK 118 Workspace
-#: frappe_psak_id/psak_id/workspace/psak_118/psak_118.json:205
+#: frappe_psak_id/psak_id/workspace/psak_118/psak_118.json:215
 msgid "ERPNext Profit and Loss"
 msgstr "Laba Rugi ERPNext"
 
@@ -1048,6 +1073,11 @@ msgstr "Beban per Sifat"
 msgid "Explanation"
 msgstr "Penjelasan"
 
+#. State of the workflow PSAK ID Financial Statement
+#: frappe_psak_id/fixtures/workflow.json:64
+msgid "Final"
+msgstr "Final"
+
 #. Label of the is_final_tax (Check) field in DocType 'PSAK ID Account Mapping'
 #. Label of the is_final_tax (Check) field in DocType 'PSAK ID Mapping Template
 #. Row'
@@ -1060,7 +1090,7 @@ msgid "Final Tax"
 msgstr "Pajak Final"
 
 #. Label of a number card in the PSAK 118 Workspace
-#: frappe_psak_id/psak_id/workspace/psak_118/psak_118.json:172
+#: frappe_psak_id/psak_id/workspace/psak_118/psak_118.json:182
 msgid "Final This Year"
 msgstr "Final Tahun Ini"
 
@@ -1443,7 +1473,7 @@ msgid "Labels"
 msgstr "Label"
 
 #. Label of a quick_list in the PSAK 118 Workspace
-#: frappe_psak_id/psak_id/workspace/psak_118/psak_118.json:181
+#: frappe_psak_id/psak_id/workspace/psak_118/psak_118.json:191
 msgid "Latest Financial Statements"
 msgstr "Laporan Keuangan Terbaru"
 
@@ -1687,7 +1717,7 @@ msgid "Net Profit in ERPNext Profit and Loss"
 msgstr "Laba Bersih di Laba Rugi ERPNext"
 
 #. Label of a shortcut in the PSAK 118 Workspace
-#: frappe_psak_id/psak_id/workspace/psak_118/psak_118.json:190
+#: frappe_psak_id/psak_id/workspace/psak_118/psak_118.json:200
 msgid "New Financial Statement"
 msgstr "Laporan Keuangan Baru"
 
@@ -2026,7 +2056,7 @@ msgstr "PDF"
 
 #. Title of a Sidebar
 #. Name of a Workspace
-#: frappe_psak_id/psak_id/sidebar/psak_118/psak_118.json:287
+#: frappe_psak_id/psak_id/sidebar/psak_118/psak_118.json:305
 #: frappe_psak_id/psak_id/workspace/psak_118/psak_118.json:13
 msgid "PSAK 118"
 msgstr "PSAK 118"
@@ -2236,6 +2266,13 @@ msgstr "Tipe Pihak"
 #: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.json:461
 msgid "Performance Measure Warnings"
 msgstr "Peringatan Ukuran Kinerja"
+
+#. Label of a Sidebar Item
+#. Label of a Link in the PSAK 118 Workspace
+#: frappe_psak_id/psak_id/sidebar/psak_118/psak_118.json:270
+#: frappe_psak_id/psak_id/workspace/psak_118/psak_118.json:146
+msgid "Performance Measures"
+msgstr "Ukuran Kinerja"
 
 #: frappe_psak_id/psak_id/report/psak_id_mapping_control/psak_id_mapping_control.py:92
 msgid "Period"
@@ -2459,6 +2496,11 @@ msgstr "Alasan Buka Kembali"
 msgid "Reopen {0}"
 msgstr "Buka Kembali {0}"
 
+#. State of the workflow PSAK ID Financial Statement
+#: frappe_psak_id/fixtures/workflow.json:78
+msgid "Reopened"
+msgstr "Dibuka Kembali"
+
 #. Label of the reopened_by (Link) field in DocType 'PSAK ID Financial
 #. Statement'
 #: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.json:305
@@ -2581,10 +2623,17 @@ msgstr "Selisih penyajian ulang"
 msgid "Return Reason"
 msgstr "Alasan Pengembalian"
 
+#. Action of the workflow PSAK ID Financial Statement
+#: frappe_psak_id/fixtures/workflow.json:144
 #: frappe_psak_id/psak_id/doctype/psak_id_management_performance_measure/psak_id_management_performance_measure.js:50
 #: frappe_psak_id/psak_id/doctype/psak_id_management_performance_measure/psak_id_management_performance_measure.js:60
 msgid "Return to Draft"
 msgstr "Kembalikan ke Draf"
+
+#. Action of the workflow PSAK ID Financial Statement
+#: frappe_psak_id/fixtures/workflow.json:177
+msgid "Return to Review"
+msgstr "Kembalikan ke Review"
 
 #. Label of the reviewed_by (Link) field in DocType 'PSAK ID Financial
 #. Statement'
@@ -2596,7 +2645,7 @@ msgstr "Direview Oleh"
 #. Statement'
 #: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.json:388
 msgid "Reviewed On"
-msgstr "Direviu Pada"
+msgstr "Direview Pada"
 
 #: frappe_psak_id/psak_id/doctype/psak_id_management_performance_measure/psak_id_management_performance_measure.js:38
 #: frappe_psak_id/psak_id/doctype/psak_id_management_performance_measure/psak_id_management_performance_measure.js:123
@@ -2773,6 +2822,11 @@ msgstr "SAK Syariah"
 #: frappe_psak_id/psak_id/report/psak_118_profit_or_loss/psak_118_profit_or_loss.js:49
 msgid "Same Period Last Year"
 msgstr "Periode yang Sama Tahun Lalu"
+
+#. Action of the workflow PSAK ID Financial Statement
+#: frappe_psak_id/fixtures/workflow.json:155
+msgid "Send to CFO"
+msgstr "Kirim ke CFO"
 
 #: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:739
 #: frappe_psak_id/psak_id/doctype/psak_id_management_performance_measure/psak_id_management_performance_measure.py:203
@@ -2967,6 +3021,11 @@ msgstr "Data Terstruktur (CSV)"
 msgid "Structured Data (Excel)"
 msgstr "Data Terstruktur (Excel)"
 
+#. Action of the workflow PSAK ID Financial Statement
+#: frappe_psak_id/fixtures/workflow.json:100
+msgid "Submit for Review"
+msgstr "Ajukan Review"
+
 #. Option for the 'Line Type' (Select) field in DocType 'PSAK ID Report Line'
 #: frappe_psak_id/psak_id/doctype/psak_id_report_line/psak_id_report_line.json:65
 msgid "Subtotal"
@@ -3123,7 +3182,7 @@ msgstr "Efek pajak penghasilan atas penyesuaian ukuran kinerja tetapan manajemen
 #: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:803
 #, python-brace-format
 msgid "The ledger or a performance measure changed after the statement was reviewed ({0}). Send it back to Draft, where it is recomputed on the next review."
-msgstr "Buku besar atau ukuran kinerja berubah setelah laporan ditinjau ({0}). Kembalikan ke Draft; laporan dihitung ulang pada peninjauan berikutnya."
+msgstr "Buku besar atau ukuran kinerja berubah setelah laporan direview ({0}). Kembalikan ke Draf; laporan dihitung ulang pada review berikutnya."
 
 #. Description of the 'Valid From' (Date) field in DocType 'PSAK ID Account
 #. Mapping'
@@ -3399,6 +3458,11 @@ msgstr "Dagang"
 msgid "Transition Reconciliation"
 msgstr "Rekonsiliasi Transisi"
 
+#. State of the workflow PSAK ID Financial Statement
+#: frappe_psak_id/fixtures/workflow.json:36
+msgid "Under Review"
+msgstr "Dalam Review"
+
 #. Label of the unit (Select) field in DocType 'PSAK ID Financial Statement'
 #: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.json:133
 #: frappe_psak_id/psak_id/report/psak_118_cash_flows/psak_118_cash_flows.js:46
@@ -3423,7 +3487,7 @@ msgstr "Kategori {0} di rumus subtotal tidak dikenal. Gunakan salah satu: {1}."
 #. Statement'
 #. Label of a number card in the PSAK 118 Workspace
 #: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.json:178
-#: frappe_psak_id/psak_id/workspace/psak_118/psak_118.json:168
+#: frappe_psak_id/psak_id/workspace/psak_118/psak_118.json:178
 msgid "Unmapped Accounts"
 msgstr "Akun Belum Terpetakan"
 
