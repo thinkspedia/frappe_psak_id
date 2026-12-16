@@ -4,14 +4,26 @@
 from unittest.mock import patch
 
 import frappe
+from frappe.utils import getdate
 
 from frappe_psak_id.psak_id import compliance_deadlines
 from frappe_psak_id.psak_id.compliance_deadlines import update_all_deadlines, update_deadlines
+from frappe_psak_id.psak_id.doctype.psak_id_compliance_deadline.psak_id_compliance_deadline import (
+	extend_deadline,
+	mark_not_applicable,
+	record_submission,
+	reopen_deadline,
+	set_deed_date,
+)
 from frappe_psak_id.tests.utils import IntegrationTestCase, make_company
 
 # The tests create their own company; see test_psak_id_company_policy. Frappe v16 reads the first
 # name, v15 the second.
-IGNORE_TEST_RECORD_DEPENDENCIES = ["Company", "PSAK ID Compliance Obligation"]
+IGNORE_TEST_RECORD_DEPENDENCIES = [
+	"Company",
+	"PSAK ID Compliance Obligation",
+	"PSAK ID Financial Statement",
+]
 test_ignore = IGNORE_TEST_RECORD_DEPENDENCIES
 
 DOCTYPE = "PSAK ID Compliance Deadline"
@@ -291,8 +303,233 @@ class TestPSAKIDComplianceDeadline(IntegrationTestCase):
 			update_all_deadlines()
 		self.assertIn(other, done)
 
-	def test_nobody_edits_deadlines_by_hand(self):
-		rows = [row for row in frappe.get_meta(DOCTYPE).permissions if row.role.startswith("PSAK ID")]
-		self.assertEqual(len(rows), 4)
-		for row in rows:
-			self.assertEqual((row.read, row.write, row.create, row.delete), (1, 0, 0, 0), row.role)
+	def test_rights_of_each_role(self):
+		rights = {
+			row.role: (row.read, row.write, row.create, row.delete)
+			for row in frappe.get_meta(DOCTYPE).permissions
+			if row.role.startswith("PSAK ID")
+		}
+		self.assertEqual(
+			rights,
+			{
+				"PSAK ID - Accounting - Staff": (1, 1, 0, 0),
+				"PSAK ID - Accounting - Head": (1, 1, 0, 0),
+				"PSAK ID - CFO": (1, 1, 0, 0),
+				"PSAK ID - Auditor": (1, 0, 0, 0),
+			},
+		)
+
+	def test_deadlines_change_only_through_their_actions(self):
+		self._policy()
+		for values in ({"due_date": "2028-01-01"}, {"status": "Submitted"}, {"receipt_no": "1"}):
+			with self.assertRaises(frappe.ValidationError):
+				self._doc("DJP-SPT").update(values).save()
+		with self.assertRaises(frappe.ValidationError):
+			frappe.get_doc(
+				{
+					"doctype": DOCTYPE,
+					"company": self.company,
+					"obligation": "DJP-SPT",
+					"period_end": "2020-12-31",
+					"due_date": "2021-04-30",
+				}
+			).insert()
+		self._doc("DJP-SPT").save()
+
+	def _doc(self, obligation, period_end="2026-12-31"):
+		return frappe.get_doc(DOCTYPE, f"{obligation}-_TPCAL-{period_end}")
+
+	def _act(self, on, action, obligation, **values):
+		with self.freeze_time(on):
+			action(self._doc(obligation).name, **values)
+		return self._doc(obligation)
+
+	def _file(self, is_private=1):
+		return (
+			frappe.get_doc(
+				{
+					"doctype": "File",
+					"file_name": f"_test_receipt_{is_private}.txt",
+					"content": f"receipt {is_private}",
+					"is_private": is_private,
+				}
+			)
+			.insert()
+			.file_url
+		)
+
+	def test_submission_needs_proof_and_a_possible_date(self):
+		self._policy()
+		for values in (
+			{"submitted_on": "2027-04-20"},
+			{"submitted_on": "2027-04-20", "receipt_no": " "},
+			{"submitted_on": "2027-04-22", "receipt_no": "BPE-1"},
+			{"submitted_on": "2026-12-31", "receipt_no": "BPE-1"},
+			{"submitted_on": "", "receipt_no": "BPE-1"},
+			{"submitted_on": "2027-04-20", "evidence": "/private/files/_test_no_such_file.txt"},
+			{"submitted_on": "2027-04-20", "evidence": self._file(is_private=0)},
+		):
+			with self.assertRaises(frappe.ValidationError):
+				self._act("2027-04-21", record_submission, "DJP-SPT", **values)
+
+		doc = self._act(
+			"2027-04-21", record_submission, "DJP-SPT", submitted_on="2027-04-20", receipt_no="BPE-1"
+		)
+		self.assertEqual(
+			(doc.status, str(doc.submitted_on), doc.receipt_no), ("Submitted", "2027-04-20", "BPE-1")
+		)
+		self._run("2027-06-01")
+		self.assertEqual(self._doc("DJP-SPT").status, "Submitted")
+		with self.assertRaises(frappe.ValidationError):
+			self._act("2027-06-01", mark_not_applicable, "DJP-SPT", reason="Test")
+
+	def test_evidence_is_attached_to_the_deadline(self):
+		self._policy()
+		file_url = self._file()
+		self._act("2027-04-21", record_submission, "DJP-SPT", submitted_on="2027-04-20", evidence=file_url)
+		self.assertTrue(
+			frappe.db.exists(
+				"File",
+				{
+					"file_url": file_url,
+					"attached_to_doctype": DOCTYPE,
+					"attached_to_name": self._doc("DJP-SPT").name,
+				},
+			)
+		)
+
+	def test_tax_return_extends_by_two_months_at_most(self):
+		self._policy()
+		valid = {"extended_to": "2027-06-30", "filed_on": "2027-04-28", "reason": "Audit not finished"}
+		for wrong in (
+			{"extended_to": "2027-07-01"},
+			{"extended_to": "2027-04-30"},
+			{"filed_on": "2027-05-01"},
+			{"filed_on": "2026-12-31"},
+			{"filed_on": "2027-05-04"},
+			{"reason": " "},
+		):
+			with self.assertRaises(frappe.ValidationError):
+				self._act("2027-05-03", extend_deadline, "DJP-SPT", **{**valid, **wrong})
+		self._run("2027-05-03")
+		self.assertEqual(self._doc("DJP-SPT").status, "Overdue")
+
+		doc = self._act("2027-05-03", extend_deadline, "DJP-SPT", **valid)
+		self.assertEqual((str(doc.due_date), doc.status), ("2027-06-30", "Open"))
+		self.assertEqual(str(doc.statutory_date), "2027-04-30")
+		# A correction counts from the original due date, not from the extension
+		with self.assertRaises(frappe.ValidationError):
+			self._act("2027-05-03", extend_deadline, "DJP-SPT", **{**valid, "extended_to": "2027-07-30"})
+		self._run("2027-07-01")
+		self.assertEqual(self._doc("DJP-SPT").status, "Overdue")
+
+	def test_other_reports_cannot_be_extended(self):
+		self._policy()
+		with self.assertRaises(frappe.ValidationError):
+			self._act(
+				"2027-05-03",
+				extend_deadline,
+				"PT-RUPS",
+				extended_to="2027-07-31",
+				filed_on="2027-05-01",
+				reason="Test",
+			)
+
+	def test_deed_date_replaces_the_estimate(self):
+		self._policy()
+		for obligation, deed_date in (
+			("AHU-LT", "2027-06-12"),
+			("AHU-LT", "2026-12-31"),
+			("DJP-SPT", "2027-06-10"),
+		):
+			with self.assertRaises(frappe.ValidationError):
+				self._act("2027-06-11", set_deed_date, obligation, deed_date=deed_date)
+		doc = self._act("2027-06-11", set_deed_date, "AHU-LT", deed_date="2027-06-10")
+		self.assertEqual((str(doc.due_date), doc.is_estimated), ("2027-07-10", 0))
+
+	def test_closed_by_mistake_opens_again(self):
+		self._policy()
+		with self.assertRaises(frappe.ValidationError):
+			self._act("2027-02-01", mark_not_applicable, "PT-RUPS", reason="")
+		doc = self._act("2027-02-01", mark_not_applicable, "PT-RUPS", reason="Wrong company")
+		self.assertEqual((doc.status, doc.not_applicable_reason), ("Not Applicable", "Wrong company"))
+		self._run("2027-02-02")
+		self.assertEqual(self._doc("PT-RUPS").status, "Not Applicable")
+
+		doc = self._act("2027-07-02", reopen_deadline, "PT-RUPS", reason="Recorded by mistake")
+		self.assertEqual((doc.status, doc.not_applicable_reason), ("Overdue", None))
+		with self.assertRaises(frappe.ValidationError):
+			self._act("2027-07-02", reopen_deadline, "PT-RUPS", reason="Test")
+
+	def test_only_the_accounting_head_reopens(self):
+		self._policy()
+		self._act("2027-02-01", mark_not_applicable, "PT-RUPS", reason="Test")
+		with patch.object(frappe, "get_roles", return_value=["PSAK ID - Accounting - Staff"]):
+			with self.assertRaises(frappe.PermissionError):
+				reopen_deadline(self._doc("PT-RUPS").name, "Test")
+
+	def _statement(self, approved_on=None, to_date="2026-12-31", periodicity="Annual", **values):
+		# Only what the calendar reads; a real approval is tested with the statement itself
+		doc = frappe.get_doc(
+			{
+				"doctype": "PSAK ID Financial Statement",
+				"company": self.company,
+				"periodicity": periodicity,
+				"from_date": "2026-01-01",
+				"to_date": to_date,
+				"docstatus": 1 if approved_on else 0,
+				"approved_on": approved_on,
+				**values,
+			}
+		)
+		doc.name = frappe.generate_hash(length=10)
+		doc.db_insert()
+		return doc.name
+
+	def test_early_authorisation_brings_the_due_date_forward(self):
+		self._policy(is_public_company=1, interim_assurance="Unaudited")
+		draft = self._statement()
+		self._run("2027-03-01")
+		doc = self._doc("OJK-LKT")
+		self.assertEqual((doc.financial_statement, str(doc.due_date)), (draft, "2027-03-31"))
+
+		# 12 March 2027 is a Friday: the second working day after it is Tuesday
+		final = self._statement("2027-03-12 16:00:00", finance_book="Fiscal")
+		self._run("2027-03-12")
+		doc = self._doc("OJK-LKT")
+		self.assertEqual(
+			(doc.financial_statement, str(doc.due_date), str(doc.authorised_on)),
+			(final, "2027-03-16", "2027-03-12"),
+		)
+		self.assertEqual(self._doc("DJP-SPT").financial_statement, final)
+		self.assertEqual(str(self._doc("DJP-SPT").due_date), "2027-04-30")
+
+		frappe.db.set_value("PSAK ID Financial Statement", final, "docstatus", 2)
+		self._run("2027-03-13")
+		doc = self._doc("OJK-LKT")
+		self.assertEqual((str(doc.due_date), doc.authorised_on), ("2027-03-31", None))
+
+	def test_late_authorisation_does_not_postpone(self):
+		self._policy(is_public_company=1, interim_assurance="Unaudited")
+		self._statement("2027-03-30 10:00:00")
+		self._run("2027-03-30")
+		self.assertEqual(str(self._doc("OJK-LKT").due_date), "2027-03-31")
+
+	def test_example_of_the_regulation(self):
+		# Explanation of POJK 14/2022 Article 7: authorised 16 March 2020, due 18 March 2020
+		obligation = frappe.get_doc(OBLIGATION, "OJK-LKT")
+		policy = frappe._dict(company=self.company, holiday_list=None)
+		statement = frappe._dict(docstatus=1, approved_on="2020-03-16 09:00:00")
+		moved = compliance_deadlines._moved_due_date(
+			obligation, policy, getdate("2020-03-31"), None, statement
+		)
+		self.assertEqual(str(moved["due_date"]), "2020-03-18")
+
+	def test_quarterly_statement_belongs_to_the_interim_report(self):
+		self._policy(is_public_company=1, interim_assurance="Unaudited")
+		name = self._statement(to_date="2027-06-30", periodicity="Quarterly")
+		self._run("2027-07-01")
+		self.assertEqual(self._doc("OJK-LKTT", "2027-06-30").financial_statement, name)
+
+		compliance_deadlines.forget_statement(name)
+		self.assertIsNone(self._doc("OJK-LKTT", "2027-06-30").financial_statement)

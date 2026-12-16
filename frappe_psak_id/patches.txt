@@ -12,3 +12,4 @@ frappe_psak_id.patches.v1_8.add_cash_flow_lines
 frappe_psak_id.patches.v1_10.add_cash_flow_mapping_templates
 frappe_psak_id.patches.v1_16.add_changes_in_equity_lines
 frappe_psak_id.patches.v1_25.add_compliance_obligations
+frappe_psak_id.patches.v1_27.set_tax_return_extension

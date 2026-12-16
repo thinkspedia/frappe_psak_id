@@ -83,6 +83,7 @@ STANDARD_OBLIGATIONS = (
 		"months_after": 4,
 		# PMK 81/2024 Article 173 moves holidays for monthly returns only
 		"holiday_rule": "No Shift",
+		"max_extension_months": 2,
 		"legal_basis": "UU KUP Pasal 3; PMK 81 Tahun 2024 Pasal 173, 174; PER-11/PJ/2025",
 		"source_url": _PER_11_2025,
 		"verified_on": _CHECKED_ON,

@@ -38,6 +38,7 @@ class PSAKIDComplianceObligation(Document):
 	def _clear_fields_that_do_not_apply(self):
 		if self.due_basis != PERIOD_END:
 			self.early_authorisation = 0
+			self.max_extension_months = 0
 		if self.due_basis != PERIOD_END or self.frequency == ANNUAL:
 			self.months_by_assurance = 0
 		if self.months_by_assurance:
@@ -45,7 +46,7 @@ class PSAKIDComplianceObligation(Document):
 
 	def _validate_numbers(self):
 		# The form refuses negative numbers; Frappe v15 does not check them on the server
-		for fieldname in ("months_after", "days_after", "reminder_days"):
+		for fieldname in ("months_after", "days_after", "max_extension_months", "reminder_days"):
 			if cint(self.get(fieldname)) < 0:
 				frappe.throw(_("{0} cannot be negative.").format(_(self.meta.get_label(fieldname))))
 

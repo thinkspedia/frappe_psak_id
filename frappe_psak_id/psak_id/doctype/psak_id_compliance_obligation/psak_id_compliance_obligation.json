@@ -25,6 +25,7 @@
   "column_break_rules",
   "holiday_rule",
   "early_authorisation",
+  "max_extension_months",
   "reminder_days",
   "section_break_legal",
   "legal_basis",
@@ -204,13 +205,21 @@
    "fieldname": "verified_on",
    "fieldtype": "Date",
    "label": "Last Checked On"
+  },
+  {
+   "depends_on": "eval:doc.due_basis=='Period End'",
+   "description": "How long the authority lets a company extend the due date when it is notified in time. Zero means no extension.",
+   "fieldname": "max_extension_months",
+   "fieldtype": "Int",
+   "label": "Longest Extension (Months)",
+   "non_negative": 1
   }
  ],
  "grid_page_length": 50,
  "index_web_pages_for_search": 1,
  "link_display_mode": "Search",
  "links": [],
- "modified": "2026-12-16 16:55:25.682126",
+ "modified": "2026-12-16 17:22:58.211201",
  "modified_by": "Administrator",
  "module": "PSAK ID",
  "name": "PSAK ID Compliance Obligation",

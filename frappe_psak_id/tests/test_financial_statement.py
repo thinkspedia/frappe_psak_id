@@ -364,6 +364,25 @@ class TestStatementWorkflow(IntegrationTestCase):
 			apply_workflow(doc, "Approve")
 		self.assertIn("PL-OP-REV", str(error.exception))
 
+	def test_compliance_calendar_follows_the_statement(self):
+		frappe.get_doc("PSAK ID Company Policy", COMPANY).update(
+			{"legal_form": "Limited Company", "compliance_start_date": "2026-01-01"}
+		).save()
+		deadline = {"company": COMPANY, "obligation": "DJP-SPT", "period_end": "2026-12-31"}
+
+		def linked():
+			return frappe.db.get_value("PSAK ID Compliance Deadline", deadline, "financial_statement")
+
+		doc = make_statement(COMPANY, "2026-01-01", "2026-12-31", periodicity="Annual").insert()
+		self.assertEqual(linked(), doc.name)
+		doc.delete()
+		self.assertIsNone(linked())
+
+		doc = make_statement(COMPANY, "2026-01-01", "2026-12-31", periodicity="Annual").insert()
+		doc.db_set({"docstatus": 1, "workflow_state": "Final"})
+		self.assertEqual(linked(), doc.name)
+		self.assertEqual(reopen_statement(doc.name, "Audit adjustment"), linked())
+
 	def test_closed_accounting_periods_may_cover_the_period_together(self):
 		self.assertFalse(period_is_closed(COMPANY, "2026-07-01", "2026-09-30", annual=False))
 		close_period(COMPANY, "2026-07-01", "2026-07-31")
