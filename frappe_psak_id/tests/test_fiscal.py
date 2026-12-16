@@ -210,6 +210,11 @@ class TestFiscal(FiscalTestCase):
 
 	def test_related_parties_are_split_by_party(self):
 		self._map("1D", sales="4021", debtors="1122/1123", cash="1101")
+		# The setup wizard creates this one, so a fresh site does not have it
+		if not frappe.db.exists("Party Type", "Customer"):
+			frappe.get_doc(
+				{"doctype": "Party Type", "party_type": "Customer", "account_type": "Receivable"}
+			).insert()
 		customers = {}
 		for name, internal in (("Listed", 0), ("Internal", 1), ("Third", 0)):
 			customer = frappe.get_doc(
