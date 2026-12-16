@@ -389,6 +389,14 @@ class TestStatementWorkflow(IntegrationTestCase):
 		with self.assertRaises(frappe.PermissionError):
 			reopen_statement(doc.name, "No reason")
 
+		# The form is read-only for staff by now; a save through the API is refused as well
+		waiting = frappe.get_doc(doc.doctype, doc.name)
+		waiting.other_items_note = "<p>Changed after the review.</p>"
+		with self.assertRaisesRegex(frappe.PermissionError, "PSAK ID - CFO"):
+			waiting.save()
+		with self.assertRaises(frappe.PermissionError):
+			set_return_reason(doc.name, "Not mine to return")
+
 	def test_head_reviews_but_does_not_prepare(self):
 		if not frappe.db.exists("User", HEAD_USER):
 			frappe.get_doc(

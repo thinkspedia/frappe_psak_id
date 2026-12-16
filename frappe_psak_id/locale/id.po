@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PSAK ID VERSION\n"
 "Report-Msgid-Bugs-To: helpdesk@thinkspedia.com\n"
-"POT-Creation-Date: 2026-12-16 09:09+0000\n"
+"POT-Creation-Date: 2026-12-16 09:37+0000\n"
 "PO-Revision-Date: 2026-11-23 12:08+0000\n"
 "Last-Translator: helpdesk@thinkspedia.com\n"
 "Language: id\n"
@@ -36,7 +36,7 @@ msgstr "<span class=\"h4\"><b>PSAK 118</b></span>"
 msgid "A conditional mapping splits an account of this line by cost center or project. Open the General Ledger for one account."
 msgstr "Pemetaan bersyarat membagi akun di baris ini menurut pusat biaya atau proyek. Buka Buku Besar per akun."
 
-#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:139
+#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:145
 msgid "A final statement is not cancelled. Use Reopen: it keeps this version and creates a new one to correct."
 msgstr "Laporan Final tidak dibatalkan. Gunakan Buka Kembali: versi ini tetap disimpan dan dibuat versi baru untuk dikoreksi."
 
@@ -50,7 +50,7 @@ msgstr "Pos tidak dapat mengambil jumlah dari dirinya sendiri."
 msgid "A line of the statement of profit or loss, not a subtotal."
 msgstr "Pos laporan laba rugi, bukan subtotal."
 
-#: frappe_psak_id/psak_id/doctype/psak_id_management_performance_measure/psak_id_management_performance_measure.py:57
+#: frappe_psak_id/psak_id/doctype/psak_id_management_performance_measure/psak_id_management_performance_measure.py:63
 msgid "A measure is approved only by the CFO, after it is sent for approval."
 msgstr "Ukuran kinerja hanya disetujui CFO, setelah diajukan untuk persetujuan."
 
@@ -60,7 +60,7 @@ msgstr "Ukuran kinerja hanya disetujui CFO, setelah diajukan untuk persetujuan."
 msgid "A profit or loss line for income and expense accounts; a financial position line of the same category for asset, liability and equity accounts."
 msgstr "Pos laba rugi untuk akun pendapatan dan beban; pos posisi keuangan dengan kategori yang sama untuk akun aset, liabilitas, dan ekuitas."
 
-#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:127
+#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:133
 msgid "A statement becomes final only when the CFO approves it."
 msgstr "Laporan menjadi Final hanya setelah disetujui CFO."
 
@@ -73,7 +73,7 @@ msgstr "Subtotal tidak boleh merujuk dirinya sendiri."
 msgid "A {0} line belongs to one of these categories: {1}."
 msgstr "Pos {0} termasuk salah satu kategori berikut: {1}."
 
-#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:669
+#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:675
 #, python-brace-format
 msgid "A {0} statement covers {1} whole months: from the first day of a month to the last day of its last month. Starting {2}, it ends {3}."
 msgstr "Laporan {0} mencakup {1} bulan penuh: dari tanggal pertama suatu bulan sampai tanggal terakhir bulan terakhirnya. Mulai {2}, laporan berakhir {3}."
@@ -257,7 +257,7 @@ msgstr "Pos Lain-lain yang melebihi ambang wajib dijelaskan di catatan sebelum l
 msgid "An account of the company (not a group)."
 msgstr "Akun perusahaan (bukan grup)."
 
-#: frappe_psak_id/psak_id/doctype/psak_id_management_performance_measure/psak_id_management_performance_measure.py:66
+#: frappe_psak_id/psak_id/doctype/psak_id_management_performance_measure/psak_id_management_performance_measure.py:72
 msgid "An approved measure is not cancelled. Use Revise to change it or Stop Using to end it: both keep this version."
 msgstr "Ukuran kinerja yang sudah disetujui tidak dibatalkan. Gunakan Revisi untuk mengubahnya atau Hentikan Pemakaian untuk mengakhirinya: versi ini tetap tersimpan."
 
@@ -580,12 +580,12 @@ msgstr "Cek lulus. Perubahan ekuitas lainnya di atas ambang: jelaskan di Penjela
 msgid "Choose Excel or CSV."
 msgstr "Pilih Excel atau CSV."
 
-#: frappe_psak_id/psak_id/doctype/psak_id_management_performance_measure/psak_id_management_performance_measure.py:124
+#: frappe_psak_id/psak_id/doctype/psak_id_management_performance_measure/psak_id_management_performance_measure.py:130
 #, python-brace-format
 msgid "Choose a subtotal that PSAK 118 specifies as the base, such as gross profit, operating profit or loss, or profit or loss. {0} is not one of them."
 msgstr "Pilih subtotal yang ditetapkan PSAK 118 sebagai acuan, misalnya laba bruto, laba (rugi) operasi, atau laba (rugi). {0} tidak termasuk."
 
-#: frappe_psak_id/psak_id/doctype/psak_id_management_performance_measure/psak_id_management_performance_measure.py:86
+#: frappe_psak_id/psak_id/doctype/psak_id_management_performance_measure/psak_id_management_performance_measure.py:92
 msgid "Choose at least one kind of statement that presents this measure."
 msgstr "Pilih minimal satu jenis laporan yang menyajikan ukuran kinerja ini."
 
@@ -644,7 +644,7 @@ msgstr "Pilih apakah pos {0} ini lancar atau tidak lancar."
 msgid "Classification"
 msgstr "Klasifikasi"
 
-#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:767
+#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:773
 #, python-brace-format
 msgid "Close {0} to {1} in ERPNext before approving: a closed Accounting Period covering it, or a Period Closing Voucher for an annual statement. Then no entry can change the approved amounts."
 msgstr "Tutup periode {0} s.d. {1} di ERPNext sebelum menyetujui: Accounting Period tertutup yang mencakupnya, atau Period Closing Voucher untuk laporan tahunan. Dengan begitu tidak ada jurnal yang bisa mengubah angka yang disetujui."
@@ -1249,21 +1249,21 @@ msgstr "Penuh"
 msgid "Function Line"
 msgstr "Pos Fungsi"
 
-#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:934
+#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:942
 msgid "Give the reason for reopening the statement."
 msgstr "Isi alasan membuka kembali laporan."
 
-#: frappe_psak_id/psak_id/doctype/psak_id_management_performance_measure/psak_id_management_performance_measure.py:262
+#: frappe_psak_id/psak_id/doctype/psak_id_management_performance_measure/psak_id_management_performance_measure.py:270
 msgid "Give the reason for revising the measure."
 msgstr "Isi alasan merevisi ukuran kinerja."
 
-#: frappe_psak_id/psak_id/doctype/psak_id_management_performance_measure/psak_id_management_performance_measure.py:201
-#: frappe_psak_id/psak_id/doctype/psak_id_management_performance_measure/psak_id_management_performance_measure.py:252
+#: frappe_psak_id/psak_id/doctype/psak_id_management_performance_measure/psak_id_management_performance_measure.py:207
+#: frappe_psak_id/psak_id/doctype/psak_id_management_performance_measure/psak_id_management_performance_measure.py:260
 msgid "Give the reason for sending the measure back."
 msgstr "Isi alasan mengembalikan ukuran kinerja."
 
-#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:737
-#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:917
+#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:743
+#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:925
 msgid "Give the reason for sending the statement back."
 msgstr "Isi alasan mengembalikan laporan."
 
@@ -1727,7 +1727,7 @@ msgstr "Laporan Keuangan Baru"
 msgid "No Longer Used"
 msgstr "Tidak Dipakai Lagi"
 
-#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:541
+#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:547
 msgid "No PSAK 201 line"
 msgstr "Tanpa pos PSAK 201"
 
@@ -1785,8 +1785,8 @@ msgstr "Tidak Ada"
 msgid "Not Used From"
 msgstr "Tidak Dipakai Sejak"
 
-#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:553
-#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:554
+#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:559
+#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:560
 msgid "Not mapped"
 msgstr "Belum dipetakan"
 
@@ -1799,7 +1799,7 @@ msgstr "Tidak cocok: petakan secara manual"
 msgid "Not used from {0}."
 msgstr "Tidak dipakai sejak {0}."
 
-#: frappe_psak_id/psak_id/doctype/psak_id_management_performance_measure/psak_id_management_performance_measure.py:311
+#: frappe_psak_id/psak_id/doctype/psak_id_management_performance_measure/psak_id_management_performance_measure.py:319
 #, python-brace-format
 msgid "Not used from {0}: {1}"
 msgstr "Tidak dipakai sejak {0}: {1}"
@@ -1848,7 +1848,7 @@ msgstr "Induk Lama"
 msgid "One policy per company. PSAK ID statements can only be prepared for companies that have a policy."
 msgstr "Satu kebijakan per perusahaan. Laporan PSAK ID hanya bisa disusun untuk perusahaan yang punya kebijakan."
 
-#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:902
+#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:908
 msgid "Only Draft or Reopened statements are recomputed. Send this one back to Draft first."
 msgstr "Hanya laporan Draft atau Dibuka Kembali yang bisa dihitung ulang. Kembalikan laporan ini ke Draft dulu."
 
@@ -1856,27 +1856,27 @@ msgstr "Hanya laporan Draft atau Dibuka Kembali yang bisa dihitung ulang. Kembal
 msgid "Only Investing or Financing lines can follow Operating."
 msgstr "Hanya pos Investasi atau Pendanaan yang bisa ikut Operasi."
 
-#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:931
+#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:939
 msgid "Only a final statement can be reopened."
 msgstr "Hanya laporan Final yang bisa dibuka kembali."
 
-#: frappe_psak_id/psak_id/doctype/psak_id_management_performance_measure/psak_id_management_performance_measure.py:249
+#: frappe_psak_id/psak_id/doctype/psak_id_management_performance_measure/psak_id_management_performance_measure.py:255
 msgid "Only a measure awaiting approval is sent back."
 msgstr "Hanya ukuran kinerja yang menunggu persetujuan yang dapat dikembalikan."
 
-#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:914
+#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:920
 msgid "Only a statement under review or awaiting approval is sent back."
 msgstr "Hanya laporan yang sedang direview atau menunggu persetujuan yang bisa dikembalikan."
 
-#: frappe_psak_id/psak_id/doctype/psak_id_management_performance_measure/psak_id_management_performance_measure.py:236
+#: frappe_psak_id/psak_id/doctype/psak_id_management_performance_measure/psak_id_management_performance_measure.py:242
 msgid "Only an Accounting Head or the CFO can change an approved measure."
 msgstr "Hanya Kepala Akuntansi atau CFO yang dapat mengubah ukuran kinerja yang sudah disetujui."
 
-#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:928
+#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:936
 msgid "Only an Accounting Head or the CFO can reopen a final statement."
 msgstr "Hanya Accounting Head atau CFO yang bisa membuka kembali laporan Final."
 
-#: frappe_psak_id/psak_id/doctype/psak_id_management_performance_measure/psak_id_management_performance_measure.py:239
+#: frappe_psak_id/psak_id/doctype/psak_id_management_performance_measure/psak_id_management_performance_measure.py:245
 msgid "Only an approved measure that is still used can be changed."
 msgstr "Hanya ukuran kinerja yang disetujui dan masih dipakai yang dapat diubah."
 
@@ -2032,7 +2032,7 @@ msgstr "Peringatan Lain-lain"
 msgid "Other Items above threshold"
 msgstr "Pos Lain-lain di atas ambang"
 
-#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:747
+#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:753
 msgid "Other Items lines are above the company threshold. Explain what they consist of in Other Items Breakdown."
 msgstr "Pos Lain-lain di atas ambang perusahaan. Jelaskan isinya di Rincian Lain-lain."
 
@@ -2040,7 +2040,7 @@ msgstr "Pos Lain-lain di atas ambang perusahaan. Jelaskan isinya di Rincian Lain
 msgid "Other changes in equity above threshold"
 msgstr "Perubahan ekuitas lainnya di atas ambang"
 
-#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:754
+#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:760
 msgid "Other changes in equity are above the company threshold. Explain them in Other Changes in Equity Explanation."
 msgstr "Perubahan ekuitas lainnya di atas ambang perusahaan. Jelaskan di Penjelasan Perubahan Ekuitas Lainnya."
 
@@ -2097,11 +2097,11 @@ msgstr "Pos PSAK 118"
 msgid "PSAK 118 Profit or Loss"
 msgstr "Laba Rugi PSAK 118"
 
-#: frappe_psak_id/psak_id/doctype/psak_id_management_performance_measure/psak_id_management_performance_measure.py:212
+#: frappe_psak_id/psak_id/doctype/psak_id_management_performance_measure/psak_id_management_performance_measure.py:218
 msgid "PSAK 118 requires an explanation when a measure is added or changed. Fill in Reason for the Change and What Changed and Its Effects before sending it to the CFO."
 msgstr "PSAK 118 mewajibkan penjelasan bila ukuran kinerja ditambahkan atau diubah. Isi Alasan Perubahan serta Perubahan dan Dampaknya sebelum mengajukannya ke CFO."
 
-#: frappe_psak_id/psak_id/doctype/psak_id_management_performance_measure/psak_id_management_performance_measure.py:292
+#: frappe_psak_id/psak_id/doctype/psak_id_management_performance_measure/psak_id_management_performance_measure.py:300
 msgid "PSAK 118 requires the reason for no longer using a measure and the effects of stopping."
 msgstr "PSAK 118 mewajibkan alasan penghentian ukuran kinerja dan dampaknya."
 
@@ -2513,7 +2513,7 @@ msgstr "Dibuka Kembali Oleh"
 msgid "Reopened On"
 msgstr "Dibuka Kembali Pada"
 
-#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:941
+#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:949
 #, python-brace-format
 msgid "Reopened: {0}"
 msgstr "Dibuka kembali: {0}"
@@ -2657,7 +2657,7 @@ msgstr "Revisi"
 msgid "Revise {0}"
 msgstr "Revisi {0}"
 
-#: frappe_psak_id/psak_id/doctype/psak_id_management_performance_measure/psak_id_management_performance_measure.py:269
+#: frappe_psak_id/psak_id/doctype/psak_id_management_performance_measure/psak_id_management_performance_measure.py:277
 #, python-brace-format
 msgid "Revised: {0}"
 msgstr "Direvisi: {0}"
@@ -2692,17 +2692,17 @@ msgstr "Baris {0}: akun pada {1} adalah kas yang disajikan laporan; kosongkan po
 msgid "Row {0}: choose the Cash Flow Line before a separate line for decreases."
 msgstr "Baris {0}: pilih Pos Arus Kas sebelum pos terpisah untuk penurunan."
 
-#: frappe_psak_id/psak_id/doctype/psak_id_management_performance_measure/psak_id_management_performance_measure.py:136
+#: frappe_psak_id/psak_id/doctype/psak_id_management_performance_measure/psak_id_management_performance_measure.py:142
 #, python-brace-format
 msgid "Row {0}: choose the {1} of the adjustment."
 msgstr "Baris {0}: pilih {1} untuk penyesuaian ini."
 
-#: frappe_psak_id/psak_id/doctype/psak_id_management_performance_measure/psak_id_management_performance_measure.py:175
+#: frappe_psak_id/psak_id/doctype/psak_id_management_performance_measure/psak_id_management_performance_measure.py:181
 #, python-brace-format
 msgid "Row {0}: choose why the adjustment has no tax effect. It is disclosed."
 msgstr "Baris {0}: pilih alasan penyesuaian ini tanpa efek pajak. Alasan ini diungkapkan."
 
-#: frappe_psak_id/psak_id/doctype/psak_id_management_performance_measure/psak_id_management_performance_measure.py:170
+#: frappe_psak_id/psak_id/doctype/psak_id_management_performance_measure/psak_id_management_performance_measure.py:176
 #, python-brace-format
 msgid "Row {0}: enter a tax rate above 0% and up to 100%."
 msgstr "Baris {0}: isi tarif pajak di atas 0% sampai 100%."
@@ -2749,7 +2749,7 @@ msgstr "Baris {0}: pos PKL harus pos dari {1}."
 msgid "Row {0}: {1} accounts map to a financial position line of category {1}."
 msgstr "Baris {0}: akun {1} dipetakan ke pos posisi keuangan berkategori {1}."
 
-#: frappe_psak_id/psak_id/doctype/psak_id_management_performance_measure/psak_id_management_performance_measure.py:146
+#: frappe_psak_id/psak_id/doctype/psak_id_management_performance_measure/psak_id_management_performance_measure.py:152
 #, python-brace-format
 msgid "Row {0}: {1} is already adjusted in another row."
 msgstr "Baris {0}: {1} sudah disesuaikan di baris lain."
@@ -2774,7 +2774,7 @@ msgstr "Baris {0}: {1} bukan bagian {2}, jadi tidak dapat dikeluarkan."
 msgid "Row {0}: {1} must be an enabled line of the statement of profit or loss, not a subtotal."
 msgstr "Baris {0}: {1} harus berupa pos laporan laba rugi yang aktif, bukan subtotal."
 
-#: frappe_psak_id/psak_id/doctype/psak_id_management_performance_measure/psak_id_management_performance_measure.py:161
+#: frappe_psak_id/psak_id/doctype/psak_id_management_performance_measure/psak_id_management_performance_measure.py:167
 #, python-brace-format
 msgid "Row {0}: {1} must be an income or expense account of {2}, and not a group."
 msgstr "Baris {0}: {1} harus berupa akun pendapatan atau beban milik {2}, dan bukan grup."
@@ -2828,8 +2828,8 @@ msgstr "Periode yang Sama Tahun Lalu"
 msgid "Send to CFO"
 msgstr "Kirim ke CFO"
 
-#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:739
-#: frappe_psak_id/psak_id/doctype/psak_id_management_performance_measure/psak_id_management_performance_measure.py:203
+#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:745
+#: frappe_psak_id/psak_id/doctype/psak_id_management_performance_measure/psak_id_management_performance_measure.py:209
 #, python-brace-format
 msgid "Sent back to {0}: {1}"
 msgstr "Dikembalikan ke {0}: {1}"
@@ -2974,7 +2974,7 @@ msgstr "Laporan yang berakhir pada atau setelah tanggal ini memakai versi baru."
 msgid "Statements ending on or after this date use this definition."
 msgstr "Laporan yang berakhir pada atau setelah tanggal ini memakai definisi ini."
 
-#: frappe_psak_id/psak_id/doctype/psak_id_management_performance_measure/psak_id_management_performance_measure.py:224
+#: frappe_psak_id/psak_id/doctype/psak_id_management_performance_measure/psak_id_management_performance_measure.py:230
 #, python-brace-format
 msgid "Statements of {0} are final until {1}. Choose a later date."
 msgstr "Laporan {0} sudah final sampai {1}. Pilih tanggal setelahnya."
@@ -3124,7 +3124,7 @@ msgstr "Ambang Pos Lain-lain tidak boleh lebih dari 100% pendapatan."
 msgid "The Other Items threshold cannot be negative."
 msgstr "Ambang Pos Lain-lain tidak boleh negatif."
 
-#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:806
+#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:812
 msgid "The amounts no longer match the ledger"
 msgstr "Angka tidak lagi cocok dengan buku besar"
 
@@ -3143,17 +3143,17 @@ msgstr "Saldo akhir komponen ini berbeda dari posnya di laporan posisi keuangan 
 msgid "The closing balance of {0} differs from the statement of financial position by {1}, because an account's Equity Component is not its report line."
 msgstr "Saldo akhir {0} berbeda dari laporan posisi keuangan sebesar {1}, karena Komponen Ekuitas suatu akun bukan pos laporannya."
 
-#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:638
+#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:644
 #, python-brace-format
 msgid "The closing balance of {0} in the statement of changes in equity differs from its line in the statement of financial position. Open Mapping Control to find the accounts."
 msgstr "Saldo akhir {0} di laporan perubahan ekuitas berbeda dari posnya di laporan posisi keuangan. Buka Mapping Control untuk menemukan akunnya."
 
-#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:617
+#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:623
 #, python-brace-format
 msgid "The closing cash of the statement of cash flows differs from the cash and cash equivalents in the ledger by {0}. Open Mapping Control to find the accounts."
 msgstr "Kas akhir laporan arus kas berbeda {0} dari kas dan setara kas di buku besar. Buka Mapping Control untuk menemukan akunnya."
 
-#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:631
+#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:637
 #, python-brace-format
 msgid "The closing equity of the statement of changes in equity differs from the statement of financial position by {0}. Open Mapping Control to find the accounts."
 msgstr "Ekuitas akhir laporan perubahan ekuitas berbeda {0} dari laporan posisi keuangan. Buka Mapping Control untuk menemukan akunnya."
@@ -3164,7 +3164,11 @@ msgstr "Ekuitas akhir laporan perubahan ekuitas berbeda {0} dari laporan posisi 
 msgid "The column of the statement of changes in equity. Defaults to the report line."
 msgstr "Kolom laporan perubahan ekuitas. Default-nya pos laporan."
 
-#: frappe_psak_id/psak_id/doctype/psak_id_management_performance_measure/psak_id_management_performance_measure.py:182
+#: frappe_psak_id/psak_id/workflow_lock.py:50
+msgid "The content is locked"
+msgstr ""
+
+#: frappe_psak_id/psak_id/doctype/psak_id_management_performance_measure/psak_id_management_performance_measure.py:188
 msgid "The definition cannot be used"
 msgstr "Definisi tidak dapat dipakai"
 
@@ -3179,7 +3183,7 @@ msgstr "Komponen ekuitas harus pos ekuitas {0}; {1} bukan."
 msgid "The income tax effect of adjustments to management-defined performance measures uses this rate, unless an adjustment sets its own. Change it when the company is taxed at another rate, such as a qualifying public company."
 msgstr "Efek pajak penghasilan atas penyesuaian ukuran kinerja tetapan manajemen memakai tarif ini, kecuali penyesuaian menetapkan tarif sendiri. Ubah bila perusahaan dikenai tarif lain, misalnya perseroan terbuka yang memenuhi syarat."
 
-#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:803
+#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:809
 #, python-brace-format
 msgid "The ledger or a performance measure changed after the statement was reviewed ({0}). Send it back to Draft, where it is recomputed on the next review."
 msgstr "Buku besar atau ukuran kinerja berubah setelah laporan direview ({0}). Kembalikan ke Draf; laporan dihitung ulang pada review berikutnya."
@@ -3190,12 +3194,12 @@ msgstr "Buku besar atau ukuran kinerja berubah setelah laporan direview ({0}). K
 msgid "The mapping applies to statements whose period ends on or after this date."
 msgstr "Pemetaan berlaku untuk laporan yang periodenya berakhir pada atau setelah tanggal ini."
 
-#: frappe_psak_id/psak_id/doctype/psak_id_management_performance_measure/psak_id_management_performance_measure.py:297
+#: frappe_psak_id/psak_id/doctype/psak_id_management_performance_measure/psak_id_management_performance_measure.py:305
 #, python-brace-format
 msgid "The measure is valid from {0}. Stop using it on that date or later."
 msgstr "Ukuran kinerja ini berlaku sejak {0}. Hentikan pada tanggal itu atau setelahnya."
 
-#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:771
+#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:777
 msgid "The period is not closed"
 msgstr "Periode belum ditutup"
 
@@ -3223,7 +3227,7 @@ msgstr "Tahun lalu menurut PSAK 201, sesuai Laba Rugi ERPNext, dan pos PSAK 118 
 msgid "The profit or loss differs from ERPNext's Profit and Loss by this amount. Map the accounts listed above; nothing is absorbed into a line."
 msgstr "Laba (rugi) berselisih sebesar jumlah ini dengan Laba Rugi ERPNext. Petakan akun yang tercantum di atas; selisih tidak pernah diserap ke pos mana pun."
 
-#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:588
+#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:594
 #, python-brace-format
 msgid "The profit or loss differs from ERPNext's Profit and Loss by {0}. Open Mapping Control to find the accounts."
 msgstr "Laba rugi berbeda {0} dari Laba Rugi ERPNext. Buka Kontrol Pemetaan untuk menemukan akunnya."
@@ -3243,12 +3247,12 @@ msgstr "Komunikasi publik yang memakai ukuran kinerja ini, misalnya laporan tahu
 msgid "The restated prior year differs from its PSAK 201 profit or loss (ERPNext's Profit and Loss). Restating only reclassifies, so map the accounts listed for the restated period."
 msgstr "Tahun lalu yang disajikan ulang berselisih dengan laba (rugi) PSAK 201-nya (Laba Rugi ERPNext). Penyajian ulang hanya reklasifikasi, jadi petakan akun yang tercantum untuk periode disajikan ulang."
 
-#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:653
+#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:659
 #, python-brace-format
 msgid "The restated prior year differs from its PSAK 201 profit or loss by {0}. Map the prior year's accounts in Mapping Control."
 msgstr "Tahun lalu yang disajikan ulang berbeda {0} dari laba rugi PSAK 201-nya. Petakan akun tahun lalu di Kontrol Pemetaan."
 
-#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:603
+#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:609
 #, python-brace-format
 msgid "The restated statement of financial position on {0} differs from ERPNext's Balance Sheet by {1}. Map the prior year's accounts in Mapping Control."
 msgstr "Laporan posisi keuangan yang disajikan ulang per {0} berselisih {1} dengan Neraca ERPNext. Petakan akun tahun lalu di Kontrol Pemetaan."
@@ -3268,7 +3272,7 @@ msgstr "Bagian laba entitas asosiasi dan ventura bersama selalu Investasi, terma
 msgid "The source line {0} must belong to another statement than {1}."
 msgstr "Pos sumber {0} harus berasal dari laporan selain {1}."
 
-#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:760
+#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:766
 msgid "The statement is not ready for review"
 msgstr "Laporan belum siap direview"
 
@@ -3282,7 +3286,7 @@ msgstr "Laporan perubahan ekuitas paket kuartalan atau tahunan: satu baris per p
 msgid "The statement of financial position differs from ERPNext's Balance Sheet by this amount. Map the balance sheet accounts listed above. Profit or loss accounts left unmapped since the start of the fiscal year also leave their profit out of retained earnings."
 msgstr "Laporan posisi keuangan berbeda dari Balance Sheet ERPNext sebesar jumlah ini. Petakan akun neraca yang tercantum di atas. Akun laba rugi yang belum dipetakan sejak awal tahun buku juga membuat labanya tidak masuk saldo laba."
 
-#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:595
+#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:601
 #, python-brace-format
 msgid "The statement of financial position differs from ERPNext's Balance Sheet by {0}. Open Mapping Control to find the accounts."
 msgstr "Laporan posisi keuangan berselisih {0} dengan Neraca ERPNext. Buka Kontrol Pemetaan untuk menemukan akunnya."
@@ -3327,7 +3331,7 @@ msgstr "Subtotal laporan laba rugi yang paling sebanding dengan ukuran kinerja i
 msgid "The version of the definition the amounts were computed with."
 msgstr "Versi definisi yang dipakai untuk menghitung jumlah."
 
-#: frappe_psak_id/psak_id/doctype/psak_id_management_performance_measure/psak_id_management_performance_measure.py:95
+#: frappe_psak_id/psak_id/doctype/psak_id_management_performance_measure/psak_id_management_performance_measure.py:101
 #, python-brace-format
 msgid "The version this one replaces is valid from {0}. Start on that date or later."
 msgstr "Versi yang digantikan berlaku sejak {0}. Mulai pada tanggal itu atau setelahnya."
@@ -3437,7 +3441,7 @@ msgstr "Total Tahun Lalu"
 msgid "Total assets, and total liabilities and equity, less ERPNext's Balance Sheet on the end date. Must be zero."
 msgstr "Jumlah aset, serta jumlah liabilitas dan ekuitas, dikurangi Neraca ERPNext pada tanggal akhir. Harus nol."
 
-#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:645
+#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:651
 #, python-brace-format
 msgid "Total comprehensive income in the statement of changes in equity differs from the statement of profit or loss and other comprehensive income by {0}. Open Mapping Control to find the accounts."
 msgstr "Total penghasilan komprehensif di laporan perubahan ekuitas berbeda {0} dari laporan laba rugi dan penghasilan komprehensif lain. Buka Mapping Control untuk menemukan akunnya."
@@ -3643,7 +3647,7 @@ msgstr "Tahunan"
 msgid "You are not allowed to see the statements of {0}."
 msgstr "Anda tidak diizinkan melihat laporan {0}."
 
-#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:805
+#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:811
 msgid "check results"
 msgstr "hasil pemeriksaan"
 
@@ -3666,27 +3670,27 @@ msgstr "{0} (Disajikan Kembali)"
 msgid "{0} (restated)"
 msgstr "{0} (disajikan ulang)"
 
-#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:382
+#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:388
 #, python-brace-format
 msgid "{0} ({1}) is left out until the CFO approves it."
 msgstr "{0} ({1}) tidak disajikan sampai disetujui CFO."
 
-#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:424
+#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:430
 #, python-brace-format
 msgid "{0} ({1}) is reconciled to {2}, which this statement does not present. Revise the measure with another base subtotal."
 msgstr "{0} ({1}) direkonsiliasi ke {2}, yang tidak disajikan dalam laporan ini. Revisi ukuran tersebut dengan subtotal acuan lain."
 
-#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:358
+#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:364
 #, python-brace-format
 msgid "{0} ({1}) no longer fits the statement. Revise it. {2}"
 msgstr "{0} ({1}) tidak lagi sesuai dengan laporan. Revisi ukuran tersebut. {2}"
 
-#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:376
+#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:382
 #, python-brace-format
 msgid "{0} ({1}): row {2} has no effect, because {3} is on the other side of the base subtotal. Check its direction."
 msgstr "{0} ({1}): baris {2} tidak berpengaruh karena {3} berada di sisi lain subtotal acuan. Periksa arahnya."
 
-#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:369
+#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:375
 #, python-brace-format
 msgid "{0} ({1}): rows {2} and {3} both adjust {4}. Revise the measure."
 msgstr "{0} ({1}): baris {2} dan {3} sama-sama menyesuaikan {4}. Revisi ukuran tersebut."
@@ -3696,12 +3700,12 @@ msgstr "{0} ({1}): baris {2} dan {3} sama-sama menyesuaikan {4}. Revisi ukuran t
 msgid "{0} accounts with a balance are not mapped to a PSAK 118 line ({1}). They are left out of the statement, so it does not match ERPNext's Profit and Loss yet. Map them in PSAK ID Account Mapping."
 msgstr "{0} akun bersaldo belum dipetakan ke pos PSAK 118 ({1}). Akun tersebut tidak masuk laporan, sehingga laporan belum cocok dengan Laba Rugi ERPNext. Petakan di PSAK ID Account Mapping."
 
-#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:581
+#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:587
 #, python-brace-format
 msgid "{0} accounts with a balance have no PSAK 118 line. Map them in Mapping Control."
 msgstr "{0} akun bersaldo belum punya pos PSAK 118. Petakan di Kontrol Pemetaan."
 
-#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:610
+#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:616
 #, python-brace-format
 msgid "{0} accounts with a balance or movements have no cash flow line. Mapping Control lists them; set the Cash Flow Line of their mappings in PSAK ID Account Mapping."
 msgstr "{0} akun yang bersaldo atau bermutasi tidak memiliki pos arus kas. Mapping Control mencantumkan akun tersebut; atur Cash Flow Line pada pemetaannya di PSAK ID Account Mapping."
@@ -3711,12 +3715,12 @@ msgstr "{0} akun yang bersaldo atau bermutasi tidak memiliki pos arus kas. Mappi
 msgid "{0} accounts with movements in the period have no cash flow line ({1}). They are left out of the statement, so the closing cash does not match the ledger yet. Set their Cash Flow Line in PSAK ID Account Mapping."
 msgstr "{0} akun yang bermutasi dalam periode ini belum punya pos Arus Kas ({1}). Akun tersebut tidak masuk laporan, sehingga kas akhir belum cocok dengan buku besar. Isi Pos Arus Kas-nya di PSAK ID Account Mapping."
 
-#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:715
+#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:721
 #, python-brace-format
 msgid "{0} already covers this company, period and finance book. Open that statement."
 msgstr "{0} sudah mencakup perusahaan, periode, dan finance book ini. Buka laporan tersebut."
 
-#: frappe_psak_id/psak_id/doctype/psak_id_management_performance_measure/psak_id_management_performance_measure.py:114
+#: frappe_psak_id/psak_id/doctype/psak_id_management_performance_measure/psak_id_management_performance_measure.py:120
 #, python-brace-format
 msgid "{0} already defines {1} for this company. Revise that measure instead."
 msgstr "{0} sudah mendefinisikan {1} untuk perusahaan ini. Revisi ukuran kinerja itu saja."
@@ -3735,7 +3739,7 @@ msgstr "{0} sudah memetakan akun ini dengan kondisi, prioritas, dan tanggal mula
 msgid "{0} and {1} more"
 msgstr "{0} dan {1} lainnya"
 
-#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:696
+#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:702
 #, python-brace-format
 msgid "{0} applies PSAK 118 from {1}. In that first year the comparative is the prior year restated with this year's mappings: choose Restated Prior Year."
 msgstr "{0} menerapkan PSAK 118 sejak {1}. Pada tahun pertama itu komparatifnya adalah tahun lalu yang disajikan ulang dengan pemetaan tahun ini: pilih Tahun Lalu Disajikan Ulang."
@@ -3750,7 +3754,7 @@ msgstr "{0} akun neraca bersaldo belum dipetakan ke pos PSAK 118 ({1}). Akun ter
 msgid "{0} checks fail. The statement cannot be sent for review."
 msgstr "{0} pemeriksaan gagal. Laporan belum bisa diajukan review."
 
-#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:624
+#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:630
 #, python-brace-format
 msgid "{0} equity accounts have an Equity Component that is not an enabled equity line of the statement of financial position. Correct their mappings in PSAK ID Account Mapping."
 msgstr "{0} akun ekuitas memiliki Komponen Ekuitas yang bukan pos ekuitas aktif di laporan posisi keuangan. Perbaiki pemetaannya di PSAK ID Account Mapping."
@@ -3801,6 +3805,11 @@ msgstr "{0} adalah akun pendapatan atau beban. Petakan ke pos laba rugi."
 msgid "{0} is disabled, so statements do not present it."
 msgstr "{0} nonaktif, jadi tidak disajikan di laporan."
 
+#: frappe_psak_id/psak_id/workflow_lock.py:46
+#, python-brace-format
+msgid "{0} is in the state {1}. Only {2} can change it, or send it back to be corrected."
+msgstr "{0} berada pada status {1}. Hanya {2} yang dapat mengubahnya atau mengembalikannya untuk diperbaiki."
+
 #: frappe_psak_id/psak_id/doctype/psak_id_account_mapping/psak_id_account_mapping.py:121
 #, python-brace-format
 msgid "{0} is mapped to {1} but is not a cash or bank account. The statement of cash flows takes the cash balance from this line."
@@ -3816,7 +3825,7 @@ msgstr "{0} dipetakan ke {1}, yaitu kas yang arusnya disajikan laporan ini. Koso
 msgid "{0} is not a category of the {1} statement."
 msgstr "{0} bukan kategori laporan {1}."
 
-#: frappe_psak_id/psak_id/doctype/psak_id_management_performance_measure/psak_id_management_performance_measure.py:80
+#: frappe_psak_id/psak_id/doctype/psak_id_management_performance_measure/psak_id_management_performance_measure.py:86
 #, python-brace-format
 msgid "{0} is presented in {1} and cannot be deleted."
 msgstr "{0} disajikan dalam {1} dan tidak dapat dihapus."
@@ -3856,8 +3865,8 @@ msgstr "{0} pemetaan dibuat, {1} akun dilewati (sudah dipetakan), {2} tidak coco
 msgid "{0} vouchers are non-cash transactions of investing or financing activities ({1}). They are left out of the cash flows and disclosed as non-cash transactions."
 msgstr "{0} voucher merupakan transaksi nonkas aktivitas investasi atau pendanaan ({1}). Voucher tersebut tidak masuk arus kas dan diungkapkan sebagai transaksi nonkas."
 
-#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:214
-#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:221
+#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:220
+#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:227
 #, python-brace-format
 msgid "{0}: {1} is above the threshold of {2}."
 msgstr "{0}: {1} di atas ambang {2}."
