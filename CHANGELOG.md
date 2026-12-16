@@ -4,6 +4,8 @@ All notable changes to PSAK ID are listed here. The project follows [Semantic Ve
 
 ## [Unreleased]
 
+## [1.20.2] - 2026-12-16
+
 ### Added
 
 - PSAK ID Report Line: the statement of changes in equity. The standard lines of PRD-002 Appendix D are installed: the opening balance; profit or loss and other comprehensive income, taken from the statement of profit or loss and other comprehensive income, and their total; dividends, issues of shares, treasury shares, transfers between components of equity and other changes; and the closing balance. Each line is presented for every component of equity. The opening and closing balances and total comprehensive income are required. Lines of the statement of changes in equity have no category.
@@ -13,6 +15,9 @@ All notable changes to PSAK ID are listed here. The project follows [Semantic Ve
 - PSAK ID Financial Statement: a quarterly or annual package also presents the statement of changes in equity, from the start of the fiscal year to the end date, with the same period of the prior year as comparative block when the package has one (classified with the period's mappings, as in the report). Its cells are kept in the new Changes in Equity table, one row per line and component, and the difference of closing equity to the statement of financial position in Equity Difference. The changes in equity checks of Mapping Control are part of the checks before review: an invalid equity component, closing equity that differs from the statement of financial position in total or per component, and total comprehensive income that differs from the statement of profit or loss and other comprehensive income block Submit for Review. Other changes in equity above the threshold are listed in Other Changes in Equity Warnings and must be explained in Other Changes in Equity Explanation before review. A monthly package has no statement of changes in equity.
 - PSAK ID Financial Statement exports: the PDF of a quarterly or annual package presents the statement of changes in equity after profit or loss and other comprehensive income and before cash flows (FR-30), one column per component of equity and a total, the comparative period as a block above the current one; nil lines PSAK 118 does not require are left off, and with more than five columns the matrix is set in a smaller type, since the PDF is one portrait document. The explanation of other changes in equity is a note. The Excel workbook gains a Perubahan Ekuitas sheet, in landscape when it has more than five columns, whose subtotals are formulas over the lines of their block and whose totals sum each row. Structured data carries one row per line and component with statement `Changes in Equity` and the new last column `component`.
 - Workspace PSAK 118: the PSAK 118 Changes in Equity report is linked in the Reports card and the sidebar, after the statement of financial position.
+
+### Fixed
+
 - Statement of cash flows: a voucher of equity accounts only, such as a transfer of a revaluation surplus to retained earnings or an appropriation to a reserve, is a transfer between components of equity. It is left out of the cash flows as before, but no longer listed as a non-cash transaction in Mapping Control, the package and its PDF note.
 - PDF of the statement of changes in equity with more than five columns: the column headings are smaller, so long words no longer run into the next column, and amounts keep a space between columns.
 
