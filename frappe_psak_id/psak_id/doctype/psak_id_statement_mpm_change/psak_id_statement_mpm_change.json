@@ -1,0 +1,88 @@
+{
+ "actions": [],
+ "allow_bulk_edit": 1,
+ "allow_rename": 1,
+ "creation": "2026-12-16 13:37:24.158682",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "mpm",
+  "change_type",
+  "effective_date",
+  "label_id",
+  "label_en",
+  "reason",
+  "explanation"
+ ],
+ "fields": [
+  {
+   "fieldname": "mpm",
+   "fieldtype": "Data",
+   "label": "Measure",
+   "read_only": 1
+  },
+  {
+   "columns": 1,
+   "fieldname": "change_type",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Change",
+   "read_only": 1
+  },
+  {
+   "columns": 1,
+   "fieldname": "effective_date",
+   "fieldtype": "Date",
+   "in_list_view": 1,
+   "label": "From",
+   "read_only": 1
+  },
+  {
+   "columns": 2,
+   "fieldname": "label_id",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Label (Indonesian)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "label_en",
+   "fieldtype": "Data",
+   "label": "Label (English)",
+   "read_only": 1
+  },
+  {
+   "columns": 3,
+   "fieldname": "reason",
+   "fieldtype": "Small Text",
+   "in_list_view": 1,
+   "label": "Reason",
+   "read_only": 1
+  },
+  {
+   "columns": 3,
+   "fieldname": "explanation",
+   "fieldtype": "Small Text",
+   "in_list_view": 1,
+   "label": "What Changed and Its Effects",
+   "read_only": 1
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "istable": 1,
+ "link_display_mode": "Search",
+ "links": [],
+ "modified": "2026-12-16 13:37:24.158682",
+ "modified_by": "Administrator",
+ "module": "PSAK ID",
+ "name": "PSAK ID Statement MPM Change",
+ "owner": "Administrator",
+ "permissions": [],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": []
+}

@@ -19,11 +19,10 @@ from frappe.utils import add_years, flt, formatdate, getdate, now
 
 from frappe_psak_id.psak_id.mapping import final_until
 from frappe_psak_id.psak_id.mpm import (
-	EXCLUDE,
 	SOURCE_FIELDS,
 	STANDARD_SUBTOTALS,
 	SubtotalLines,
-	specified_subtotal,
+	definition_error,
 )
 from frappe_psak_id.psak_id.statement import check_read_access
 
@@ -71,6 +70,17 @@ class PSAKIDManagementPerformanceMeasure(Document):
 		# Frappe sets the workflow state on cancel only through a workflow action, and Revise is not one
 		self.workflow_state = CANCELLED
 
+	def on_trash(self):
+		# Statements name their measure in a Data field, so Frappe does not check for them: with a link
+		# it would refuse to revise a measure that a final statement presents
+		for doctype in ("PSAK ID Statement MPM Line", "PSAK ID Statement MPM Change"):
+			statement = frappe.db.get_value(doctype, {"mpm": self.name}, "parent")
+			if statement:
+				frappe.throw(
+					_("{0} is presented in {1} and cannot be deleted.").format(self.name, statement),
+					frappe.LinkExistsError,
+				)
+
 	def _validate_packages(self):
 		if not (self.show_in_monthly or self.show_in_quarterly or self.show_in_annual):
 			frappe.throw(_("Choose at least one kind of statement that presents this measure."))
@@ -115,8 +125,6 @@ class PSAKIDManagementPerformanceMeasure(Document):
 					"profit or loss, or profit or loss. {0} is not one of them."
 				).format(self.base_subtotal)
 			)
-		if frappe.db.get_value("PSAK ID Report Line", self.base_subtotal, "disabled"):
-			frappe.throw(_("{0} is disabled, so statements do not present it.").format(self.base_subtotal))
 
 	def _validate_source(self, row):
 		source_field = SOURCE_FIELDS[row.source_type]
@@ -169,41 +177,9 @@ class PSAKIDManagementPerformanceMeasure(Document):
 			)
 
 	def _validate_definition(self):
-		subtotals = SubtotalLines(self.company)
-		base_lines = subtotals.of(self.base_subtotal)
-		for row in self.adjustments:
-			if row.source_type != "Report Line":
-				continue
-			line = subtotals.lines.get(row.report_line)
-			if not line or line.line_type != "Line" or line.disabled:
-				frappe.throw(
-					_(
-						"Row {0}: {1} must be an enabled line of the statement of profit or loss, not a "
-						"subtotal."
-					).format(row.idx, row.report_line)
-				)
-			in_base = row.report_line in base_lines
-			if row.direction == EXCLUDE and not in_base:
-				frappe.throw(
-					_("Row {0}: {1} is not part of {2}, so it cannot be excluded from it.").format(
-						row.idx, row.report_line, self.base_subtotal
-					)
-				)
-			if row.direction != EXCLUDE and in_base:
-				frappe.throw(
-					_("Row {0}: {1} is already part of {2}. Including it would count it twice.").format(
-						row.idx, row.report_line, self.base_subtotal
-					)
-				)
-		specified = specified_subtotal(self.base_subtotal, self.adjustments, subtotals)
-		if specified:
-			frappe.throw(
-				_(
-					"This definition results in {0}, a subtotal PSAK 118 specifies. Such a subtotal is not a "
-					"management-defined performance measure and needs no reconciliation."
-				).format(frappe.bold(specified)),
-				title=_("Not a management-defined performance measure"),
-			)
+		error = definition_error(self, SubtotalLines(self.company))
+		if error:
+			frappe.throw(error, title=_("The definition cannot be used"))
 
 	def _set_change_note_required(self):
 		"""A revision always explains the change; a new measure does after the first PSAK 118 year, when
