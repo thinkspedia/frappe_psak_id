@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PSAK ID VERSION\n"
 "Report-Msgid-Bugs-To: helpdesk@thinkspedia.com\n"
-"POT-Creation-Date: 2026-12-16 11:29+0000\n"
+"POT-Creation-Date: 2026-12-16 11:59+0000\n"
 "PO-Revision-Date: 2026-11-23 12:08+0000\n"
 "Last-Translator: helpdesk@thinkspedia.com\n"
 "Language: id\n"
@@ -36,7 +36,7 @@ msgstr "<span class=\"h4\"><b>PSAK 118</b></span>"
 msgid "A conditional mapping splits an account of this line by cost center or project. Open the General Ledger for one account."
 msgstr "Pemetaan bersyarat membagi akun di baris ini menurut pusat biaya atau proyek. Buka Buku Besar per akun."
 
-#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:146
+#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:147
 msgid "A final statement is not cancelled. Use Reopen: it keeps this version and creates a new one to correct."
 msgstr "Laporan Final tidak dibatalkan. Gunakan Buka Kembali: versi ini tetap disimpan dan dibuat versi baru untuk dikoreksi."
 
@@ -60,7 +60,7 @@ msgstr "Ukuran kinerja hanya disetujui CFO, setelah diajukan untuk persetujuan."
 msgid "A profit or loss line for income and expense accounts; a financial position line of the same category for asset, liability and equity accounts."
 msgstr "Pos laba rugi untuk akun pendapatan dan beban; pos posisi keuangan dengan kategori yang sama untuk akun aset, liabilitas, dan ekuitas."
 
-#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:134
+#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:135
 msgid "A statement becomes final only when the CFO approves it."
 msgstr "Laporan menjadi Final hanya setelah disetujui CFO."
 
@@ -73,7 +73,7 @@ msgstr "Subtotal tidak boleh merujuk dirinya sendiri."
 msgid "A {0} line belongs to one of these categories: {1}."
 msgstr "Pos {0} termasuk salah satu kategori berikut: {1}."
 
-#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:676
+#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:690
 #, python-brace-format
 msgid "A {0} statement covers {1} whole months: from the first day of a month to the last day of its last month. Starting {2}, it ends {3}."
 msgstr "Laporan {0} mencakup {1} bulan penuh: dari tanggal pertama suatu bulan sampai tanggal terakhir bulan terakhirnya. Mulai {2}, laporan berakhir {3}."
@@ -193,7 +193,7 @@ msgstr "Tanggal Penerapan"
 
 #. Option for the 'Applies To' (Select) field in DocType 'PSAK ID Compliance
 #. Obligation'
-#: frappe_psak_id/psak_id/doctype/psak_id_compliance_obligation/psak_id_compliance_obligation.json:91
+#: frappe_psak_id/psak_id/doctype/psak_id_compliance_obligation/psak_id_compliance_obligation.json:92
 msgid "All"
 msgstr "Semua"
 
@@ -298,7 +298,7 @@ msgstr "Akun pendapatan atau beban milik perusahaan (bukan grup)."
 #. Obligation'
 #. Option for the 'Periodicity' (Select) field in DocType 'PSAK ID Financial
 #. Statement'
-#: frappe_psak_id/psak_id/doctype/psak_id_compliance_obligation/psak_id_compliance_obligation.json:114
+#: frappe_psak_id/psak_id/doctype/psak_id_compliance_obligation/psak_id_compliance_obligation.json:115
 #: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.json:94
 msgid "Annual"
 msgstr "Tahunan"
@@ -307,7 +307,7 @@ msgstr "Tahunan"
 #. Obligation'
 #. Label of the root_type (Select) field in DocType 'PSAK ID Mapping Template
 #. Row'
-#: frappe_psak_id/psak_id/doctype/psak_id_compliance_obligation/psak_id_compliance_obligation.json:90
+#: frappe_psak_id/psak_id/doctype/psak_id_compliance_obligation/psak_id_compliance_obligation.json:91
 #: frappe_psak_id/psak_id/doctype/psak_id_mapping_template_row/psak_id_mapping_template_row.json:27
 msgid "Applies To"
 msgstr "Berlaku Untuk"
@@ -387,6 +387,11 @@ msgstr "Seperti tercetak di rekonsiliasi, misalnya Penyusutan."
 msgid "Asset"
 msgstr "Aset"
 
+#: frappe_psak_id/psak_id/doctype/psak_id_compliance_deadline/psak_id_compliance_deadline.js:110
+#, python-brace-format
+msgid "At most {0} months after the original due date."
+msgstr "Paling lama {0} bulan setelah tenggat semula."
+
 #: frappe_psak_id/psak_id/report/psak_id_mapping_control/psak_id_mapping_control.py:114
 #, python-brace-format
 msgid "At {0}"
@@ -418,15 +423,21 @@ msgstr "Diaudit"
 
 #. Option for the 'Applies To' (Select) field in DocType 'PSAK ID Compliance
 #. Obligation'
-#: frappe_psak_id/psak_id/doctype/psak_id_compliance_obligation/psak_id_compliance_obligation.json:91
+#: frappe_psak_id/psak_id/doctype/psak_id_compliance_obligation/psak_id_compliance_obligation.json:92
 msgid "Audited Company"
 msgstr "Perusahaan yang Diaudit"
+
+#. Label of the authorised_on (Date) field in DocType 'PSAK ID Compliance
+#. Deadline'
+#: frappe_psak_id/psak_id/doctype/psak_id_compliance_deadline/psak_id_compliance_deadline.json:161
+msgid "Authorised On"
+msgstr "Diotorisasi Tanggal"
 
 #. Label of the authority (Data) field in DocType 'PSAK ID Compliance Deadline'
 #. Label of the authority (Select) field in DocType 'PSAK ID Compliance
 #. Obligation'
-#: frappe_psak_id/psak_id/doctype/psak_id_compliance_deadline/psak_id_compliance_deadline.json:48
-#: frappe_psak_id/psak_id/doctype/psak_id_compliance_obligation/psak_id_compliance_obligation.json:79
+#: frappe_psak_id/psak_id/doctype/psak_id_compliance_deadline/psak_id_compliance_deadline.json:61
+#: frappe_psak_id/psak_id/doctype/psak_id_compliance_obligation/psak_id_compliance_obligation.json:80
 msgid "Authority"
 msgstr "Otoritas"
 
@@ -460,12 +471,6 @@ msgstr "Baris neraca: pos untuk penurunan akun, bila disajikan terpisah."
 #: frappe_psak_id/psak_id/doctype/psak_id_statement_mpm_line/psak_id_statement_mpm_line.json:36
 msgid "Base Subtotal"
 msgstr "Subtotal Acuan"
-
-#. Label of the statutory_date (Date) field in DocType 'PSAK ID Compliance
-#. Deadline'
-#: frappe_psak_id/psak_id/doctype/psak_id_compliance_deadline/psak_id_compliance_deadline.json:116
-msgid "Before Holidays"
-msgstr "Sebelum Hari Libur"
 
 #: frappe_psak_id/psak_id/report/psak_id_mapping_control/psak_id_mapping_control.py:250
 msgid "Blocking"
@@ -508,7 +513,7 @@ msgstr "Kalender Mulai Tanggal"
 
 #. Description of the 'Extra Days' (Int) field in DocType 'PSAK ID Compliance
 #. Obligation'
-#: frappe_psak_id/psak_id/doctype/psak_id_compliance_obligation/psak_id_compliance_obligation.json:143
+#: frappe_psak_id/psak_id/doctype/psak_id_compliance_obligation/psak_id_compliance_obligation.json:144
 msgid "Calendar days added after that, for example 30 days after the deed date."
 msgstr "Hari kalender yang ditambahkan setelahnya, misalnya 30 hari setelah tanggal akta."
 
@@ -662,7 +667,7 @@ msgstr "Pilih Excel atau CSV."
 
 #. Description of the 'When Due on a Holiday' (Select) field in DocType 'PSAK
 #. ID Compliance Obligation'
-#: frappe_psak_id/psak_id/doctype/psak_id_compliance_obligation/psak_id_compliance_obligation.json:155
+#: frappe_psak_id/psak_id/doctype/psak_id_compliance_obligation/psak_id_compliance_obligation.json:156
 msgid "Choose Next Working Day only when the regulation says so."
 msgstr "Pilih Hari Kerja Berikutnya hanya bila peraturannya menyebutkan demikian."
 
@@ -734,14 +739,18 @@ msgstr "Pilih apakah pos {0} ini lancar atau tidak lancar."
 msgid "Classification"
 msgstr "Klasifikasi"
 
-#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:774
+#: frappe_psak_id/psak_id/doctype/psak_id_compliance_deadline/psak_id_compliance_deadline.js:162
+msgid "Close"
+msgstr "Tutup"
+
+#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:788
 #, python-brace-format
 msgid "Close {0} to {1} in ERPNext before approving: a closed Accounting Period covering it, or a Period Closing Voucher for an annual statement. Then no entry can change the approved amounts."
 msgstr "Tutup periode {0} s.d. {1} di ERPNext sebelum menyetujui: Accounting Period tertutup yang mencakupnya, atau Period Closing Voucher untuk laporan tahunan. Dengan begitu tidak ada jurnal yang bisa mengubah angka yang disetujui."
 
 #. Label of the closed_automatically (Check) field in DocType 'PSAK ID
 #. Compliance Deadline'
-#: frappe_psak_id/psak_id/doctype/psak_id_compliance_deadline/psak_id_compliance_deadline.json:81
+#: frappe_psak_id/psak_id/doctype/psak_id_compliance_deadline/psak_id_compliance_deadline.json:94
 msgid "Closed by the System"
 msgstr "Ditutup oleh Sistem"
 
@@ -769,7 +778,7 @@ msgstr "Ekuitas akhir laporan perubahan ekuitas dikurangi jumlah ekuitas di lapo
 
 #. Label of the obligation_code (Data) field in DocType 'PSAK ID Compliance
 #. Obligation'
-#: frappe_psak_id/psak_id/doctype/psak_id_compliance_obligation/psak_id_compliance_obligation.json:41
+#: frappe_psak_id/psak_id/doctype/psak_id_compliance_obligation/psak_id_compliance_obligation.json:42
 msgid "Code"
 msgstr "Kode"
 
@@ -781,7 +790,7 @@ msgstr "Kode"
 #. Measure'
 #: frappe_psak_id/psak_id/doctype/psak_id_account_mapping/psak_id_account_mapping.json:46
 #: frappe_psak_id/psak_id/doctype/psak_id_company_policy/psak_id_company_policy.json:54
-#: frappe_psak_id/psak_id/doctype/psak_id_compliance_deadline/psak_id_compliance_deadline.json:30
+#: frappe_psak_id/psak_id/doctype/psak_id_compliance_deadline/psak_id_compliance_deadline.json:43
 #: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.json:84
 #: frappe_psak_id/psak_id/doctype/psak_id_management_performance_measure/psak_id_management_performance_measure.json:54
 #: frappe_psak_id/psak_id/doctype/psak_id_mapping_template/psak_id_mapping_template.js:48
@@ -849,7 +858,7 @@ msgstr "Bandingkan dengan Periode yang Sama Tahun Lalu"
 
 #. Description of the 'Applies To' (Select) field in DocType 'PSAK ID
 #. Compliance Obligation'
-#: frappe_psak_id/psak_id/doctype/psak_id_compliance_obligation/psak_id_compliance_obligation.json:85
+#: frappe_psak_id/psak_id/doctype/psak_id_compliance_obligation/psak_id_compliance_obligation.json:86
 msgid "Compared with the Compliance Calendar section of the Company Policy."
 msgstr "Dicocokkan dengan bagian Kalender Kepatuhan di Kebijakan Perusahaan."
 
@@ -961,15 +970,33 @@ msgstr "Tanggal"
 
 #. Description of the 'Deed Date' (Date) field in DocType 'PSAK ID Compliance
 #. Deadline'
-#: frappe_psak_id/psak_id/doctype/psak_id_compliance_deadline/psak_id_compliance_deadline.json:121
+#: frappe_psak_id/psak_id/doctype/psak_id_compliance_deadline/psak_id_compliance_deadline.json:134
 msgid "Date of the notarial deed that records the approval of the shareholders."
 msgstr "Tanggal akta notaris yang memuat persetujuan RUPS."
 
+#: frappe_psak_id/psak_id/doctype/psak_id_compliance_deadline/psak_id_compliance_deadline.js:146
+msgid "Date of the notarial deed that records the approval of the shareholders. The due date is counted from this day."
+msgstr "Tanggal akta notaris yang memuat persetujuan RUPS. Tenggat dihitung dari tanggal ini."
+
+#. Description of the 'Notice Filed On' (Date) field in DocType 'PSAK ID
+#. Compliance Deadline'
+#: frappe_psak_id/psak_id/doctype/psak_id_compliance_deadline/psak_id_compliance_deadline.json:177
+msgid "Day the authority was notified of the extension."
+msgstr "Tanggal pemberitahuan perpanjangan ke otoritas."
+
+#: frappe_psak_id/psak_id/doctype/psak_id_compliance_deadline/psak_id_compliance_deadline.js:118
+msgid "Day the authority was notified, no later than the original due date. This records the notice; it does not send one."
+msgstr "Tanggal pemberitahuan ke otoritas, paling lambat pada tenggat semula. Ini hanya mencatat pemberitahuan, tidak mengirimkannya."
+
 #. Description of the 'Last Checked On' (Date) field in DocType 'PSAK ID
 #. Compliance Obligation'
-#: frappe_psak_id/psak_id/doctype/psak_id_compliance_obligation/psak_id_compliance_obligation.json:203
+#: frappe_psak_id/psak_id/doctype/psak_id_compliance_obligation/psak_id_compliance_obligation.json:204
 msgid "Day the due date was last checked against the text of the regulation. Empty means it was never checked."
 msgstr "Tanggal tenggat terakhir dicocokkan dengan naskah peraturan. Kosong berarti belum pernah dicocokkan."
+
+#: frappe_psak_id/psak_id/doctype/psak_id_compliance_deadline/psak_id_compliance_deadline.py:55
+msgid "Deadlines are kept by the compliance calendar. Use the buttons on the deadline."
+msgstr "Tenggat dikelola oleh kalender kepatuhan. Gunakan tombol pada tenggat tersebut."
 
 #. Description of the 'Compliance Calendar' (Section Break) field in DocType
 #. 'PSAK ID Company Policy'
@@ -980,14 +1007,16 @@ msgstr "Menentukan kewajiban pelaporan yang dimiliki perusahaan."
 #. Label of the deed_date (Date) field in DocType 'PSAK ID Compliance Deadline'
 #. Option for the 'Due Date Counts From' (Select) field in DocType 'PSAK ID
 #. Compliance Obligation'
-#: frappe_psak_id/psak_id/doctype/psak_id_compliance_deadline/psak_id_compliance_deadline.json:124
-#: frappe_psak_id/psak_id/doctype/psak_id_compliance_obligation/psak_id_compliance_obligation.json:123
+#: frappe_psak_id/psak_id/doctype/psak_id_compliance_deadline/psak_id_compliance_deadline.js:142
+#: frappe_psak_id/psak_id/doctype/psak_id_compliance_deadline/psak_id_compliance_deadline.json:137
+#: frappe_psak_id/psak_id/doctype/psak_id_compliance_deadline/psak_id_compliance_deadline.py:119
+#: frappe_psak_id/psak_id/doctype/psak_id_compliance_obligation/psak_id_compliance_obligation.json:124
 msgid "Deed Date"
 msgstr "Tanggal Akta"
 
 #. Description of the 'Due Date Counts From' (Select) field in DocType 'PSAK ID
 #. Compliance Obligation'
-#: frappe_psak_id/psak_id/doctype/psak_id_compliance_obligation/psak_id_compliance_obligation.json:119
+#: frappe_psak_id/psak_id/doctype/psak_id_compliance_obligation/psak_id_compliance_obligation.json:120
 msgid "Deed Date is the date of the notarial deed that records the approval of the shareholders."
 msgstr "Tanggal Akta adalah tanggal akta notaris yang memuat persetujuan RUPS."
 
@@ -1072,28 +1101,28 @@ msgstr "Draf"
 #. Compliance Deadline'
 #. Label of the due_date (Date) field in DocType 'PSAK ID Compliance Deadline'
 #. Compliance Obligation'
-#: frappe_psak_id/psak_id/doctype/psak_id_compliance_deadline/psak_id_compliance_deadline.json:87
-#: frappe_psak_id/psak_id/doctype/psak_id_compliance_obligation/psak_id_compliance_obligation.json:106
+#: frappe_psak_id/psak_id/doctype/psak_id_compliance_deadline/psak_id_compliance_deadline.json:100
+#: frappe_psak_id/psak_id/doctype/psak_id_compliance_obligation/psak_id_compliance_obligation.json:107
 msgid "Due Date"
 msgstr "Tenggat"
 
 #. Label of the due_basis (Select) field in DocType 'PSAK ID Compliance
 #. Obligation'
-#: frappe_psak_id/psak_id/doctype/psak_id_compliance_obligation/psak_id_compliance_obligation.json:122
+#: frappe_psak_id/psak_id/doctype/psak_id_compliance_obligation/psak_id_compliance_obligation.json:123
 msgid "Due Date Counts From"
 msgstr "Tenggat Dihitung Dari"
 
 #. Label of the early_authorisation (Check) field in DocType 'PSAK ID
 #. Compliance Obligation'
-#: frappe_psak_id/psak_id/doctype/psak_id_compliance_obligation/psak_id_compliance_obligation.json:168
+#: frappe_psak_id/psak_id/doctype/psak_id_compliance_obligation/psak_id_compliance_obligation.json:169
 msgid "Due Two Working Days After Authorisation"
 msgstr "Tenggat Dua Hari Kerja Setelah Otorisasi"
 
-#. Description of the 'Before Holidays' (Date) field in DocType 'PSAK ID
+#. Description of the 'Statutory Date' (Date) field in DocType 'PSAK ID
 #. Compliance Deadline'
-#: frappe_psak_id/psak_id/doctype/psak_id_compliance_deadline/psak_id_compliance_deadline.json:113
-msgid "Due date before it moves for a weekend or a holiday."
-msgstr "Tenggat sebelum digeser karena akhir pekan atau hari libur."
+#: frappe_psak_id/psak_id/doctype/psak_id_compliance_deadline/psak_id_compliance_deadline.json:126
+msgid "Due date before it moves for a weekend, a holiday, an early authorisation or an extension."
+msgstr "Tenggat sebelum bergeser karena akhir pekan, hari libur, otorisasi lebih awal, atau perpanjangan."
 
 #. Description of the 'Calendar Starts On' (Date) field in DocType 'PSAK ID
 #. Company Policy'
@@ -1141,7 +1170,7 @@ msgstr "Imbalan Kerja"
 
 #. Label of the enabled (Check) field in DocType 'PSAK ID Compliance
 #. Obligation'
-#: frappe_psak_id/psak_id/doctype/psak_id_compliance_obligation/psak_id_compliance_obligation.json:71
+#: frappe_psak_id/psak_id/doctype/psak_id_compliance_obligation/psak_id_compliance_obligation.json:72
 msgid "Enabled"
 msgstr "Aktif"
 
@@ -1152,7 +1181,7 @@ msgstr "Aktif"
 msgid "English"
 msgstr "Inggris"
 
-#: frappe_psak_id/psak_id/doctype/psak_id_compliance_obligation/psak_id_compliance_obligation.py:56
+#: frappe_psak_id/psak_id/doctype/psak_id_compliance_obligation/psak_id_compliance_obligation.py:57
 msgid "Enter how many days after the deed date the report is due."
 msgstr "Isi berapa hari setelah tanggal akta laporan ini jatuh tempo."
 
@@ -1160,9 +1189,22 @@ msgstr "Isi berapa hari setelah tanggal akta laporan ini jatuh tempo."
 msgid "Enter the first day PSAK 118 applies to this company."
 msgstr "Isi hari pertama PSAK 118 berlaku untuk perusahaan ini."
 
-#: frappe_psak_id/psak_id/doctype/psak_id_compliance_obligation/psak_id_compliance_obligation.py:58
+#: frappe_psak_id/psak_id/doctype/psak_id_compliance_deadline/psak_id_compliance_deadline.py:67
+msgid "Enter the receipt number or attach the evidence."
+msgstr "Isi nomor bukti penerimaan atau lampirkan buktinya."
+
+#: frappe_psak_id/psak_id/doctype/psak_id_compliance_deadline/psak_id_compliance_deadline.js:83
+msgid "Enter the receipt number, attach the evidence, or both."
+msgstr "Isi nomor bukti penerimaan, lampirkan bukti, atau keduanya."
+
+#: frappe_psak_id/psak_id/doctype/psak_id_compliance_obligation/psak_id_compliance_obligation.py:59
 msgid "Enter when the report is due before you enable this obligation."
 msgstr "Isi tenggat laporan ini sebelum mengaktifkan kewajibannya."
+
+#: frappe_psak_id/psak_id/doctype/psak_id_compliance_deadline/psak_id_compliance_deadline.py:177
+#, python-brace-format
+msgid "Enter {0}."
+msgstr "Isi {0}."
 
 #. Option for the 'Applies To' (Select) field in DocType 'PSAK ID Mapping
 #. Template Row'
@@ -1206,7 +1248,7 @@ msgstr "Ekuitas di Laporan Posisi Keuangan"
 
 #. Label of the is_estimated (Check) field in DocType 'PSAK ID Compliance
 #. Deadline'
-#: frappe_psak_id/psak_id/doctype/psak_id_compliance_deadline/psak_id_compliance_deadline.json:105
+#: frappe_psak_id/psak_id/doctype/psak_id_compliance_deadline/psak_id_compliance_deadline.json:118
 #: frappe_psak_id/psak_id/doctype/psak_id_compliance_deadline/psak_id_compliance_deadline_list.js:10
 msgid "Estimated"
 msgstr "Perkiraan"
@@ -1216,6 +1258,13 @@ msgstr "Perkiraan"
 #: frappe_psak_id/psak_id/doctype/psak_id_mpm_adjustment/psak_id_mpm_adjustment.json:87
 msgid "Every expense mapped with this nature."
 msgstr "Semua beban yang dipetakan dengan sifat ini."
+
+#. Label of the evidence (Attach) field in DocType 'PSAK ID Compliance
+#. Deadline'
+#: frappe_psak_id/psak_id/doctype/psak_id_compliance_deadline/psak_id_compliance_deadline.js:87
+#: frappe_psak_id/psak_id/doctype/psak_id_compliance_deadline/psak_id_compliance_deadline.json:219
+msgid "Evidence"
+msgstr "Bukti"
 
 #: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.js:64
 msgid "Excel"
@@ -1279,9 +1328,28 @@ msgstr "Beban per Sifat"
 msgid "Explanation"
 msgstr "Penjelasan"
 
+#: frappe_psak_id/psak_id/doctype/psak_id_compliance_deadline/psak_id_compliance_deadline.js:32
+#: frappe_psak_id/psak_id/doctype/psak_id_compliance_deadline/psak_id_compliance_deadline.js:102
+#: frappe_psak_id/psak_id/doctype/psak_id_compliance_deadline/psak_id_compliance_deadline.js:130
+msgid "Extend"
+msgstr "Perpanjang"
+
+#. Label of the extended_to (Date) field in DocType 'PSAK ID Compliance
+#. Deadline'
+#: frappe_psak_id/psak_id/doctype/psak_id_compliance_deadline/psak_id_compliance_deadline.js:106
+#: frappe_psak_id/psak_id/doctype/psak_id_compliance_deadline/psak_id_compliance_deadline.json:173
+msgid "Extended To"
+msgstr "Diperpanjang Sampai"
+
+#. Label of the section_break_extension (Section Break) field in DocType 'PSAK
+#. ID Compliance Deadline'
+#: frappe_psak_id/psak_id/doctype/psak_id_compliance_deadline/psak_id_compliance_deadline.json:168
+msgid "Extension"
+msgstr "Perpanjangan"
+
 #. Label of the days_after (Int) field in DocType 'PSAK ID Compliance
 #. Obligation'
-#: frappe_psak_id/psak_id/doctype/psak_id_compliance_obligation/psak_id_compliance_obligation.json:146
+#: frappe_psak_id/psak_id/doctype/psak_id_compliance_obligation/psak_id_compliance_obligation.json:147
 msgid "Extra Days"
 msgstr "Tambahan Hari"
 
@@ -1341,6 +1409,12 @@ msgstr "Buku Keuangan"
 msgid "Financial Position"
 msgstr "Posisi Keuangan"
 
+#. Label of the financial_statement (Link) field in DocType 'PSAK ID Compliance
+#. Deadline'
+#: frappe_psak_id/psak_id/doctype/psak_id_compliance_deadline/psak_id_compliance_deadline.json:145
+msgid "Financial Statement"
+msgstr "Laporan Keuangan"
+
 #. Label of a Sidebar Item
 #. Label of a Link in the PSAK 118 Workspace
 #: frappe_psak_id/psak_id/sidebar/psak_118/psak_118.json:56
@@ -1367,7 +1441,7 @@ msgstr "Tahun Pertama PSAK 118"
 
 #. Option for the 'Frequency' (Select) field in DocType 'PSAK ID Compliance
 #. Obligation'
-#: frappe_psak_id/psak_id/doctype/psak_id_compliance_obligation/psak_id_compliance_obligation.json:114
+#: frappe_psak_id/psak_id/doctype/psak_id_compliance_obligation/psak_id_compliance_obligation.json:115
 msgid "First and Third Quarter"
 msgstr "Kuartal I dan III"
 
@@ -1401,7 +1475,7 @@ msgstr "Misalnya Adjusted EBITDA."
 
 #. Description of the 'Title (English)' (Data) field in DocType 'PSAK ID
 #. Compliance Obligation'
-#: frappe_psak_id/psak_id/doctype/psak_id_compliance_obligation/psak_id_compliance_obligation.json:54
+#: frappe_psak_id/psak_id/doctype/psak_id_compliance_obligation/psak_id_compliance_obligation.json:55
 msgid "For example Annual Corporate Income Tax Return."
 msgstr "Misalnya Annual Corporate Income Tax Return."
 
@@ -1413,7 +1487,7 @@ msgstr "Misalnya EBITDA Disesuaikan."
 
 #. Description of the 'Title (Indonesian)' (Data) field in DocType 'PSAK ID
 #. Compliance Obligation'
-#: frappe_psak_id/psak_id/doctype/psak_id_compliance_obligation/psak_id_compliance_obligation.json:47
+#: frappe_psak_id/psak_id/doctype/psak_id_compliance_obligation/psak_id_compliance_obligation.json:48
 msgid "For example SPT Tahunan PPh Badan."
 msgstr "Misalnya SPT Tahunan PPh Badan."
 
@@ -1423,9 +1497,13 @@ msgstr "Misalnya SPT Tahunan PPh Badan."
 msgid "For example for a transaction taxed abroad or under a tax facility."
 msgstr "Misalnya untuk transaksi yang dikenai pajak di luar negeri atau memakai fasilitas pajak."
 
+#: frappe_psak_id/psak_id/doctype/psak_id_compliance_deadline/psak_id_compliance_deadline.js:89
+msgid "For example the electronic receipt. Upload it as a private file."
+msgstr "Misalnya bukti penerimaan elektronik. Unggah sebagai file privat."
+
 #. Description of the 'Due Two Working Days After Authorisation' (Check) field
 #. in DocType 'PSAK ID Compliance Obligation'
-#: frappe_psak_id/psak_id/doctype/psak_id_compliance_obligation/psak_id_compliance_obligation.json:165
+#: frappe_psak_id/psak_id/doctype/psak_id_compliance_obligation/psak_id_compliance_obligation.json:166
 msgid "For reports that must be submitted within two working days once management authorises the statements, when that is earlier than the due date."
 msgstr "Untuk laporan yang wajib disampaikan dalam dua hari kerja setelah manajemen mengotorisasi laporan keuangan, bila lebih awal dari tenggat."
 
@@ -1443,7 +1521,7 @@ msgstr "Selisih Kurs di Operasi"
 
 #. Label of the frequency (Select) field in DocType 'PSAK ID Compliance
 #. Obligation'
-#: frappe_psak_id/psak_id/doctype/psak_id_compliance_obligation/psak_id_compliance_obligation.json:113
+#: frappe_psak_id/psak_id/doctype/psak_id_compliance_obligation/psak_id_compliance_obligation.json:114
 msgid "Frequency"
 msgstr "Frekuensi"
 
@@ -1487,11 +1565,11 @@ msgstr "Pos Fungsi"
 
 #. Option for the 'Authority' (Select) field in DocType 'PSAK ID Compliance
 #. Obligation'
-#: frappe_psak_id/psak_id/doctype/psak_id_compliance_obligation/psak_id_compliance_obligation.json:80
+#: frappe_psak_id/psak_id/doctype/psak_id_compliance_obligation/psak_id_compliance_obligation.json:81
 msgid "General Meeting of Shareholders"
 msgstr "RUPS"
 
-#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:943
+#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:957
 msgid "Give the reason for reopening the statement."
 msgstr "Isi alasan membuka kembali laporan."
 
@@ -1504,20 +1582,24 @@ msgstr "Isi alasan merevisi ukuran kinerja."
 msgid "Give the reason for sending the measure back."
 msgstr "Isi alasan mengembalikan ukuran kinerja."
 
-#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:744
-#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:926
+#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:758
+#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:940
 msgid "Give the reason for sending the statement back."
 msgstr "Isi alasan mengembalikan laporan."
 
+#: frappe_psak_id/psak_id/doctype/psak_id_compliance_deadline/psak_id_compliance_deadline.py:189
+msgid "Give the reason."
+msgstr "Isi alasannya."
+
 #. Option for the 'Frequency' (Select) field in DocType 'PSAK ID Compliance
 #. Obligation'
-#: frappe_psak_id/psak_id/doctype/psak_id_compliance_obligation/psak_id_compliance_obligation.json:114
+#: frappe_psak_id/psak_id/doctype/psak_id_compliance_obligation/psak_id_compliance_obligation.json:115
 msgid "Half-Yearly"
 msgstr "Tengah Tahunan"
 
 #. Description of the 'Frequency' (Select) field in DocType 'PSAK ID Compliance
 #. Obligation'
-#: frappe_psak_id/psak_id/doctype/psak_id_compliance_obligation/psak_id_compliance_obligation.json:110
+#: frappe_psak_id/psak_id/doctype/psak_id_compliance_obligation/psak_id_compliance_obligation.json:111
 msgid "Half-Yearly covers the first six months of the fiscal year only; the full year is an annual obligation."
 msgstr "Tengah Tahunan hanya mencakup enam bulan pertama tahun buku; satu tahun penuh adalah kewajiban tahunan."
 
@@ -1560,15 +1642,21 @@ msgstr "Beranda"
 msgid "How It Is Calculated"
 msgstr "Cara Menghitung"
 
+#. Description of the 'Longest Extension (Months)' (Int) field in DocType 'PSAK
+#. ID Compliance Obligation'
+#: frappe_psak_id/psak_id/doctype/psak_id_compliance_obligation/psak_id_compliance_obligation.json:211
+msgid "How long the authority lets a company extend the due date when it is notified in time. Zero means no extension."
+msgstr "Lama perpanjangan yang diizinkan otoritas bila diberitahukan tepat waktu. Nol berarti tidak dapat diperpanjang."
+
 #. Description of the 'Reminder Days' (Int) field in DocType 'PSAK ID
 #. Compliance Obligation'
-#: frappe_psak_id/psak_id/doctype/psak_id_compliance_obligation/psak_id_compliance_obligation.json:172
+#: frappe_psak_id/psak_id/doctype/psak_id_compliance_obligation/psak_id_compliance_obligation.json:173
 msgid "How many days before the due date the first reminder is sent."
 msgstr "Berapa hari sebelum tenggat pengingat pertama dikirim."
 
 #. Option for the 'Authority' (Select) field in DocType 'PSAK ID Compliance
 #. Obligation'
-#: frappe_psak_id/psak_id/doctype/psak_id_compliance_obligation/psak_id_compliance_obligation.json:80
+#: frappe_psak_id/psak_id/doctype/psak_id_compliance_obligation/psak_id_compliance_obligation.json:81
 msgid "IDX"
 msgstr "BEI"
 
@@ -1757,21 +1845,21 @@ msgstr "Label"
 
 #. Label of the verified_on (Date) field in DocType 'PSAK ID Compliance
 #. Obligation'
-#: frappe_psak_id/psak_id/doctype/psak_id_compliance_obligation/psak_id_compliance_obligation.json:206
+#: frappe_psak_id/psak_id/doctype/psak_id_compliance_obligation/psak_id_compliance_obligation.json:207
 msgid "Last Checked On"
 msgstr "Terakhir Dicocokkan"
 
 #. Description of the 'Period End' (Date) field in DocType 'PSAK ID Compliance
 #. Deadline'
-#: frappe_psak_id/psak_id/doctype/psak_id_compliance_deadline/psak_id_compliance_deadline.json:52
+#: frappe_psak_id/psak_id/doctype/psak_id_compliance_deadline/psak_id_compliance_deadline.json:65
 msgid "Last day of the period the report covers."
 msgstr "Hari terakhir periode yang dicakup laporan."
 
 #. Description of the 'Due Date' (Date) field in DocType 'PSAK ID Compliance
 #. Deadline'
-#: frappe_psak_id/psak_id/doctype/psak_id_compliance_deadline/psak_id_compliance_deadline.json:90
-msgid "Last day to submit the report, after the holiday rule of the obligation."
-msgstr "Hari terakhir penyampaian laporan, setelah aturan hari libur kewajiban ini."
+#: frappe_psak_id/psak_id/doctype/psak_id_compliance_deadline/psak_id_compliance_deadline.json:103
+msgid "Last day to submit the report."
+msgstr "Hari terakhir penyampaian laporan."
 
 #. Label of a quick_list in the PSAK 118 Workspace
 #: frappe_psak_id/psak_id/workspace/psak_118/psak_118.json:191
@@ -1795,7 +1883,7 @@ msgstr "Tidak masuk arus kas investasi dan pendanaan, diungkapkan sebagai transa
 
 #. Label of the section_break_legal (Section Break) field in DocType 'PSAK ID
 #. Compliance Obligation'
-#: frappe_psak_id/psak_id/doctype/psak_id_compliance_obligation/psak_id_compliance_obligation.json:182
+#: frappe_psak_id/psak_id/doctype/psak_id_compliance_obligation/psak_id_compliance_obligation.json:183
 msgid "Legal Basis"
 msgstr "Dasar Hukum"
 
@@ -1828,7 +1916,7 @@ msgstr "Liabilitas"
 #. Option for the 'Applies To' (Select) field in DocType 'PSAK ID Compliance
 #. Obligation'
 #: frappe_psak_id/psak_id/doctype/psak_id_company_policy/psak_id_company_policy.json:250
-#: frappe_psak_id/psak_id/doctype/psak_id_compliance_obligation/psak_id_compliance_obligation.json:91
+#: frappe_psak_id/psak_id/doctype/psak_id_compliance_obligation/psak_id_compliance_obligation.json:92
 msgid "Limited Company"
 msgstr "PT"
 
@@ -1910,9 +1998,15 @@ msgstr "Pos dicetak berurutan dari nomor urut terkecil."
 
 #. Description of the 'Source' (Data) field in DocType 'PSAK ID Compliance
 #. Obligation'
-#: frappe_psak_id/psak_id/doctype/psak_id_compliance_obligation/psak_id_compliance_obligation.json:196
+#: frappe_psak_id/psak_id/doctype/psak_id_compliance_obligation/psak_id_compliance_obligation.json:197
 msgid "Link to the text of the regulation."
 msgstr "Tautan ke naskah peraturan."
+
+#. Label of the max_extension_months (Int) field in DocType 'PSAK ID Compliance
+#. Obligation'
+#: frappe_psak_id/psak_id/doctype/psak_id_compliance_obligation/psak_id_compliance_obligation.json:214
+msgid "Longest Extension (Months)"
+msgstr "Perpanjangan Terlama (Bulan)"
 
 #. Label of the section_main_business (Section Break) field in DocType 'PSAK ID
 #. Company Policy'
@@ -2036,7 +2130,7 @@ msgstr "Jutaan"
 
 #. Option for the 'Authority' (Select) field in DocType 'PSAK ID Compliance
 #. Obligation'
-#: frappe_psak_id/psak_id/doctype/psak_id_compliance_obligation/psak_id_compliance_obligation.json:80
+#: frappe_psak_id/psak_id/doctype/psak_id_compliance_obligation/psak_id_compliance_obligation.json:81
 msgid "Ministry of Law"
 msgstr "Kementerian Hukum"
 
@@ -2056,13 +2150,13 @@ msgstr "Bulanan"
 
 #. Label of the months_after (Int) field in DocType 'PSAK ID Compliance
 #. Obligation'
-#: frappe_psak_id/psak_id/doctype/psak_id_compliance_obligation/psak_id_compliance_obligation.json:139
+#: frappe_psak_id/psak_id/doctype/psak_id_compliance_obligation/psak_id_compliance_obligation.json:140
 msgid "Months After the Period End"
 msgstr "Bulan Setelah Akhir Periode"
 
 #. Label of the months_by_assurance (Check) field in DocType 'PSAK ID
 #. Compliance Obligation'
-#: frappe_psak_id/psak_id/doctype/psak_id_compliance_obligation/psak_id_compliance_obligation.json:132
+#: frappe_psak_id/psak_id/doctype/psak_id_compliance_obligation/psak_id_compliance_obligation.json:133
 msgid "Months Follow the Auditor's Work"
 msgstr "Jumlah Bulan Mengikuti Pekerjaan Akuntan Publik"
 
@@ -2089,7 +2183,7 @@ msgstr "Laporan Keuangan Baru"
 
 #. Option for the 'When Due on a Holiday' (Select) field in DocType 'PSAK ID
 #. Compliance Obligation'
-#: frappe_psak_id/psak_id/doctype/psak_id_compliance_obligation/psak_id_compliance_obligation.json:159
+#: frappe_psak_id/psak_id/doctype/psak_id_compliance_obligation/psak_id_compliance_obligation.json:160
 msgid "Next Working Day"
 msgstr "Hari Kerja Berikutnya"
 
@@ -2099,13 +2193,13 @@ msgstr "Hari Kerja Berikutnya"
 msgid "No Longer Used"
 msgstr "Tidak Dipakai Lagi"
 
-#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:548
+#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:562
 msgid "No PSAK 201 line"
 msgstr "Tanpa pos PSAK 201"
 
 #. Option for the 'When Due on a Holiday' (Select) field in DocType 'PSAK ID
 #. Compliance Obligation'
-#: frappe_psak_id/psak_id/doctype/psak_id_compliance_obligation/psak_id_compliance_obligation.json:159
+#: frappe_psak_id/psak_id/doctype/psak_id_compliance_obligation/psak_id_compliance_obligation.json:160
 msgid "No Shift"
 msgstr "Tidak Bergeser"
 
@@ -2158,7 +2252,9 @@ msgstr "Tidak Ada"
 
 #. Option for the 'Status' (Select) field in DocType 'PSAK ID Compliance
 #. Deadline'
-#: frappe_psak_id/psak_id/doctype/psak_id_compliance_deadline/psak_id_compliance_deadline.json:71
+#: frappe_psak_id/psak_id/doctype/psak_id_compliance_deadline/psak_id_compliance_deadline.js:34
+#: frappe_psak_id/psak_id/doctype/psak_id_compliance_deadline/psak_id_compliance_deadline.js:160
+#: frappe_psak_id/psak_id/doctype/psak_id_compliance_deadline/psak_id_compliance_deadline.json:84
 msgid "Not Applicable"
 msgstr "Tidak Berlaku"
 
@@ -2169,8 +2265,8 @@ msgstr "Tidak Berlaku"
 msgid "Not Used From"
 msgstr "Tidak Dipakai Sejak"
 
-#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:560
-#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:561
+#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:574
+#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:575
 msgid "Not mapped"
 msgstr "Belum dipetakan"
 
@@ -2202,6 +2298,14 @@ msgstr "Catatan"
 msgid "Notes"
 msgstr "Catatan"
 
+#. Label of the extension_filed_on (Date) field in DocType 'PSAK ID Compliance
+#. Deadline'
+#: frappe_psak_id/psak_id/doctype/psak_id_compliance_deadline/psak_id_compliance_deadline.js:114
+#: frappe_psak_id/psak_id/doctype/psak_id_compliance_deadline/psak_id_compliance_deadline.json:180
+#: frappe_psak_id/psak_id/doctype/psak_id_compliance_deadline/psak_id_compliance_deadline.py:99
+msgid "Notice Filed On"
+msgstr "Tanggal Pemberitahuan"
+
 #. Option for the 'Match On' (Select) field in DocType 'PSAK ID Mapping
 #. Template Row'
 #: frappe_psak_id/psak_id/doctype/psak_id_mapping_template_row/psak_id_mapping_template_row.json:37
@@ -2223,13 +2327,13 @@ msgstr "Pos PKL"
 
 #. Option for the 'Authority' (Select) field in DocType 'PSAK ID Compliance
 #. Obligation'
-#: frappe_psak_id/psak_id/doctype/psak_id_compliance_obligation/psak_id_compliance_obligation.json:80
+#: frappe_psak_id/psak_id/doctype/psak_id_compliance_obligation/psak_id_compliance_obligation.json:81
 msgid "OJK"
 msgstr "OJK"
 
 #. Label of the obligation (Link) field in DocType 'PSAK ID Compliance
 #. Deadline'
-#: frappe_psak_id/psak_id/doctype/psak_id_compliance_deadline/psak_id_compliance_deadline.json:39
+#: frappe_psak_id/psak_id/doctype/psak_id_compliance_deadline/psak_id_compliance_deadline.json:52
 msgid "Obligation"
 msgstr "Kewajiban"
 
@@ -2240,7 +2344,7 @@ msgstr "Induk Lama"
 
 #. Description of the 'Months Follow the Auditor's Work' (Check) field in
 #. DocType 'PSAK ID Compliance Obligation'
-#: frappe_psak_id/psak_id/doctype/psak_id_compliance_obligation/psak_id_compliance_obligation.json:129
+#: frappe_psak_id/psak_id/doctype/psak_id_compliance_obligation/psak_id_compliance_obligation.json:130
 msgid "One month for unaudited interim statements, two months after a limited review, three months after an audit."
 msgstr "Satu bulan untuk laporan interim yang tidak diaudit, dua bulan bila ditelaah terbatas, tiga bulan bila diaudit."
 
@@ -2250,7 +2354,7 @@ msgstr "Satu bulan untuk laporan interim yang tidak diaudit, dua bulan bila dite
 msgid "One policy per company. PSAK ID statements can only be prepared for companies that have a policy."
 msgstr "Satu kebijakan per perusahaan. Laporan PSAK ID hanya bisa disusun untuk perusahaan yang punya kebijakan."
 
-#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:909
+#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:923
 msgid "Only Draft or Reopened statements are recomputed. Send this one back to Draft first."
 msgstr "Hanya laporan Draft atau Dibuka Kembali yang bisa dihitung ulang. Kembalikan laporan ini ke Draft dulu."
 
@@ -2258,7 +2362,7 @@ msgstr "Hanya laporan Draft atau Dibuka Kembali yang bisa dihitung ulang. Kembal
 msgid "Only Investing or Financing lines can follow Operating."
 msgstr "Hanya pos Investasi atau Pendanaan yang bisa ikut Operasi."
 
-#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:940
+#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:954
 msgid "Only a final statement can be reopened."
 msgstr "Hanya laporan Final yang bisa dibuka kembali."
 
@@ -2270,15 +2374,19 @@ msgstr "Hanya PT yang dapat menjadi perusahaan publik."
 msgid "Only a measure awaiting approval is sent back."
 msgstr "Hanya ukuran kinerja yang menunggu persetujuan yang dapat dikembalikan."
 
-#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:921
+#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:935
 msgid "Only a statement under review or awaiting approval is sent back."
 msgstr "Hanya laporan yang sedang direview atau menunggu persetujuan yang bisa dikembalikan."
+
+#: frappe_psak_id/psak_id/doctype/psak_id_compliance_deadline/psak_id_compliance_deadline.py:136
+msgid "Only an Accounting Head can reopen a deadline."
+msgstr "Hanya Kepala Akuntansi yang dapat membuka kembali tenggat."
 
 #: frappe_psak_id/psak_id/doctype/psak_id_management_performance_measure/psak_id_management_performance_measure.py:242
 msgid "Only an Accounting Head or the CFO can change an approved measure."
 msgstr "Hanya Kepala Akuntansi atau CFO yang dapat mengubah ukuran kinerja yang sudah disetujui."
 
-#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:937
+#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:951
 msgid "Only an Accounting Head or the CFO can reopen a final statement."
 msgstr "Hanya Accounting Head atau CFO yang bisa membuka kembali laporan Final."
 
@@ -2293,13 +2401,13 @@ msgstr "Hanya aset dan liabilitas yang dipisah menjadi {0} dalam rumus subtotal.
 
 #. Description of the 'Enabled' (Check) field in DocType 'PSAK ID Compliance
 #. Obligation'
-#: frappe_psak_id/psak_id/doctype/psak_id_compliance_obligation/psak_id_compliance_obligation.json:67
+#: frappe_psak_id/psak_id/doctype/psak_id_compliance_obligation/psak_id_compliance_obligation.json:68
 msgid "Only enabled obligations are part of the compliance calendar."
 msgstr "Hanya kewajiban aktif yang masuk kalender kepatuhan."
 
 #. Option for the 'Status' (Select) field in DocType 'PSAK ID Compliance
 #. Deadline'
-#: frappe_psak_id/psak_id/doctype/psak_id_compliance_deadline/psak_id_compliance_deadline.json:71
+#: frappe_psak_id/psak_id/doctype/psak_id_compliance_deadline/psak_id_compliance_deadline.json:84
 msgid "Open"
 msgstr "Buka"
 
@@ -2390,7 +2498,7 @@ msgstr "Opsional. Gunakan kondisi bila satu akun menampung nilai dari kategori b
 #. Adjustment'
 #: frappe_psak_id/psak_id/doctype/psak_id_account_mapping/psak_id_account_mapping.json:163
 #: frappe_psak_id/psak_id/doctype/psak_id_company_policy/psak_id_company_policy.json:250
-#: frappe_psak_id/psak_id/doctype/psak_id_compliance_obligation/psak_id_compliance_obligation.json:80
+#: frappe_psak_id/psak_id/doctype/psak_id_compliance_obligation/psak_id_compliance_obligation.json:81
 #: frappe_psak_id/psak_id/doctype/psak_id_expense_nature_line/psak_id_expense_nature_line.json:24
 #: frappe_psak_id/psak_id/doctype/psak_id_mapping_template_row/psak_id_mapping_template_row.json:64
 #: frappe_psak_id/psak_id/doctype/psak_id_mpm_adjustment/psak_id_mpm_adjustment.json:93
@@ -2456,7 +2564,7 @@ msgstr "Peringatan Lain-lain"
 msgid "Other Items above threshold"
 msgstr "Pos Lain-lain di atas ambang"
 
-#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:754
+#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:768
 msgid "Other Items lines are above the company threshold. Explain what they consist of in Other Items Breakdown."
 msgstr "Pos Lain-lain di atas ambang perusahaan. Jelaskan isinya di Rincian Lain-lain."
 
@@ -2464,7 +2572,7 @@ msgstr "Pos Lain-lain di atas ambang perusahaan. Jelaskan isinya di Rincian Lain
 msgid "Other changes in equity above threshold"
 msgstr "Perubahan ekuitas lainnya di atas ambang"
 
-#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:761
+#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:775
 msgid "Other changes in equity are above the company threshold. Explain them in Other Changes in Equity Explanation."
 msgstr "Perubahan ekuitas lainnya di atas ambang perusahaan. Jelaskan di Penjelasan Perubahan Ekuitas Lainnya."
 
@@ -2476,7 +2584,7 @@ msgstr "Perubahan ekuitas lainnya suatu komponen di atas ambang menjadi peringat
 
 #. Option for the 'Status' (Select) field in DocType 'PSAK ID Compliance
 #. Deadline'
-#: frappe_psak_id/psak_id/doctype/psak_id_compliance_deadline/psak_id_compliance_deadline.json:71
+#: frappe_psak_id/psak_id/doctype/psak_id_compliance_deadline/psak_id_compliance_deadline.json:84
 msgid "Overdue"
 msgstr "Terlambat"
 
@@ -2557,8 +2665,8 @@ msgstr "Pos PSAK 201"
 #. Name of a role
 #: frappe_psak_id/psak_id/doctype/psak_id_account_mapping/psak_id_account_mapping.json:269
 #: frappe_psak_id/psak_id/doctype/psak_id_company_policy/psak_id_company_policy.json:317
-#: frappe_psak_id/psak_id/doctype/psak_id_compliance_deadline/psak_id_compliance_deadline.json:155
-#: frappe_psak_id/psak_id/doctype/psak_id_compliance_obligation/psak_id_compliance_obligation.json:239
+#: frappe_psak_id/psak_id/doctype/psak_id_compliance_deadline/psak_id_compliance_deadline.json:251
+#: frappe_psak_id/psak_id/doctype/psak_id_compliance_obligation/psak_id_compliance_obligation.json:248
 #: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.json:519
 #: frappe_psak_id/psak_id/doctype/psak_id_management_performance_measure/psak_id_management_performance_measure.json:330
 #: frappe_psak_id/psak_id/doctype/psak_id_mapping_template/psak_id_mapping_template.json:92
@@ -2569,8 +2677,8 @@ msgstr "PSAK ID - Accounting - Head"
 #. Name of a role
 #: frappe_psak_id/psak_id/doctype/psak_id_account_mapping/psak_id_account_mapping.json:279
 #: frappe_psak_id/psak_id/doctype/psak_id_company_policy/psak_id_company_policy.json:327
-#: frappe_psak_id/psak_id/doctype/psak_id_compliance_deadline/psak_id_compliance_deadline.json:163
-#: frappe_psak_id/psak_id/doctype/psak_id_compliance_obligation/psak_id_compliance_obligation.json:249
+#: frappe_psak_id/psak_id/doctype/psak_id_compliance_deadline/psak_id_compliance_deadline.json:260
+#: frappe_psak_id/psak_id/doctype/psak_id_compliance_obligation/psak_id_compliance_obligation.json:258
 #: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.json:530
 #: frappe_psak_id/psak_id/doctype/psak_id_management_performance_measure/psak_id_management_performance_measure.json:351
 #: frappe_psak_id/psak_id/doctype/psak_id_mapping_template/psak_id_mapping_template.json:102
@@ -2581,8 +2689,8 @@ msgstr "PSAK ID - Accounting - Staff"
 #. Name of a role
 #: frappe_psak_id/psak_id/doctype/psak_id_account_mapping/psak_id_account_mapping.json:295
 #: frappe_psak_id/psak_id/doctype/psak_id_company_policy/psak_id_company_policy.json:343
-#: frappe_psak_id/psak_id/doctype/psak_id_compliance_deadline/psak_id_compliance_deadline.json:179
-#: frappe_psak_id/psak_id/doctype/psak_id_compliance_obligation/psak_id_compliance_obligation.json:265
+#: frappe_psak_id/psak_id/doctype/psak_id_compliance_deadline/psak_id_compliance_deadline.json:278
+#: frappe_psak_id/psak_id/doctype/psak_id_compliance_obligation/psak_id_compliance_obligation.json:274
 #: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.json:551
 #: frappe_psak_id/psak_id/doctype/psak_id_management_performance_measure/psak_id_management_performance_measure.json:359
 #: frappe_psak_id/psak_id/doctype/psak_id_mapping_template/psak_id_mapping_template.json:118
@@ -2593,8 +2701,8 @@ msgstr "PSAK ID - Auditor"
 #. Name of a role
 #: frappe_psak_id/psak_id/doctype/psak_id_account_mapping/psak_id_account_mapping.json:287
 #: frappe_psak_id/psak_id/doctype/psak_id_company_policy/psak_id_company_policy.json:335
-#: frappe_psak_id/psak_id/doctype/psak_id_compliance_deadline/psak_id_compliance_deadline.json:171
-#: frappe_psak_id/psak_id/doctype/psak_id_compliance_obligation/psak_id_compliance_obligation.json:257
+#: frappe_psak_id/psak_id/doctype/psak_id_compliance_deadline/psak_id_compliance_deadline.json:269
+#: frappe_psak_id/psak_id/doctype/psak_id_compliance_obligation/psak_id_compliance_obligation.json:266
 #: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.json:540
 #: frappe_psak_id/psak_id/doctype/psak_id_management_performance_measure/psak_id_management_performance_measure.json:340
 #: frappe_psak_id/psak_id/doctype/psak_id_mapping_template/psak_id_mapping_template.json:110
@@ -2613,12 +2721,12 @@ msgid "PSAK ID Company Policy"
 msgstr "Kebijakan PSAK Perusahaan"
 
 #. Name of a DocType
-#: frappe_psak_id/psak_id/doctype/psak_id_compliance_deadline/psak_id_compliance_deadline.json:136
+#: frappe_psak_id/psak_id/doctype/psak_id_compliance_deadline/psak_id_compliance_deadline.json:231
 msgid "PSAK ID Compliance Deadline"
 msgstr "PSAK ID Tenggat Pelaporan"
 
 #. Name of a DocType
-#: frappe_psak_id/psak_id/doctype/psak_id_compliance_obligation/psak_id_compliance_obligation.json:216
+#: frappe_psak_id/psak_id/doctype/psak_id_compliance_obligation/psak_id_compliance_obligation.json:225
 msgid "PSAK ID Compliance Obligation"
 msgstr "PSAK ID Kewajiban Pelaporan"
 
@@ -2730,8 +2838,8 @@ msgstr "Periode"
 #. Deadline'
 #. Option for the 'Due Date Counts From' (Select) field in DocType 'PSAK ID
 #. Compliance Obligation'
-#: frappe_psak_id/psak_id/doctype/psak_id_compliance_deadline/psak_id_compliance_deadline.json:56
-#: frappe_psak_id/psak_id/doctype/psak_id_compliance_obligation/psak_id_compliance_obligation.json:123
+#: frappe_psak_id/psak_id/doctype/psak_id_compliance_deadline/psak_id_compliance_deadline.json:69
+#: frappe_psak_id/psak_id/doctype/psak_id_compliance_obligation/psak_id_compliance_obligation.json:124
 msgid "Period End"
 msgstr "Akhir Periode"
 
@@ -2866,7 +2974,7 @@ msgstr "Komunikasi Publik"
 #. Option for the 'Applies To' (Select) field in DocType 'PSAK ID Compliance
 #. Obligation'
 #: frappe_psak_id/psak_id/doctype/psak_id_company_policy/psak_id_company_policy.json:258
-#: frappe_psak_id/psak_id/doctype/psak_id_compliance_obligation/psak_id_compliance_obligation.json:91
+#: frappe_psak_id/psak_id/doctype/psak_id_compliance_obligation/psak_id_compliance_obligation.json:92
 msgid "Public Company"
 msgstr "Perusahaan Publik"
 
@@ -2895,6 +3003,8 @@ msgstr "Bahan Baku dan Barang"
 
 #. Label of the reason (Small Text) field in DocType 'PSAK ID Statement MPM
 #. Change'
+#: frappe_psak_id/psak_id/doctype/psak_id_compliance_deadline/psak_id_compliance_deadline.js:124
+#: frappe_psak_id/psak_id/doctype/psak_id_compliance_deadline/psak_id_compliance_deadline.js:174
 #: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.js:96
 #: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.js:194
 #: frappe_psak_id/psak_id/doctype/psak_id_management_performance_measure/psak_id_management_performance_measure.js:54
@@ -2922,6 +3032,19 @@ msgstr "Alasan Penghentian"
 msgid "Reason for the Change"
 msgstr "Alasan Perubahan"
 
+#. Label of the extension_reason (Small Text) field in DocType 'PSAK ID
+#. Compliance Deadline'
+#: frappe_psak_id/psak_id/doctype/psak_id_compliance_deadline/psak_id_compliance_deadline.json:190
+msgid "Reason for the Extension"
+msgstr "Alasan Perpanjangan"
+
+#. Label of the receipt_no (Data) field in DocType 'PSAK ID Compliance
+#. Deadline'
+#: frappe_psak_id/psak_id/doctype/psak_id_compliance_deadline/psak_id_compliance_deadline.js:81
+#: frappe_psak_id/psak_id/doctype/psak_id_compliance_deadline/psak_id_compliance_deadline.json:209
+msgid "Receipt No."
+msgstr "No. Bukti Penerimaan"
+
 #: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.js:31
 msgid "Recompute"
 msgstr "Hitung Ulang"
@@ -2936,6 +3059,15 @@ msgstr "Hitung Ulang"
 msgid "Reconciliation"
 msgstr "Rekonsiliasi"
 
+#: frappe_psak_id/psak_id/doctype/psak_id_compliance_deadline/psak_id_compliance_deadline.js:94
+msgid "Record"
+msgstr "Catat"
+
+#: frappe_psak_id/psak_id/doctype/psak_id_compliance_deadline/psak_id_compliance_deadline.js:25
+#: frappe_psak_id/psak_id/doctype/psak_id_compliance_deadline/psak_id_compliance_deadline.js:70
+msgid "Record Submission"
+msgstr "Catat Penyampaian"
+
 #. Description of the 'Template Version' (Data) field in DocType 'PSAK ID
 #. Mapping Template'
 #: frappe_psak_id/psak_id/doctype/psak_id_mapping_template/psak_id_mapping_template.json:40
@@ -2948,16 +3080,18 @@ msgstr "Ditolak"
 
 #. Label of the legal_basis (Small Text) field in DocType 'PSAK ID Compliance
 #. Obligation'
-#: frappe_psak_id/psak_id/doctype/psak_id_compliance_obligation/psak_id_compliance_obligation.json:188
+#: frappe_psak_id/psak_id/doctype/psak_id_compliance_obligation/psak_id_compliance_obligation.json:189
 msgid "Regulation"
 msgstr "Peraturan"
 
 #. Label of the reminder_days (Int) field in DocType 'PSAK ID Compliance
 #. Obligation'
-#: frappe_psak_id/psak_id/doctype/psak_id_compliance_obligation/psak_id_compliance_obligation.json:175
+#: frappe_psak_id/psak_id/doctype/psak_id_compliance_obligation/psak_id_compliance_obligation.json:176
 msgid "Reminder Days"
 msgstr "Hari Pengingat"
 
+#: frappe_psak_id/psak_id/doctype/psak_id_compliance_deadline/psak_id_compliance_deadline.js:39
+#: frappe_psak_id/psak_id/doctype/psak_id_compliance_deadline/psak_id_compliance_deadline.js:168
 #: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.js:34
 #: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.js:211
 msgid "Reopen"
@@ -2991,7 +3125,8 @@ msgstr "Dibuka Kembali Oleh"
 msgid "Reopened On"
 msgstr "Dibuka Kembali Pada"
 
-#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:950
+#: frappe_psak_id/psak_id/doctype/psak_id_compliance_deadline/psak_id_compliance_deadline.py:152
+#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:964
 #, python-brace-format
 msgid "Reopened: {0}"
 msgstr "Dibuka kembali: {0}"
@@ -3301,12 +3436,16 @@ msgstr "SAK Syariah"
 msgid "Same Period Last Year"
 msgstr "Periode yang Sama Tahun Lalu"
 
+#: frappe_psak_id/psak_id/doctype/psak_id_compliance_deadline/psak_id_compliance_deadline.js:151
+msgid "Save"
+msgstr "Simpan"
+
 #. Action of the workflow PSAK ID Financial Statement
 #: frappe_psak_id/fixtures/workflow.json:155
 msgid "Send to CFO"
 msgstr "Kirim ke CFO"
 
-#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:746
+#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:760
 #: frappe_psak_id/psak_id/doctype/psak_id_management_performance_measure/psak_id_management_performance_measure.py:209
 #, python-brace-format
 msgid "Sent back to {0}: {1}"
@@ -3334,6 +3473,11 @@ msgstr "Urutan"
 msgid "Services"
 msgstr "Jasa"
 
+#: frappe_psak_id/psak_id/doctype/psak_id_compliance_deadline/psak_id_compliance_deadline.js:29
+#: frappe_psak_id/psak_id/doctype/psak_id_compliance_deadline/psak_id_compliance_deadline.js:138
+msgid "Set Deed Date"
+msgstr "Isi Tanggal Akta"
+
 #. Label of a Sidebar Item
 #. Label of a Card Break in the PSAK 118 Workspace
 #: frappe_psak_id/psak_id/sidebar/psak_118/psak_118.json:235
@@ -3347,13 +3491,13 @@ msgstr "Tingkat"
 
 #. Description of the 'Standard' (Check) field in DocType 'PSAK ID Compliance
 #. Obligation'
-#: frappe_psak_id/psak_id/doctype/psak_id_compliance_obligation/psak_id_compliance_obligation.json:96
+#: frappe_psak_id/psak_id/doctype/psak_id_compliance_obligation/psak_id_compliance_obligation.json:97
 msgid "Shipped with PSAK ID. It can be changed or disabled, not deleted."
 msgstr "Bawaan PSAK ID. Dapat diubah atau dinonaktifkan, tidak dapat dihapus."
 
 #. Description of the 'Code' (Data) field in DocType 'PSAK ID Compliance
 #. Obligation'
-#: frappe_psak_id/psak_id/doctype/psak_id_compliance_obligation/psak_id_compliance_obligation.json:37
+#: frappe_psak_id/psak_id/doctype/psak_id_compliance_obligation/psak_id_compliance_obligation.json:38
 msgid "Short code, for example DJP-SPT."
 msgstr "Kode singkat, misalnya DJP-SPT."
 
@@ -3407,7 +3551,7 @@ msgstr "Dilewati"
 #. Option for the 'Applies To' (Select) field in DocType 'PSAK ID Compliance
 #. Obligation'
 #: frappe_psak_id/psak_id/doctype/psak_id_company_policy/psak_id_company_policy.json:250
-#: frappe_psak_id/psak_id/doctype/psak_id_compliance_obligation/psak_id_compliance_obligation.json:91
+#: frappe_psak_id/psak_id/doctype/psak_id_compliance_obligation/psak_id_compliance_obligation.json:92
 msgid "Sole-Shareholder Company"
 msgstr "PT Perorangan"
 
@@ -3417,7 +3561,7 @@ msgstr "Sebagian entri tidak cocok dengan pemetaan bersyarat mana pun dari akun 
 
 #. Label of the source_url (Data) field in DocType 'PSAK ID Compliance
 #. Obligation'
-#: frappe_psak_id/psak_id/doctype/psak_id_compliance_obligation/psak_id_compliance_obligation.json:199
+#: frappe_psak_id/psak_id/doctype/psak_id_compliance_obligation/psak_id_compliance_obligation.json:200
 msgid "Source"
 msgstr "Sumber"
 
@@ -3445,7 +3589,7 @@ msgstr "Jenis Sumber"
 
 #. Label of the is_standard (Check) field in DocType 'PSAK ID Compliance
 #. Obligation'
-#: frappe_psak_id/psak_id/doctype/psak_id_compliance_obligation/psak_id_compliance_obligation.json:99
+#: frappe_psak_id/psak_id/doctype/psak_id_compliance_obligation/psak_id_compliance_obligation.json:100
 msgid "Standard"
 msgstr "Standar"
 
@@ -3491,9 +3635,15 @@ msgid "Statements of {0} are final until {1}. Choose a later date."
 msgstr "Laporan {0} sudah final sampai {1}. Pilih tanggal setelahnya."
 
 #. Label of the status (Select) field in DocType 'PSAK ID Compliance Deadline'
-#: frappe_psak_id/psak_id/doctype/psak_id_compliance_deadline/psak_id_compliance_deadline.json:70
+#: frappe_psak_id/psak_id/doctype/psak_id_compliance_deadline/psak_id_compliance_deadline.json:83
 msgid "Status"
 msgstr "Status"
+
+#. Label of the statutory_date (Date) field in DocType 'PSAK ID Compliance
+#. Deadline'
+#: frappe_psak_id/psak_id/doctype/psak_id_compliance_deadline/psak_id_compliance_deadline.json:129
+msgid "Statutory Date"
+msgstr "Tanggal Menurut Peraturan"
 
 #. Option for the 'Tax Treatment' (Select) field in DocType 'PSAK ID MPM
 #. Adjustment'
@@ -3543,6 +3693,12 @@ msgstr "Data Terstruktur (CSV)"
 msgid "Structured Data (Excel)"
 msgstr "Data Terstruktur (Excel)"
 
+#. Label of the section_break_submission (Section Break) field in DocType 'PSAK
+#. ID Compliance Deadline'
+#: frappe_psak_id/psak_id/doctype/psak_id_compliance_deadline/psak_id_compliance_deadline.json:197
+msgid "Submission"
+msgstr "Penyampaian"
+
 #. Action of the workflow PSAK ID Financial Statement
 #: frappe_psak_id/fixtures/workflow.json:100
 msgid "Submit for Review"
@@ -3550,9 +3706,17 @@ msgstr "Ajukan Review"
 
 #. Option for the 'Status' (Select) field in DocType 'PSAK ID Compliance
 #. Deadline'
-#: frappe_psak_id/psak_id/doctype/psak_id_compliance_deadline/psak_id_compliance_deadline.json:71
+#: frappe_psak_id/psak_id/doctype/psak_id_compliance_deadline/psak_id_compliance_deadline.json:84
 msgid "Submitted"
 msgstr "Dikirim"
+
+#. Label of the submitted_on (Date) field in DocType 'PSAK ID Compliance
+#. Deadline'
+#: frappe_psak_id/psak_id/doctype/psak_id_compliance_deadline/psak_id_compliance_deadline.js:74
+#: frappe_psak_id/psak_id/doctype/psak_id_compliance_deadline/psak_id_compliance_deadline.json:202
+#: frappe_psak_id/psak_id/doctype/psak_id_compliance_deadline/psak_id_compliance_deadline.py:64
+msgid "Submitted On"
+msgstr "Disampaikan Tanggal"
 
 #. Option for the 'Line Type' (Select) field in DocType 'PSAK ID Report Line'
 #: frappe_psak_id/psak_id/doctype/psak_id_report_line/psak_id_report_line.json:65
@@ -3568,8 +3732,8 @@ msgstr "Rumus Subtotal"
 #. Name of a role
 #: frappe_psak_id/psak_id/doctype/psak_id_account_mapping/psak_id_account_mapping.json:257
 #: frappe_psak_id/psak_id/doctype/psak_id_company_policy/psak_id_company_policy.json:306
-#: frappe_psak_id/psak_id/doctype/psak_id_compliance_deadline/psak_id_compliance_deadline.json:147
-#: frappe_psak_id/psak_id/doctype/psak_id_compliance_obligation/psak_id_compliance_obligation.json:228
+#: frappe_psak_id/psak_id/doctype/psak_id_compliance_deadline/psak_id_compliance_deadline.json:242
+#: frappe_psak_id/psak_id/doctype/psak_id_compliance_obligation/psak_id_compliance_obligation.json:237
 #: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.json:508
 #: frappe_psak_id/psak_id/doctype/psak_id_management_performance_measure/psak_id_management_performance_measure.json:318
 #: frappe_psak_id/psak_id/doctype/psak_id_mapping_template/psak_id_mapping_template.json:80
@@ -3585,7 +3749,7 @@ msgstr "Ambil jumlah pos ini dari pos atau subtotal laporan lain, misalnya laba 
 
 #. Option for the 'Authority' (Select) field in DocType 'PSAK ID Compliance
 #. Obligation'
-#: frappe_psak_id/psak_id/doctype/psak_id_compliance_obligation/psak_id_compliance_obligation.json:80
+#: frappe_psak_id/psak_id/doctype/psak_id_compliance_obligation/psak_id_compliance_obligation.json:81
 msgid "Tax Office (DJP)"
 msgstr "DJP"
 
@@ -3630,9 +3794,15 @@ msgstr "Versi Template"
 msgid "Terms separated by spaces, each starting with + or -: a line code (+PL-OP-REV) or a whole category (+CAT:Operating)."
 msgstr "Bagian dipisahkan spasi, masing-masing diawali + atau -: kode pos (+PL-OP-REV) atau seluruh kategori (+CAT:Operating)."
 
+#. Description of the 'Authorised On' (Date) field in DocType 'PSAK ID
+#. Compliance Deadline'
+#: frappe_psak_id/psak_id/doctype/psak_id_compliance_deadline/psak_id_compliance_deadline.json:158
+msgid "The CFO approved the statements on this day, so the report is due two working days later."
+msgstr "CFO menyetujui laporan pada tanggal ini, jadi tenggatnya dua hari kerja setelahnya."
+
 #. Description of the 'Closed by the System' (Check) field in DocType 'PSAK ID
 #. Compliance Deadline'
-#: frappe_psak_id/psak_id/doctype/psak_id_compliance_deadline/psak_id_compliance_deadline.json:78
+#: frappe_psak_id/psak_id/doctype/psak_id_compliance_deadline/psak_id_compliance_deadline.json:91
 msgid "The Company Policy, the obligation or the fiscal year no longer asks for this report. The deadline opens again when they do."
 msgstr "Kebijakan Perusahaan, kewajiban, atau tahun buku tidak lagi mensyaratkan laporan ini. Tenggat dibuka kembali bila disyaratkan lagi."
 
@@ -3666,13 +3836,24 @@ msgstr "Ambang Pos Lain-lain tidak boleh lebih dari 100% pendapatan."
 msgid "The Other Items threshold cannot be negative."
 msgstr "Ambang Pos Lain-lain tidak boleh negatif."
 
-#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:813
+#. Description of the 'Financial Statement' (Link) field in DocType 'PSAK ID
+#. Compliance Deadline'
+#: frappe_psak_id/psak_id/doctype/psak_id_compliance_deadline/psak_id_compliance_deadline.json:142
+msgid "The PSAK 118 package of the same period, filled in automatically."
+msgstr "Paket PSAK 118 untuk periode yang sama, terisi otomatis."
+
+#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:827
 msgid "The amounts no longer match the ledger"
 msgstr "Angka tidak lagi cocok dengan buku besar"
 
+#: frappe_psak_id/psak_id/doctype/psak_id_compliance_deadline/psak_id_compliance_deadline.py:102
+#, python-brace-format
+msgid "The authority must be notified by the original due date, {0}."
+msgstr "Otoritas harus diberi tahu paling lambat pada tenggat semula, {0}."
+
 #. Description of the 'Legal Basis' (Section Break) field in DocType 'PSAK ID
 #. Compliance Obligation'
-#: frappe_psak_id/psak_id/doctype/psak_id_compliance_obligation/psak_id_compliance_obligation.json:179
+#: frappe_psak_id/psak_id/doctype/psak_id_compliance_obligation/psak_id_compliance_obligation.json:180
 msgid "The calendar is a reminder, not legal or tax advice. Check the due date against the regulation in force."
 msgstr "Kalender ini adalah pengingat, bukan nasihat hukum atau pajak. Pastikan tenggat ke peraturan yang berlaku."
 
@@ -3691,17 +3872,17 @@ msgstr "Saldo akhir komponen ini berbeda dari posnya di laporan posisi keuangan 
 msgid "The closing balance of {0} differs from the statement of financial position by {1}, because an account's Equity Component is not its report line."
 msgstr "Saldo akhir {0} berbeda dari laporan posisi keuangan sebesar {1}, karena Komponen Ekuitas suatu akun bukan pos laporannya."
 
-#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:645
+#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:659
 #, python-brace-format
 msgid "The closing balance of {0} in the statement of changes in equity differs from its line in the statement of financial position. Open Mapping Control to find the accounts."
 msgstr "Saldo akhir {0} di laporan perubahan ekuitas berbeda dari posnya di laporan posisi keuangan. Buka Mapping Control untuk menemukan akunnya."
 
-#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:624
+#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:638
 #, python-brace-format
 msgid "The closing cash of the statement of cash flows differs from the cash and cash equivalents in the ledger by {0}. Open Mapping Control to find the accounts."
 msgstr "Kas akhir laporan arus kas berbeda {0} dari kas dan setara kas di buku besar. Buka Mapping Control untuk menemukan akunnya."
 
-#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:638
+#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:652
 #, python-brace-format
 msgid "The closing equity of the statement of changes in equity differs from the statement of financial position by {0}. Open Mapping Control to find the accounts."
 msgstr "Ekuitas akhir laporan perubahan ekuitas berbeda {0} dari laporan posisi keuangan. Buka Mapping Control untuk menemukan akunnya."
@@ -3728,22 +3909,31 @@ msgstr "Definisi tidak dapat dipakai"
 
 #. Description of the 'Estimated' (Check) field in DocType 'PSAK ID Compliance
 #. Deadline'
-#: frappe_psak_id/psak_id/doctype/psak_id_compliance_deadline/psak_id_compliance_deadline.json:102
+#: frappe_psak_id/psak_id/doctype/psak_id_compliance_deadline/psak_id_compliance_deadline.json:115
 msgid "The due date counts from the deed date, which is not known yet. An estimated due date never becomes overdue."
 msgstr "Tenggat dihitung dari tanggal akta yang belum diketahui. Tenggat perkiraan tidak pernah menjadi terlambat."
 
 #. Description of the 'Months After the Period End' (Int) field in DocType
 #. 'PSAK ID Compliance Obligation'
-#: frappe_psak_id/psak_id/doctype/psak_id_compliance_obligation/psak_id_compliance_obligation.json:136
+#: frappe_psak_id/psak_id/doctype/psak_id_compliance_obligation/psak_id_compliance_obligation.json:137
 msgid "The due date is the last day of that month. For Deed Date: the last month in which the deed can be signed, used to estimate the due date until the deed date is known."
 msgstr "Tenggat adalah hari terakhir bulan tersebut. Untuk Tanggal Akta: bulan terakhir akta dapat ditandatangani, dipakai untuk memperkirakan tenggat sampai tanggal akta diketahui."
+
+#: frappe_psak_id/psak_id/doctype/psak_id_compliance_deadline/psak_id_compliance_deadline.py:118
+msgid "The due date of this report does not count from a deed."
+msgstr "Tenggat laporan ini tidak dihitung dari tanggal akta."
 
 #: frappe_psak_id/psak_id/doctype/psak_id_account_mapping/psak_id_account_mapping.py:143
 #, python-brace-format
 msgid "The equity component must be an equity line of the {0}; {1} is not."
 msgstr "Komponen ekuitas harus pos ekuitas {0}; {1} bukan."
 
-#: frappe_psak_id/psak_id/doctype/psak_id_compliance_deadline/psak_id_compliance_deadline.js:9
+#: frappe_psak_id/psak_id/doctype/psak_id_compliance_deadline/psak_id_compliance_deadline.py:95
+#, python-brace-format
+msgid "The extended due date must be after {0} and no later than {1}."
+msgstr "Tenggat perpanjangan harus setelah {0} dan paling lambat {1}."
+
+#: frappe_psak_id/psak_id/doctype/psak_id_compliance_deadline/psak_id_compliance_deadline.js:16
 msgid "The holiday list of the company does not cover this due date, so only weekends were taken into account. Check public holidays, or choose a holiday list for that year in the Company Policy."
 msgstr "Daftar hari libur perusahaan tidak mencakup tenggat ini, jadi hanya akhir pekan yang diperhitungkan. Periksa hari libur nasional, atau pilih daftar hari libur untuk tahun itu di Kebijakan Perusahaan."
 
@@ -3753,7 +3943,7 @@ msgstr "Daftar hari libur perusahaan tidak mencakup tenggat ini, jadi hanya akhi
 msgid "The income tax effect of adjustments to management-defined performance measures uses this rate, unless an adjustment sets its own. Change it when the company is taxed at another rate, such as a qualifying public company."
 msgstr "Efek pajak penghasilan atas penyesuaian ukuran kinerja tetapan manajemen memakai tarif ini, kecuali penyesuaian menetapkan tarif sendiri. Ubah bila perusahaan dikenai tarif lain, misalnya perseroan terbuka yang memenuhi syarat."
 
-#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:810
+#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:824
 #, python-brace-format
 msgid "The ledger or a performance measure changed after the statement was reviewed ({0}). Send it back to Draft, where it is recomputed on the next review."
 msgstr "Buku besar atau ukuran kinerja berubah setelah laporan direview ({0}). Kembalikan ke Draf; laporan dihitung ulang pada review berikutnya."
@@ -3769,7 +3959,7 @@ msgstr "Pemetaan berlaku untuk laporan yang periodenya berakhir pada atau setela
 msgid "The measure is valid from {0}. Stop using it on that date or later."
 msgstr "Ukuran kinerja ini berlaku sejak {0}. Hentikan pada tanggal itu atau setelahnya."
 
-#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:778
+#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:792
 msgid "The period is not closed"
 msgstr "Periode belum ditutup"
 
@@ -3797,7 +3987,7 @@ msgstr "Tahun lalu menurut PSAK 201, sesuai Laba Rugi ERPNext, dan pos PSAK 118 
 msgid "The profit or loss differs from ERPNext's Profit and Loss by this amount. Map the accounts listed above; nothing is absorbed into a line."
 msgstr "Laba (rugi) berselisih sebesar jumlah ini dengan Laba Rugi ERPNext. Petakan akun yang tercantum di atas; selisih tidak pernah diserap ke pos mana pun."
 
-#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:595
+#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:609
 #, python-brace-format
 msgid "The profit or loss differs from ERPNext's Profit and Loss by {0}. Open Mapping Control to find the accounts."
 msgstr "Laba rugi berbeda {0} dari Laba Rugi ERPNext. Buka Kontrol Pemetaan untuk menemukan akunnya."
@@ -3815,7 +4005,7 @@ msgstr "Komunikasi publik yang memakai ukuran kinerja ini, misalnya laporan tahu
 
 #. Description of the 'Regulation' (Small Text) field in DocType 'PSAK ID
 #. Compliance Obligation'
-#: frappe_psak_id/psak_id/doctype/psak_id_compliance_obligation/psak_id_compliance_obligation.json:185
+#: frappe_psak_id/psak_id/doctype/psak_id_compliance_obligation/psak_id_compliance_obligation.json:186
 msgid "The regulation and article that set the obligation and its due date."
 msgstr "Peraturan dan pasal yang menetapkan kewajiban serta tenggatnya."
 
@@ -3823,12 +4013,12 @@ msgstr "Peraturan dan pasal yang menetapkan kewajiban serta tenggatnya."
 msgid "The restated prior year differs from its PSAK 201 profit or loss (ERPNext's Profit and Loss). Restating only reclassifies, so map the accounts listed for the restated period."
 msgstr "Tahun lalu yang disajikan ulang berselisih dengan laba (rugi) PSAK 201-nya (Laba Rugi ERPNext). Penyajian ulang hanya reklasifikasi, jadi petakan akun yang tercantum untuk periode disajikan ulang."
 
-#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:660
+#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:674
 #, python-brace-format
 msgid "The restated prior year differs from its PSAK 201 profit or loss by {0}. Map the prior year's accounts in Mapping Control."
 msgstr "Tahun lalu yang disajikan ulang berbeda {0} dari laba rugi PSAK 201-nya. Petakan akun tahun lalu di Kontrol Pemetaan."
 
-#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:610
+#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:624
 #, python-brace-format
 msgid "The restated statement of financial position on {0} differs from ERPNext's Balance Sheet by {1}. Map the prior year's accounts in Mapping Control."
 msgstr "Laporan posisi keuangan yang disajikan ulang per {0} berselisih {1} dengan Neraca ERPNext. Petakan akun tahun lalu di Kontrol Pemetaan."
@@ -3848,7 +4038,7 @@ msgstr "Bagian laba entitas asosiasi dan ventura bersama selalu Investasi, terma
 msgid "The source line {0} must belong to another statement than {1}."
 msgstr "Pos sumber {0} harus berasal dari laporan selain {1}."
 
-#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:767
+#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:781
 msgid "The statement is not ready for review"
 msgstr "Laporan belum siap direview"
 
@@ -3862,7 +4052,7 @@ msgstr "Laporan perubahan ekuitas paket kuartalan atau tahunan: satu baris per p
 msgid "The statement of financial position differs from ERPNext's Balance Sheet by this amount. Map the balance sheet accounts listed above. Profit or loss accounts left unmapped since the start of the fiscal year also leave their profit out of retained earnings."
 msgstr "Laporan posisi keuangan berbeda dari Balance Sheet ERPNext sebesar jumlah ini. Petakan akun neraca yang tercantum di atas. Akun laba rugi yang belum dipetakan sejak awal tahun buku juga membuat labanya tidak masuk saldo laba."
 
-#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:602
+#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:616
 #, python-brace-format
 msgid "The statement of financial position differs from ERPNext's Balance Sheet by {0}. Open Mapping Control to find the accounts."
 msgstr "Laporan posisi keuangan berselisih {0} dengan Neraca ERPNext. Buka Kontrol Pemetaan untuk menemukan akunnya."
@@ -3901,6 +4091,10 @@ msgstr "Rumus subtotal saling merujuk dalam lingkaran: {0}."
 msgid "The subtotal of the statement of profit or loss most directly comparable with this measure."
 msgstr "Subtotal laporan laba rugi yang paling sebanding dengan ukuran kinerja ini."
 
+#: frappe_psak_id/psak_id/doctype/psak_id_compliance_deadline/psak_id_compliance_deadline.py:141
+msgid "The system closed this deadline. It opens again when the Company Policy asks for the report."
+msgstr "Tenggat ini ditutup oleh sistem. Tenggat dibuka kembali bila Kebijakan Perusahaan mensyaratkan laporannya."
+
 #. Description of the 'Measure' (Data) field in DocType 'PSAK ID Statement MPM
 #. Line'
 #: frappe_psak_id/psak_id/doctype/psak_id_statement_mpm_line/psak_id_statement_mpm_line.json:24
@@ -3912,10 +4106,22 @@ msgstr "Versi definisi yang dipakai untuk menghitung jumlah."
 msgid "The version this one replaces is valid from {0}. Start on that date or later."
 msgstr "Versi yang digantikan berlaku sejak {0}. Mulai pada tanggal itu atau setelahnya."
 
+#: frappe_psak_id/psak_id/doctype/psak_id_compliance_deadline/psak_id_compliance_deadline.py:138
+msgid "This deadline is already open."
+msgstr "Tenggat ini masih terbuka."
+
+#: frappe_psak_id/psak_id/doctype/psak_id_compliance_deadline/psak_id_compliance_deadline.py:165
+msgid "This deadline is closed. An Accounting Head can reopen it."
+msgstr "Tenggat ini sudah ditutup. Kepala Akuntansi dapat membukanya kembali."
+
 #: frappe_psak_id/psak_id/mpm.py:147
 #, python-brace-format
 msgid "This definition results in {0}, a subtotal PSAK 118 specifies. Such a subtotal is not a management-defined performance measure and needs no reconciliation."
 msgstr "Definisi ini menghasilkan {0}, yaitu subtotal yang sudah ditetapkan PSAK 118. Subtotal seperti itu bukan ukuran kinerja tetapan manajemen dan tidak perlu direkonsiliasi."
+
+#: frappe_psak_id/psak_id/doctype/psak_id_compliance_deadline/psak_id_compliance_deadline.py:87
+msgid "This report cannot be extended."
+msgstr "Laporan ini tidak dapat diperpanjang."
 
 #: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.js:197
 msgid "This version is cancelled and kept. A new version is created to correct, review and approve again."
@@ -3972,13 +4178,13 @@ msgstr "Judul"
 
 #. Label of the title_en (Data) field in DocType 'PSAK ID Compliance
 #. Obligation'
-#: frappe_psak_id/psak_id/doctype/psak_id_compliance_obligation/psak_id_compliance_obligation.json:58
+#: frappe_psak_id/psak_id/doctype/psak_id_compliance_obligation/psak_id_compliance_obligation.json:59
 msgid "Title (English)"
 msgstr "Judul (Inggris)"
 
 #. Label of the title_id (Data) field in DocType 'PSAK ID Compliance
 #. Obligation'
-#: frappe_psak_id/psak_id/doctype/psak_id_compliance_obligation/psak_id_compliance_obligation.json:50
+#: frappe_psak_id/psak_id/doctype/psak_id_compliance_obligation/psak_id_compliance_obligation.json:51
 msgid "Title (Indonesian)"
 msgstr "Judul (Indonesia)"
 
@@ -4029,7 +4235,7 @@ msgstr "Total Tahun Lalu"
 msgid "Total assets, and total liabilities and equity, less ERPNext's Balance Sheet on the end date. Must be zero."
 msgstr "Jumlah aset, serta jumlah liabilitas dan ekuitas, dikurangi Neraca ERPNext pada tanggal akhir. Harus nol."
 
-#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:652
+#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:666
 #, python-brace-format
 msgid "Total comprehensive income in the statement of changes in equity differs from the statement of profit or loss and other comprehensive income by {0}. Open Mapping Control to find the accounts."
 msgstr "Total penghasilan komprehensif di laporan perubahan ekuitas berbeda {0} dari laporan laba rugi dan penghasilan komprehensif lain. Buka Mapping Control untuk menemukan akunnya."
@@ -4103,6 +4309,14 @@ msgstr "Akun neraca belum dipetakan"
 msgid "Unrecognised Deferred Tax"
 msgstr "Pajak Tangguhan Tidak Diakui"
 
+#: frappe_psak_id/psak_id/doctype/psak_id_compliance_deadline/psak_id_compliance_deadline.py:197
+msgid "Upload the evidence again: the file was not found."
+msgstr "Unggah ulang buktinya: file tidak ditemukan."
+
+#: frappe_psak_id/psak_id/doctype/psak_id_compliance_deadline/psak_id_compliance_deadline.py:199
+msgid "Upload the evidence as a private file."
+msgstr "Unggah bukti sebagai file privat."
+
 #. Label of the public_communication (Small Text) field in DocType 'PSAK ID
 #. Management Performance Measure'
 #: frappe_psak_id/psak_id/doctype/psak_id_management_performance_measure/psak_id_management_performance_measure.json:103
@@ -4174,9 +4388,13 @@ msgstr "Isi penyesuaian ini, bila belum jelas dari labelnya."
 msgid "What the public accountant does on the interim statements. It sets how long the company has to submit them."
 msgstr "Pekerjaan akuntan publik atas laporan interim. Ini menentukan batas waktu penyampaiannya."
 
+#: frappe_psak_id/psak_id/doctype/psak_id_compliance_deadline/psak_id_compliance_deadline.js:167
+msgid "What was recorded by mistake. It is kept in the history."
+msgstr "Apa yang keliru dicatat. Alasan ini tersimpan di riwayat."
+
 #. Label of the holiday_rule (Select) field in DocType 'PSAK ID Compliance
 #. Obligation'
-#: frappe_psak_id/psak_id/doctype/psak_id_compliance_obligation/psak_id_compliance_obligation.json:158
+#: frappe_psak_id/psak_id/doctype/psak_id_compliance_obligation/psak_id_compliance_obligation.json:159
 msgid "When Due on a Holiday"
 msgstr "Bila Jatuh pada Hari Libur"
 
@@ -4200,9 +4418,15 @@ msgstr "Kriteria Pasal 68 UU Perseroan Terbatas yang dipenuhi perusahaan."
 
 #. Description of the 'Authority' (Select) field in DocType 'PSAK ID Compliance
 #. Obligation'
-#: frappe_psak_id/psak_id/doctype/psak_id_compliance_obligation/psak_id_compliance_obligation.json:74
+#: frappe_psak_id/psak_id/doctype/psak_id_compliance_obligation/psak_id_compliance_obligation.json:75
 msgid "Who receives the report."
 msgstr "Penerima laporan."
+
+#. Label of the not_applicable_reason (Small Text) field in DocType 'PSAK ID
+#. Compliance Deadline'
+#: frappe_psak_id/psak_id/doctype/psak_id_compliance_deadline/psak_id_compliance_deadline.json:153
+msgid "Why It Does Not Apply"
+msgstr "Alasan Tidak Berlaku"
 
 #. Label of the purpose (Text) field in DocType 'PSAK ID Management Performance
 #. Measure'
@@ -4221,6 +4445,10 @@ msgstr "Alasan manajemen meyakini ukuran kinerja ini memberi informasi yang berg
 #: frappe_psak_id/psak_id/doctype/psak_id_account_mapping/psak_id_account_mapping.json:178
 msgid "Why the account is classified this way, for the auditor."
 msgstr "Alasan klasifikasi akun ini, untuk auditor."
+
+#: frappe_psak_id/psak_id/doctype/psak_id_compliance_deadline/psak_id_compliance_deadline.js:156
+msgid "Why the company does not have to submit this report."
+msgstr "Alasan perusahaan tidak perlu menyampaikan laporan ini."
 
 #. Description of the 'Return Reason' (Small Text) field in DocType 'PSAK ID
 #. Management Performance Measure'
@@ -4259,7 +4487,7 @@ msgstr "Tahunan"
 msgid "You are not allowed to see the statements of {0}."
 msgstr "Anda tidak diizinkan melihat laporan {0}."
 
-#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:812
+#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:826
 msgid "check results"
 msgstr "hasil pemeriksaan"
 
@@ -4282,27 +4510,27 @@ msgstr "{0} (Disajikan Kembali)"
 msgid "{0} (restated)"
 msgstr "{0} (disajikan ulang)"
 
-#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:389
+#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:403
 #, python-brace-format
 msgid "{0} ({1}) is left out until the CFO approves it."
 msgstr "{0} ({1}) tidak disajikan sampai disetujui CFO."
 
-#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:431
+#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:445
 #, python-brace-format
 msgid "{0} ({1}) is reconciled to {2}, which this statement does not present. Revise the measure with another base subtotal."
 msgstr "{0} ({1}) direkonsiliasi ke {2}, yang tidak disajikan dalam laporan ini. Revisi ukuran tersebut dengan subtotal acuan lain."
 
-#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:365
+#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:379
 #, python-brace-format
 msgid "{0} ({1}) no longer fits the statement. Revise it. {2}"
 msgstr "{0} ({1}) tidak lagi sesuai dengan laporan. Revisi ukuran tersebut. {2}"
 
-#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:383
+#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:397
 #, python-brace-format
 msgid "{0} ({1}): row {2} has no effect, because {3} is on the other side of the base subtotal. Check its direction."
 msgstr "{0} ({1}): baris {2} tidak berpengaruh karena {3} berada di sisi lain subtotal acuan. Periksa arahnya."
 
-#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:376
+#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:390
 #, python-brace-format
 msgid "{0} ({1}): rows {2} and {3} both adjust {4}. Revise the measure."
 msgstr "{0} ({1}): baris {2} dan {3} sama-sama menyesuaikan {4}. Revisi ukuran tersebut."
@@ -4312,12 +4540,12 @@ msgstr "{0} ({1}): baris {2} dan {3} sama-sama menyesuaikan {4}. Revisi ukuran t
 msgid "{0} accounts with a balance are not mapped to a PSAK 118 line ({1}). They are left out of the statement, so it does not match ERPNext's Profit and Loss yet. Map them in PSAK ID Account Mapping."
 msgstr "{0} akun bersaldo belum dipetakan ke pos PSAK 118 ({1}). Akun tersebut tidak masuk laporan, sehingga laporan belum cocok dengan Laba Rugi ERPNext. Petakan di PSAK ID Account Mapping."
 
-#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:588
+#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:602
 #, python-brace-format
 msgid "{0} accounts with a balance have no PSAK 118 line. Map them in Mapping Control."
 msgstr "{0} akun bersaldo belum punya pos PSAK 118. Petakan di Kontrol Pemetaan."
 
-#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:617
+#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:631
 #, python-brace-format
 msgid "{0} accounts with a balance or movements have no cash flow line. Mapping Control lists them; set the Cash Flow Line of their mappings in PSAK ID Account Mapping."
 msgstr "{0} akun yang bersaldo atau bermutasi tidak memiliki pos arus kas. Mapping Control mencantumkan akun tersebut; atur Cash Flow Line pada pemetaannya di PSAK ID Account Mapping."
@@ -4327,7 +4555,7 @@ msgstr "{0} akun yang bersaldo atau bermutasi tidak memiliki pos arus kas. Mappi
 msgid "{0} accounts with movements in the period have no cash flow line ({1}). They are left out of the statement, so the closing cash does not match the ledger yet. Set their Cash Flow Line in PSAK ID Account Mapping."
 msgstr "{0} akun yang bermutasi dalam periode ini belum punya pos Arus Kas ({1}). Akun tersebut tidak masuk laporan, sehingga kas akhir belum cocok dengan buku besar. Isi Pos Arus Kas-nya di PSAK ID Account Mapping."
 
-#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:722
+#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:736
 #, python-brace-format
 msgid "{0} already covers this company, period and finance book. Open that statement."
 msgstr "{0} sudah mencakup perusahaan, periode, dan finance book ini. Buka laporan tersebut."
@@ -4351,7 +4579,7 @@ msgstr "{0} sudah memetakan akun ini dengan kondisi, prioritas, dan tanggal mula
 msgid "{0} and {1} more"
 msgstr "{0} dan {1} lainnya"
 
-#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:703
+#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:717
 #, python-brace-format
 msgid "{0} applies PSAK 118 from {1}. In that first year the comparative is the prior year restated with this year's mappings: choose Restated Prior Year."
 msgstr "{0} menerapkan PSAK 118 sejak {1}. Pada tahun pertama itu komparatifnya adalah tahun lalu yang disajikan ulang dengan pemetaan tahun ini: pilih Tahun Lalu Disajikan Ulang."
@@ -4361,7 +4589,12 @@ msgstr "{0} menerapkan PSAK 118 sejak {1}. Pada tahun pertama itu komparatifnya 
 msgid "{0} balance sheet accounts with a balance are not mapped to a PSAK 118 line ({1}). They are left out of the statement, so it does not match ERPNext's Balance Sheet yet. Map them in PSAK ID Account Mapping."
 msgstr "{0} akun neraca bersaldo belum dipetakan ke pos PSAK 118 ({1}). Akun tersebut tidak masuk laporan, sehingga laporan belum cocok dengan Neraca ERPNext. Petakan di PSAK ID Account Mapping."
 
-#: frappe_psak_id/psak_id/doctype/psak_id_compliance_obligation/psak_id_compliance_obligation.py:50
+#: frappe_psak_id/psak_id/doctype/psak_id_compliance_deadline/psak_id_compliance_deadline.py:180
+#, python-brace-format
+msgid "{0} cannot be in the future."
+msgstr "{0} tidak boleh di masa depan."
+
+#: frappe_psak_id/psak_id/doctype/psak_id_compliance_obligation/psak_id_compliance_obligation.py:51
 #, python-brace-format
 msgid "{0} cannot be negative."
 msgstr "{0} tidak boleh negatif."
@@ -4371,7 +4604,7 @@ msgstr "{0} tidak boleh negatif."
 msgid "{0} checks fail. The statement cannot be sent for review."
 msgstr "{0} pemeriksaan gagal. Laporan belum bisa diajukan review."
 
-#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:631
+#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:645
 #, python-brace-format
 msgid "{0} equity accounts have an Equity Component that is not an enabled equity line of the statement of financial position. Correct their mappings in PSAK ID Account Mapping."
 msgstr "{0} akun ekuitas memiliki Komponen Ekuitas yang bukan pos ekuitas aktif di laporan posisi keuangan. Perbaiki pemetaannya di PSAK ID Account Mapping."
@@ -4482,13 +4715,18 @@ msgstr "{0} pemetaan dilengkapi pos Arus Kas."
 msgid "{0} mappings created, {1} accounts skipped (already mapped), {2} not matched."
 msgstr "{0} pemetaan dibuat, {1} akun dilewati (sudah dipetakan), {2} tidak cocok."
 
+#: frappe_psak_id/psak_id/doctype/psak_id_compliance_deadline/psak_id_compliance_deadline.py:182
+#, python-brace-format
+msgid "{0} must be after the period ends on {1}."
+msgstr "{0} harus setelah periode berakhir pada {1}."
+
 #: frappe_psak_id/psak_id/report/psak_118_cash_flows/psak_118_cash_flows.py:184
 #, python-brace-format
 msgid "{0} vouchers are non-cash transactions of investing or financing activities ({1}). They are left out of the cash flows and disclosed as non-cash transactions."
 msgstr "{0} voucher merupakan transaksi nonkas aktivitas investasi atau pendanaan ({1}). Voucher tersebut tidak masuk arus kas dan diungkapkan sebagai transaksi nonkas."
 
-#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:221
-#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:228
+#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:235
+#: frappe_psak_id/psak_id/doctype/psak_id_financial_statement/psak_id_financial_statement.py:242
 #, python-brace-format
 msgid "{0}: {1} is above the threshold of {2}."
 msgstr "{0}: {1} di atas ambang {2}."

@@ -28,6 +28,7 @@ SUBMITTED = "Submitted"
 NOT_APPLICABLE = "Not Applicable"
 
 MONTHS_AHEAD = 12
+WORKING_DAYS_AFTER_AUTHORISATION = 2
 # Without an accountant's report the shortest period applies, also when the policy does not say
 MONTHS_BY_ASSURANCE = {"Unaudited": 1, "Limited Review": 2, "Audited": 3}
 INTERIM_MONTHS = {HALF_YEARLY: (6,), FIRST_AND_THIRD_QUARTER: (3, 9)}
@@ -40,14 +41,19 @@ def update_all_deadlines() -> None:
 		frappe.get_all(DOCTYPE, filters={"status": ("in", (OPEN, OVERDUE))}, pluck="company", distinct=True)
 	)
 	for company in sorted(companies):
-		frappe.db.savepoint("compliance_deadlines")
-		try:
-			update_deadlines(company)
-		except Exception:
-			frappe.db.rollback(save_point="compliance_deadlines")
-			frappe.log_error(
-				title="PSAK ID compliance deadlines", reference_doctype="Company", reference_name=company
-			)
+		try_update_deadlines(company)
+
+
+def try_update_deadlines(company: str) -> None:
+	"""Update the calendar from work that must go on when the calendar cannot be updated."""
+	frappe.db.savepoint("compliance_deadlines")
+	try:
+		update_deadlines(company)
+	except Exception:
+		frappe.db.rollback(save_point="compliance_deadlines")
+		frappe.log_error(
+			title="PSAK ID compliance deadlines", reference_doctype="Company", reference_name=company
+		)
 
 
 def update_deadlines(company: str) -> None:
@@ -58,7 +64,15 @@ def update_deadlines(company: str) -> None:
 		for row in frappe.get_all(
 			DOCTYPE,
 			filters={"company": company},
-			fields=["name", "obligation", "period_end", "status", "closed_automatically", "deed_date"],
+			fields=[
+				"name",
+				"obligation",
+				"period_end",
+				"status",
+				"closed_automatically",
+				"deed_date",
+				"extended_to",
+			],
 		)
 	}
 	today = getdate()
@@ -67,13 +81,18 @@ def update_deadlines(company: str) -> None:
 
 	if policy:
 		fiscal_years = get_fiscal_years(company, horizon)
+		statements = _get_statements(company)
 		for obligation in _get_obligations(policy):
 			for period_end in get_period_ends(obligation.frequency, fiscal_years):
 				key = (obligation.name, period_end)
 				row = existing.get(key)
 				values = get_due_dates(obligation, policy, period_end, row and row.deed_date)
+				if values["due_date"] < getdate(policy.compliance_start_date):
+					continue
+				statement = statements.get((_periodicity(obligation), period_end))
+				values.update(_moved_due_date(obligation, policy, values["due_date"], row, statement))
 				due_date = values["due_date"]
-				if due_date < getdate(policy.compliance_start_date) or not (row or due_date <= horizon):
+				if not row and due_date > horizon:
 					continue
 				required.add(key)
 				if row and not _is_open(row):
@@ -81,6 +100,7 @@ def update_deadlines(company: str) -> None:
 				overdue = due_date < today and not values["is_estimated"]
 				values.update(
 					authority=obligation.authority,
+					financial_statement=statement and statement.name,
 					status=OVERDUE if overdue else OPEN,
 					closed_automatically=0,
 				)
@@ -89,6 +109,12 @@ def update_deadlines(company: str) -> None:
 	for key, row in existing.items():
 		if key not in required and row.status in (OPEN, OVERDUE):
 			_save(row, {"status": NOT_APPLICABLE, "closed_automatically": 1})
+
+
+def forget_statement(name: str) -> None:
+	"""Unlink a statement that is being deleted, so a deadline never stands in the way."""
+	for deadline in frappe.get_all(DOCTYPE, filters={"financial_statement": name}, pluck="name"):
+		frappe.db.set_value(DOCTYPE, deadline, "financial_statement", None)
 
 
 def get_due_dates(obligation, policy, period_end: date, deed_date: date | str | None = None) -> dict:
@@ -111,6 +137,27 @@ def get_due_dates(obligation, policy, period_end: date, deed_date: date | str | 
 		"due_date": due_date,
 		"is_estimated": cint(from_deed and not deed_date),
 	}
+
+
+def get_regular_due_date(deadline) -> date:
+	"""Return the due date of a deadline without its extension."""
+	policy = _get_policy(deadline.company)
+	obligation = frappe.get_cached_doc("PSAK ID Compliance Obligation", deadline.obligation)
+	return get_due_dates(obligation, policy, getdate(deadline.period_end), deadline.deed_date)["due_date"]
+
+
+def _moved_due_date(obligation, policy, due_date: date, row, statement) -> dict:
+	"""Return the due date after an extension or an early authorisation of the statements."""
+	if row and row.extended_to:
+		return {"due_date": getdate(row.extended_to), "authorised_on": None}
+	if obligation.early_authorisation and statement and statement.docstatus == 1:
+		authorised_on = getdate(statement.approved_on)
+		day = authorised_on
+		for _working_day in range(WORKING_DAYS_AFTER_AUTHORISATION):
+			day = next_working_day(getdate(add_days(day, 1)), get_holiday_list(policy))
+		if day < due_date:
+			return {"due_date": day, "authorised_on": authorised_on}
+	return {"due_date": due_date, "authorised_on": None}
 
 
 def next_working_day(day: date, holiday_list: str | None) -> date:
@@ -204,6 +251,30 @@ def _get_policy(company: str):
 	)
 
 
+def _get_statements(company: str) -> dict:
+	"""Return the statement of each period: the final one, and the one without a finance book first."""
+	statements = {}
+	for row in frappe.get_all(
+		"PSAK ID Financial Statement",
+		filters={"company": company, "docstatus": ("<", 2), "periodicity": ("in", ("Annual", "Quarterly"))},
+		fields=["name", "periodicity", "to_date", "docstatus", "approved_on", "finance_book"],
+		order_by="creation",
+	):
+		key = (row.periodicity, getdate(row.to_date))
+		best = statements.get(key)
+		if not best or _preference(row) > _preference(best):
+			statements[key] = row
+	return statements
+
+
+def _preference(statement) -> tuple:
+	return statement.docstatus, not statement.finance_book
+
+
+def _periodicity(obligation) -> str:
+	return "Annual" if obligation.frequency == ANNUAL else "Quarterly"
+
+
 def _get_obligations(policy) -> list:
 	applies_to = ["All"]
 	if policy.legal_form in (LIMITED_COMPANY, SOLE_SHAREHOLDER_COMPANY):
@@ -224,6 +295,7 @@ def _get_obligations(policy) -> list:
 			"months_after",
 			"days_after",
 			"holiday_rule",
+			"early_authorisation",
 		],
 	)
 
@@ -238,7 +310,8 @@ def _save(row, values: dict, **key) -> None:
 	if row and not _differs(doc, values):
 		return
 	doc.update(values)
-	# Nobody edits due dates by hand, so no role has the permission to
+	# Nobody edits due dates by hand; the controller refuses a change without this mark
+	doc.flags.deadline_action = True
 	doc.save(ignore_permissions=True)
 
 

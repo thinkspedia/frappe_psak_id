@@ -88,8 +88,10 @@ class TestPSAKIDComplianceObligation(IntegrationTestCase):
 	def test_rules_that_do_not_apply_are_cleared(self):
 		annual = self._obligation(months_by_assurance=1).insert()
 		self.assertEqual((annual.months_by_assurance, annual.months_after), (0, 1))
-		annual.update({"due_basis": "Deed Date", "days_after": 30, "early_authorisation": 1}).save()
-		self.assertEqual(annual.early_authorisation, 0)
+		annual.update(
+			{"due_basis": "Deed Date", "days_after": 30, "early_authorisation": 1, "max_extension_months": 2}
+		).save()
+		self.assertEqual((annual.early_authorisation, annual.max_extension_months), (0, 0))
 
 		annual.update(
 			{"due_basis": "Period End", "frequency": "Half-Yearly", "months_by_assurance": 1}

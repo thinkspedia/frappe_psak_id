@@ -50,6 +50,7 @@ from frappe_psak_id.psak_id.checks import (
 	is_transition_period,
 	run_checks,
 )
+from frappe_psak_id.psak_id.compliance_deadlines import forget_statement, try_update_deadlines
 from frappe_psak_id.psak_id.financial_position import (
 	compute_financial_position,
 	fiscal_year_start,
@@ -149,6 +150,19 @@ class PSAKIDFinancialStatement(Document):
 			)
 		# Frappe sets the workflow state on cancel only through a workflow action, and Reopen is not one
 		self.workflow_state = CANCELLED
+
+	def after_insert(self):
+		try_update_deadlines(self.company)
+
+	def on_submit(self):
+		# Approval can bring a due date forward (BR-45)
+		try_update_deadlines(self.company)
+
+	def on_cancel(self):
+		try_update_deadlines(self.company)
+
+	def on_trash(self):
+		forget_statement(self.name)
 
 	def get_print_context(self) -> dict:
 		"""What the Print Format PSAK 118 Financial Statement prints (FR-10)."""

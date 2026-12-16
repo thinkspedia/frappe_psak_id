@@ -11,15 +11,28 @@
   "obligation",
   "authority",
   "period_end",
+  "financial_statement",
   "column_break_status",
   "status",
   "closed_automatically",
+  "not_applicable_reason",
   "section_break_due",
   "due_date",
   "is_estimated",
   "column_break_due",
   "statutory_date",
-  "deed_date"
+  "deed_date",
+  "authorised_on",
+  "section_break_extension",
+  "extended_to",
+  "extension_filed_on",
+  "column_break_extension",
+  "extension_reason",
+  "section_break_submission",
+  "submitted_on",
+  "receipt_no",
+  "column_break_submission",
+  "evidence"
  ],
  "fields": [
   {
@@ -87,7 +100,7 @@
    "label": "Due Date"
   },
   {
-   "description": "Last day to submit the report, after the holiday rule of the obligation.",
+   "description": "Last day to submit the report.",
    "fieldname": "due_date",
    "fieldtype": "Date",
    "in_list_view": 1,
@@ -110,10 +123,10 @@
    "fieldtype": "Column Break"
   },
   {
-   "description": "Due date before it moves for a weekend or a holiday.",
+   "description": "Due date before it moves for a weekend, a holiday, an early authorisation or an extension.",
    "fieldname": "statutory_date",
    "fieldtype": "Date",
-   "label": "Before Holidays",
+   "label": "Statutory Date",
    "read_only": 1
   },
   {
@@ -123,6 +136,88 @@
    "fieldtype": "Date",
    "label": "Deed Date",
    "read_only": 1
+  },
+  {
+   "depends_on": "financial_statement",
+   "description": "The PSAK 118 package of the same period, filled in automatically.",
+   "fieldname": "financial_statement",
+   "fieldtype": "Link",
+   "label": "Financial Statement",
+   "options": "PSAK ID Financial Statement",
+   "read_only": 1
+  },
+  {
+   "depends_on": "not_applicable_reason",
+   "fieldname": "not_applicable_reason",
+   "fieldtype": "Small Text",
+   "label": "Why It Does Not Apply",
+   "read_only": 1
+  },
+  {
+   "depends_on": "authorised_on",
+   "description": "The CFO approved the statements on this day, so the report is due two working days later.",
+   "fieldname": "authorised_on",
+   "fieldtype": "Date",
+   "label": "Authorised On",
+   "read_only": 1
+  },
+  {
+   "depends_on": "extended_to",
+   "fieldname": "section_break_extension",
+   "fieldtype": "Section Break",
+   "label": "Extension"
+  },
+  {
+   "fieldname": "extended_to",
+   "fieldtype": "Date",
+   "label": "Extended To",
+   "read_only": 1
+  },
+  {
+   "description": "Day the authority was notified of the extension.",
+   "fieldname": "extension_filed_on",
+   "fieldtype": "Date",
+   "label": "Notice Filed On",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_extension",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "extension_reason",
+   "fieldtype": "Small Text",
+   "label": "Reason for the Extension",
+   "read_only": 1
+  },
+  {
+   "depends_on": "submitted_on",
+   "fieldname": "section_break_submission",
+   "fieldtype": "Section Break",
+   "label": "Submission"
+  },
+  {
+   "fieldname": "submitted_on",
+   "fieldtype": "Date",
+   "label": "Submitted On",
+   "read_only": 1
+  },
+  {
+   "fieldname": "receipt_no",
+   "fieldtype": "Data",
+   "in_global_search": 1,
+   "label": "Receipt No.",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_submission",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "evidence",
+   "fieldtype": "Attach",
+   "label": "Evidence",
+   "read_only": 1
   }
  ],
  "grid_page_length": 50,
@@ -130,7 +225,7 @@
  "index_web_pages_for_search": 1,
  "link_display_mode": "Search",
  "links": [],
- "modified": "2026-12-16 16:58:54.259099",
+ "modified": "2026-12-16 17:22:57.687134",
  "modified_by": "Administrator",
  "module": "PSAK ID",
  "name": "PSAK ID Compliance Deadline",
@@ -144,7 +239,8 @@
    "print": 1,
    "read": 1,
    "report": 1,
-   "role": "System Manager"
+   "role": "System Manager",
+   "write": 1
   },
   {
    "email": 1,
@@ -152,7 +248,8 @@
    "print": 1,
    "read": 1,
    "report": 1,
-   "role": "PSAK ID - Accounting - Head"
+   "role": "PSAK ID - Accounting - Head",
+   "write": 1
   },
   {
    "email": 1,
@@ -160,7 +257,8 @@
    "print": 1,
    "read": 1,
    "report": 1,
-   "role": "PSAK ID - Accounting - Staff"
+   "role": "PSAK ID - Accounting - Staff",
+   "write": 1
   },
   {
    "email": 1,
@@ -168,7 +266,8 @@
    "print": 1,
    "read": 1,
    "report": 1,
-   "role": "PSAK ID - CFO"
+   "role": "PSAK ID - CFO",
+   "write": 1
   },
   {
    "email": 1,
