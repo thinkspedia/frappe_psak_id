@@ -12,6 +12,8 @@ All notable changes to PSAK ID are listed here. The project follows [Semantic Ve
 - PSAK ID Compliance Deadline: Record Submission closes a deadline with the day of submission and a receipt number or a private file as evidence. Set Deed Date replaces the estimated due date of the filing through SABH. Extend moves the due date of the annual tax return by two months at most, when the tax office was notified by the original due date; each obligation sets how long it can be extended. Not Applicable closes a deadline with a reason, and an Accounting Head can reopen one closed by mistake. Deadlines change only through these actions, also through the API.
 - PSAK ID Compliance Deadline: the PSAK 118 package of the same period is linked automatically. When the CFO approves it early, reports to OJK that must follow within two working days are due on that day; reopening the package restores the original due date.
 - Reminders of compliance deadlines: every Accounting Head and CFO who can read a deadline is notified 14 days before it is due (each obligation sets its own number of days), three days before, and once when it is overdue, in their own language. They are told at once when the approval of the statements brings a due date forward. Notifications appear in Desk and, where an outgoing email account exists, by email, following the notification settings of each user. Each reminder is sent once per due date.
+- Compliance calendar view: the due dates of every company the user can see, coloured by status. Dates cannot be dragged.
+- Workspace and sidebar: the cards Due in 30 Days and Overdue Reports, a shortcut to the calendar, and links to the compliance deadlines and obligations.
 
 ### Changed
 

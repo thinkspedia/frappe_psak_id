@@ -1,6 +1,6 @@
 {
  "charts": [],
- "content": "[{\"id\": \"h-cards\", \"type\": \"header\", \"data\": {\"text\": \"\\u003cspan class=\\\"h4\\\"\\u003e\\u003cb\\u003ePSAK 118\\u003c/b\\u003e\\u003c/span\\u003e\", \"col\": 12}}, {\"id\": \"nc-0\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Awaiting Review\", \"col\": 3}}, {\"id\": \"nc-1\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Awaiting CFO Approval\", \"col\": 3}}, {\"id\": \"nc-2\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Unmapped Accounts\", \"col\": 3}}, {\"id\": \"nc-3\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Final This Year\", \"col\": 3}}, {\"id\": \"sc-0\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"New Financial Statement\", \"col\": 3}}, {\"id\": \"sc-1\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Mapping Control\", \"col\": 3}}, {\"id\": \"sc-2\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"ERPNext Profit and Loss\", \"col\": 3}}, {\"id\": \"sc-3\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"ERPNext Balance Sheet\", \"col\": 3}}, {\"id\": \"ql\", \"type\": \"quick_list\", \"data\": {\"quick_list_name\": \"Latest Financial Statements\", \"col\": 12}}, {\"id\": \"sp\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"card-0\", \"type\": \"card\", \"data\": {\"card_name\": \"Reports\", \"col\": 4}}, {\"id\": \"card-1\", \"type\": \"card\", \"data\": {\"card_name\": \"Mapping\", \"col\": 4}}, {\"id\": \"card-2\", \"type\": \"card\", \"data\": {\"card_name\": \"Settings\", \"col\": 4}}]",
+ "content": "[{\"id\": \"h-cards\", \"type\": \"header\", \"data\": {\"text\": \"\\u003cspan class=\\\"h4\\\"\\u003e\\u003cb\\u003ePSAK 118\\u003c/b\\u003e\\u003c/span\\u003e\", \"col\": 12}}, {\"id\": \"nc-0\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Awaiting Review\", \"col\": 3}}, {\"id\": \"nc-1\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Awaiting CFO Approval\", \"col\": 3}}, {\"id\": \"nc-2\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Unmapped Accounts\", \"col\": 3}}, {\"id\": \"nc-3\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Final This Year\", \"col\": 3}}, {\"id\": \"h-compliance\", \"type\": \"header\", \"data\": {\"text\": \"\\u003cspan class=\\\"h4\\\"\\u003e\\u003cb\\u003eCompliance\\u003c/b\\u003e\\u003c/span\\u003e\", \"col\": 12}}, {\"id\": \"nc-4\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Due in 30 Days\", \"col\": 3}}, {\"id\": \"nc-5\", \"type\": \"number_card\", \"data\": {\"number_card_name\": \"Overdue Reports\", \"col\": 3}}, {\"id\": \"sc-4\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Compliance Calendar\", \"col\": 3}}, {\"id\": \"h-shortcuts\", \"type\": \"header\", \"data\": {\"text\": \"\\u003cspan class=\\\"h4\\\"\\u003e\\u003cb\\u003eShortcuts\\u003c/b\\u003e\\u003c/span\\u003e\", \"col\": 12}}, {\"id\": \"sc-0\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"New Financial Statement\", \"col\": 3}}, {\"id\": \"sc-1\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"Mapping Control\", \"col\": 3}}, {\"id\": \"sc-2\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"ERPNext Profit and Loss\", \"col\": 3}}, {\"id\": \"sc-3\", \"type\": \"shortcut\", \"data\": {\"shortcut_name\": \"ERPNext Balance Sheet\", \"col\": 3}}, {\"id\": \"ql\", \"type\": \"quick_list\", \"data\": {\"quick_list_name\": \"Latest Financial Statements\", \"col\": 12}}, {\"id\": \"sp\", \"type\": \"spacer\", \"data\": {\"col\": 12}}, {\"id\": \"card-0\", \"type\": \"card\", \"data\": {\"card_name\": \"Reports\", \"col\": 3}}, {\"id\": \"card-1\", \"type\": \"card\", \"data\": {\"card_name\": \"Mapping\", \"col\": 3}}, {\"id\": \"card-3\", \"type\": \"card\", \"data\": {\"card_name\": \"Compliance\", \"col\": 3}}, {\"id\": \"card-2\", \"type\": \"card\", \"data\": {\"card_name\": \"Settings\", \"col\": 3}}]",
  "creation": "2026-11-24 15:33:31.255883",
  "custom_blocks": [],
  "docstatus": 0,
@@ -124,6 +124,35 @@
   {
    "hidden": 0,
    "is_query_report": 0,
+   "label": "Compliance",
+   "link_count": 2,
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Card Break"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Compliance Deadlines",
+   "link_count": 0,
+   "link_to": "PSAK ID Compliance Deadline",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
+   "label": "Compliance Obligations",
+   "link_count": 0,
+   "link_to": "PSAK ID Compliance Obligation",
+   "link_type": "DocType",
+   "onboard": 0,
+   "type": "Link"
+  },
+  {
+   "hidden": 0,
+   "is_query_report": 0,
    "label": "Settings",
    "link_count": 3,
    "link_type": "DocType",
@@ -161,7 +190,7 @@
    "type": "Link"
   }
  ],
- "modified": "2026-12-16 14:37:57.411620",
+ "modified": "2026-12-16 17:57:52.955088",
  "modified_by": "Administrator",
  "module": "PSAK ID",
  "name": "PSAK 118",
@@ -181,6 +210,14 @@
   {
    "label": "Final This Year",
    "number_card_name": "PSAK ID Final Statements This Year"
+  },
+  {
+   "label": "Due in 30 Days",
+   "number_card_name": "PSAK ID Deadlines Due in 30 Days"
+  },
+  {
+   "label": "Overdue Reports",
+   "number_card_name": "PSAK ID Overdue Deadlines"
   }
  ],
  "owner": "Administrator",
@@ -224,6 +261,13 @@
    "link_to": "Balance Sheet",
    "report_ref_doctype": "GL Entry",
    "type": "Report"
+  },
+  {
+   "color": "Grey",
+   "doc_view": "Calendar",
+   "label": "Compliance Calendar",
+   "link_to": "PSAK ID Compliance Deadline",
+   "type": "DocType"
   }
  ],
  "standard": 1,

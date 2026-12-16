@@ -10,6 +10,7 @@ from frappe_psak_id.psak_id import compliance_deadlines
 from frappe_psak_id.psak_id.compliance_deadlines import update_all_deadlines, update_deadlines
 from frappe_psak_id.psak_id.doctype.psak_id_compliance_deadline.psak_id_compliance_deadline import (
 	extend_deadline,
+	get_calendar_events,
 	mark_not_applicable,
 	record_submission,
 	reopen_deadline,
@@ -533,3 +534,21 @@ class TestPSAKIDComplianceDeadline(IntegrationTestCase):
 
 		compliance_deadlines.forget_statement(name)
 		self.assertIsNone(self._doc("OJK-LKTT", "2027-06-30").financial_statement)
+
+	def test_calendar_shows_due_dates_by_title(self):
+		self._policy()
+		name = "DJP-SPT-_TPCAL-2026-12-31"
+		company = [[DOCTYPE, "company", "=", self.company]]
+		events = get_calendar_events(DOCTYPE, "2027-03-29 00:00:00", "2027-05-10 00:00:00", filters=company)
+		self.assertEqual([event["name"] for event in events], [name])
+		self.assertEqual(events[0]["start"], getdate("2027-04-30"))
+		self.assertEqual(events[0]["title"], "_TPCAL: Annual corporate income tax return")
+		self.assertIn(self.company, events[0]["tooltip"])
+
+		frappe.local.lang = "id"
+		self.addCleanup(setattr, frappe.local, "lang", "en")
+		events = get_calendar_events(DOCTYPE, "2027-04-01", "2027-04-30", filters=company)
+		self.assertIn("SPT Tahunan PPh Badan", events[0]["title"])
+
+		mark_not_applicable(name, "Dormant company")
+		self.assertEqual(get_calendar_events(DOCTYPE, "2027-04-01", "2027-04-30", filters=company), [])

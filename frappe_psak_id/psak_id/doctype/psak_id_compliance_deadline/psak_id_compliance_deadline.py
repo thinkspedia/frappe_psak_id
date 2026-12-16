@@ -153,6 +153,52 @@ def reopen_deadline(name: str, reason: str) -> None:
 	update_deadlines(doc.company)
 
 
+@frappe.whitelist()
+def get_calendar_events(
+	doctype: str,
+	start: str,
+	end: str,
+	field_map: str | None = None,
+	filters: str | list | None = None,
+	fields: str | list | None = None,
+	order_by: str | None = None,
+) -> list[dict]:
+	"""Return the deadlines due between two dates, as the calendar view asks for them.
+
+	Reports that do not apply are left out: there is nothing to do on that day.
+	"""
+	filters = [
+		*(frappe.parse_json(filters) or []),
+		[DOCTYPE, "due_date", "between", [getdate(start), getdate(end)]],
+		[DOCTYPE, "status", "!=", NOT_APPLICABLE],
+	]
+	deadlines = frappe.get_list(
+		DOCTYPE,
+		filters=filters,
+		fields=["name", "obligation", "company", "due_date", "status", "is_estimated"],
+		order_by="due_date, company, obligation",
+	)
+	title_field = "title_id" if frappe.local.lang == "id" else "title_en"
+	titles = dict(frappe.get_all("PSAK ID Compliance Obligation", fields=["name", title_field], as_list=True))
+	return [
+		{
+			"name": row.name,
+			# A day is narrow and cuts the title, so the company comes first and briefly
+			"title": frappe.utils.escape_html(
+				f"{frappe.get_cached_value('Company', row.company, 'abbr')}: {titles.get(row.obligation)}"
+			),
+			"tooltip": f"{titles.get(row.obligation)} ({row.company})",
+			"start": row.due_date,
+			"end": row.due_date,
+			"all_day": 1,
+			"convert_to_user_tz": 0,
+			"status": row.status,
+			"is_estimated": row.is_estimated,
+		}
+		for row in deadlines
+	]
+
+
 def _get_deadline(name: str):
 	doc = frappe.get_doc(DOCTYPE, name)
 	doc.check_permission("write")
