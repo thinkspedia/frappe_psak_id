@@ -19,8 +19,9 @@ fixtures = [
 	# exist on install, before an administrator assigns them to users
 	{"dt": "Role", "filters": [["name", "like", "PSAK ID - %"]]},
 	# WHY: the review and approval workflows of PSAK ID Financial Statement (FR-08), of PSAK ID
-	# Management Performance Measure (FR-28) and of PSAK ID Fiscal Reconciliation (BR-56) are part of the app, with their states and actions, so
-	# every site gets the same path to approval. The state Approved is Frappe's own
+	# Management Performance Measure (FR-28) and of PSAK ID Fiscal Reconciliation (BR-56) are part of the app, with their actions, so
+	# every site gets the same path to approval. Their states are created at install, not synced
+	# as fixtures (see after_migrate)
 	{
 		"dt": "Workflow",
 		"filters": [
@@ -33,12 +34,6 @@ fixtures = [
 					"PSAK ID Fiscal Reconciliation",
 				],
 			]
-		],
-	},
-	{
-		"dt": "Workflow State",
-		"filters": [
-			["name", "in", ["Draft", "Under Review", "Approval CFO", "Final", "Reopened", "Cancelled"]]
 		],
 	},
 	{
@@ -139,6 +134,10 @@ add_to_apps_screen = [
 # WHY: ship the standard PSAK 118 profit or loss lines once; later edits by the user are kept,
 # so they are inserted on install instead of being synced as fixtures on every migrate
 after_install = "frappe_psak_id.install.after_install"
+# WHY: Workflow State is shared with every workflow of the site, so the states the PSAK ID
+# workflows need are created when missing and never overwritten, which a fixture would do on
+# every migrate. Runs on migrate too, so an update that adds a state creates it.
+after_migrate = "frappe_psak_id.install.after_migrate"
 # WHY: the auditor reads the change history (Version) of PSAK ID documents; the rule needs the
 # auditor role, which the fixtures create after after_install
 after_sync = "frappe_psak_id.install.after_sync"
